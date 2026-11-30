@@ -4,11 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cosmo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0d2c">
-<title>Cosmo's Space Trip</title>
+<title>Cosmo's Space Trip: a free space game for kids</title>
+<meta name="description" content="Explore the Solar System with Cosmo the friendly alien! A free space learning game for children aged 6 to 9: 8 planet missions, the Moon, comets, constellations and the black hole. No ads, no accounts, works offline.">
+<link rel="canonical" href="https://space.haiedutech.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HaiEduTech">
+<meta property="og:title" content="Cosmo's Space Trip: explore the planets">
+<meta property="og:description" content="A free space learning game for kids aged 6 to 9. Fly to all 8 planets with Cosmo, earn stars and collect fact cards. No ads, no accounts.">
+<meta property="og:url" content="https://space.haiedutech.com/">
+<meta property="og:image" content="https://space.haiedutech.com/web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="web/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="web/icon-192.png">
+<link rel="apple-touch-icon" href="web/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<noscript><p style="color:#fff;font:20px sans-serif;text-align:center;margin-top:40vh">Cosmo's Space Trip needs JavaScript. Please turn it on to play.</p></noscript>
 <div id="stage" data-scene="title">
   <canvas id="game"></canvas>
 
@@ -18,6 +37,7 @@
     <p class="tagline">Explore the planets with your alien friend!</p>
     <button id="btnPlay" class="btn primary big">🚀 Play</button>
     <p id="titleProgress" class="title-progress" hidden></p>
+    <button id="btnFull" class="round-btn title-full" hidden aria-label="Full screen">⛶</button>
   </div>
 
   <!-- Map HUD -->
@@ -98,6 +118,7 @@
 <script src="src/draw.js"></script>
 <script src="src/expert.js"></script>
 <script src="src/ui.js"></script>
+<script src="src/web.js"></script>
 <script src="src/title.js"></script>
 <script src="src/map.js"></script>
 <script src="src/flight.js"></script>
@@ -110,6 +131,7 @@
 <script src="src/uranus.js"></script>
 <script src="src/neptune.js"></script>
 <script src="src/moon.js"></script>
+<script src="src/seasons.js"></script>
 <script src="src/belt.js"></script>
 <script src="src/sun.js"></script>
 <script src="src/comet.js"></script>

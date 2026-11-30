@@ -177,7 +177,7 @@
         all ? 'What an amazing photo album! You photographed everything! 🎉'
             : 'Great flying! You took ' + this.got + ' of ' + TARGETS.length + ' photos! 🎉',
         'Io, Europa, Ganymede and Callisto were discovered by Galileo in 1610, with a small telescope!',
-        'Jupiter has more than 90 moons altogether. Wow! 🌙',
+        'Jupiter has more than 100 moons altogether. Wow! 🌙',
       ]);
       SA.finishPlanet('jupiter', stars);
     }

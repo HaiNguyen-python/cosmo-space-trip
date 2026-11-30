@@ -1,5 +1,6 @@
 // Synthesized sound effects (no audio files) and Cosmo's read-aloud voice.
 (function (SA) {
+  const quietly = p => { if (p && p.catch) p.catch(() => {}); };
   let ac = null, master = null, noiseBuf = null, muted = false;
 
   function tone(freq, dur, type, vol, freqEnd, delay) {
@@ -185,7 +186,8 @@
 
   SA.audio = {
     init() {
-      if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+      // iOS also has an 'interrupted' state (a phone call, Siri, an alarm): resume from anything but closed.
+      if (ac) { if (ac.state !== 'running' && ac.state !== 'closed') quietly(ac.resume()); return; }
       try {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         master = ac.createGain();
@@ -198,6 +200,7 @@
         timer = setInterval(scheduleMusic, 80);
       } catch (e) { ac = null; }
     },
+    context() { return ac; },
     setMuted(m) {
       muted = m;
       if (master) master.gain.value = m ? 0 : 0.6;
@@ -221,7 +224,10 @@
     },
     setMusicOn(on) {
       musicOn = on;
-      if (musicBus) musicBus.gain.setTargetAtTime(on ? 1 : 0.0001, ac.currentTime, 0.2);
+      if (musicBus) {
+        ducked = !!(SA.voice && SA.voice.speaking);   // may be stale from while the music was off
+        musicBus.gain.setTargetAtTime(on ? (ducked ? 0.4 : 1) : 0.0001, ac.currentTime, 0.2);
+      }
     },
     // ---------- Notes scheduled ahead of time (the Planet Song plays its own music with these) ----------
     now: () => (ac ? ac.currentTime : 0),
@@ -276,7 +282,10 @@
     },
     // Pause everything while the app is in the background.
     suspend() { if (ac && ac.state === 'running') ac.suspend(); },
-    resume() { if (ac && ac.state === 'suspended') ac.resume(); },
+    resume() {
+      if (ac && ac.state !== 'running' && ac.state !== 'closed') quietly(ac.resume());
+      try { if (synth && synth.paused) synth.resume(); } catch (e) { /* ignore */ }   // iOS can leave speech paused after the background
+    },
     // Quietly lower the music while Cosmo is talking.
     tick() {
       if (!musicBus || !musicOn) return;
@@ -290,20 +299,48 @@
 
   // ---------- Read-aloud (Web Speech API; works in iOS WKWebView) ----------
   const synth = window.speechSynthesis;
-  let voice = null, current = null;
-  const PREFERRED = ['Samantha', 'Aria', 'Jenny', 'Google US English', 'Karen', 'Moira', 'Zira'];
-
+  let voice = null, current = null, speakCap = 0;
+  // Picking the device voice: the most natural-sounding English voice wins. Neural ("Natural",
+  // "Enhanced", "Premium") voices sound close to a person; the old robotic ones (Windows David
+  // and Zira, eSpeak, Apple's novelty voices) are only used when nothing else exists. Warm,
+  // friendly voices that suit children get a bonus, and Ana (a child's voice in Edge) the most.
+  // Online voices (Edge's Natural voices, Google's) only ever receive the game's own lines:
+  // nothing about the child is in them.
+  const ROBOTIC = /\b(David|Zira|Mark|Hazel|George|Susan|eSpeak|espeak|Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Junior|Ralph|Kathy|Princess|Good News|Deranged|Hysterical|Pipe Organ)\b/;
+  const WARM = /\b(Ana|Jenny|Aria|Ava|Samantha|Emma|Michelle|Sonia|Libby|Natasha|Karen|Moira|Tessa|Allison|Nicky|Zoe|Evan|Guy|Andrew|Emily)\b/;
+  let voiceKind = 'plain';   // 'child' | 'natural' | 'plain': sets pitch and speed in speakDevice
+  function voiceScore(v) {
+    const id = v.name + ' ' + (v.voiceURI || '');
+    let s = 0;
+    if (/^en[-_]US/i.test(v.lang)) s += 3; else if (/^en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang)) s += 2; else s += 1;
+    if (/natural|neural|premium|enhanced|siri|wavenet|studio/i.test(id)) s += 12;
+    if (/Google US English|Google UK English Female/.test(v.name)) s += 7;
+    if (/\bAna\b/.test(v.name)) s += 8;
+    else if (WARM.test(v.name)) s += 3;
+    if (ROBOTIC.test(v.name)) s -= 15;
+    if (v.localService !== false) s += 1;   // when two voices are equally good, keep it on the device
+    return s;
+  }
+  function rankedVoices() {
+    if (!synth) return [];
+    const seen = {};
+    let all = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+    // After an online voice failed (no network), keep to voices that work on the device.
+    if (avoidOnline) { const local = all.filter(v => v.localService !== false); if (local.length) all = local; }
+    return all.sort((a, b) => voiceScore(b) - voiceScore(a))
+      .filter(v => (seen[v.name] ? false : (seen[v.name] = true)));
+  }
+  let avoidOnline = false;
+  window.addEventListener('online', () => { if (avoidOnline) { avoidOnline = false; pickVoice(); } });
   function pickVoice() {
-    if (!synth) return;
-    const list = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+    const list = rankedVoices();
     if (!list.length) return;
-    const natural = list.find(v => /natural/i.test(v.name) && /en[-_]US/i.test(v.lang));
-    voice = natural || null;
-    for (const name of PREFERRED) {
-      if (voice) break;
-      voice = list.find(v => v.name.indexOf(name) >= 0) || null;
-    }
-    voice = voice || list.find(v => /en[-_]US/i.test(v.lang)) || list[0];
+    // A grown-up's choice in Settings wins while that voice exists on this device.
+    const want = SA.state && SA.state.voiceName;
+    voice = (want && list.find(v => v.name === want)) || list[0];
+    const id = voice.name + ' ' + (voice.voiceURI || '');
+    voiceKind = /\bAna\b/.test(voice.name) ? 'child'
+      : /natural|neural|premium|enhanced|siri|wavenet|studio|Google/i.test(id) ? 'natural' : 'plain';
   }
   if (synth) {
     pickVoice();
@@ -315,34 +352,188 @@
     return String(text)
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '')
       .replace(/°C/g, ' degrees Celsius')
+      .replace(/(\d)°/g, '$1 degrees')
+      // A typographic minus (−180 °C) is skipped by some voices, which would turn a freezing
+      // night into a hot one; say it as a word. "2×" is said as "2 times".
+      .replace(/−\s?(\d)/g, 'minus $1')
+      .replace(/(\d)\s?×/g, '$1 times')
+      // Short forms from the fact cards' stats: "115+", "¼ of Earth", "24 h 40 min", "400 km".
+      .replace(/(\d[\d,]*)\+/g, 'at least $1')
+      .replace(/¼/g, 'a quarter').replace(/½/g, 'a half')
+      .replace(/(\d) h (\d+) min\b/g, '$1 hours $2 minutes')
+      .replace(/\bkm\b/g, 'kilometres')
       .replace(/—|–/g, ', ')
       .replace(/…/g, '...')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
+  // ---------- Recorded voice (ElevenLabs clips made by scripts/make-voice.mjs) ----------
+  // Every spoken line is split into sentences. When every sentence of a line has a recorded clip
+  // in voice/index.json, the clips play back to back; otherwise the whole line uses the device
+  // voice, so one line never mixes two voices. The clips are files inside the game: nothing is
+  // fetched from the internet.
+  // A sentence ends at . ! ? (plus any closing quote or bracket) followed by a space, so "2.5" stays whole.
+  function sentences(clean) {
+    const out = [];
+    let start = 0;
+    for (let i = 0; i < clean.length; i++) {
+      if ('.!?'.indexOf(clean[i]) < 0) continue;
+      let j = i + 1;
+      while (j < clean.length && '.!?"\')]'.indexOf(clean[j]) >= 0) j++;
+      if (j >= clean.length || clean[j] === ' ') { out.push(clean.slice(start, j)); start = j; i = j; }
+    }
+    out.push(clean.slice(start));
+    return out.map(t => t.trim()).filter(t => /[a-z0-9]/i.test(t));
+  }
+  function norm(t) { return t.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(); }
+  function clipKey(t) {
+    const n = norm(t);
+    let h = 0x811c9dc5;
+    for (let i = 0; i < n.length; i++) { h ^= n.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(16).padStart(8, '0') + n.length.toString(36);
+  }
+  let rec = null;           // { clips: { key: file } } once voice/index.json has loaded
+  const bufs = new Map();   // decoded clips, most recent last (a small cache)
+  let recToken = null, recSrc = null, voiceGain = null;
+  const missing = new Set();
+  try {
+    fetch('voice/index.json').then(r => (r.ok ? r.json() : null)).then(j => {
+      if (j && j.clips && typeof j.clips === 'object') rec = j;
+    }).catch(() => {});
+  } catch (e) { /* no recorded voice: the device voice reads everything */ }
+
+  async function clipBuffer(ac, file) {
+    if (bufs.has(file)) { const b = bufs.get(file); bufs.delete(file); bufs.set(file, b); return b; }
+    const data = await (await fetch('voice/' + file)).arrayBuffer();
+    const b = await new Promise((ok, no) => { const p = ac.decodeAudioData(data, ok, no); if (p && p.catch) p.catch(no); });
+    bufs.set(file, b);
+    while (bufs.size > 80) bufs.delete(bufs.keys().next().value);
+    return b;
+  }
+  async function playClips(ac, files, clean) {
+    const token = {};
+    recToken = token;
+    SA.voice.speaking = true;
+    clearTimeout(speakCap);
+    speakCap = setTimeout(() => { if (recToken === token) SA.voice.speaking = false; }, 6000 + clean.length * 110);
+    try {
+      if (!voiceGain) { voiceGain = ac.createGain(); voiceGain.gain.value = 1; voiceGain.connect(ac.destination); }
+      const list = await Promise.all(files.map(f => clipBuffer(ac, f)));
+      for (let i = 0; i < list.length; i++) {
+        if (recToken !== token) return;
+        const src = ac.createBufferSource();
+        src.buffer = list[i];
+        src.connect(voiceGain);
+        recSrc = src;
+        // If the audio context is stuck (iOS interruption), onended never fires: give up after the
+        // clip's own length plus a margin, and the catch below reads the line with the device voice.
+        await new Promise((done, fail) => {
+          const dog = setTimeout(() => fail(new Error('clip did not play')), (list[i].duration + 1.5) * 1000);
+          src.onended = () => { clearTimeout(dog); done(); };
+          src.start();
+        });
+        if (recToken !== token) return;
+        if (i < list.length - 1) await new Promise(r => setTimeout(r, 140));
+      }
+    } catch (e) {
+      // A clip could not be played: read the line with the device voice instead.
+      if (recToken === token) { recToken = null; speakDevice(clean); }
+      return;
+    }
+    if (recToken === token) { recToken = null; recSrc = null; SA.voice.speaking = false; }
+  }
+  function stopClips() {
+    recToken = null;
+    if (recSrc) { try { recSrc.onended = null; recSrc.stop(); } catch (e) { /* already ended */ } recSrc = null; }
+  }
+
+  // The device voice reads a line one sentence at a time: it pauses more naturally between
+  // sentences, and Chrome's online voices stop by themselves after about 15 seconds of one long
+  // utterance (long fact cards used to be cut off).
+  const TUNE = {
+    child: { rate: 1.0, pitch: 1.0 },      // already a child's voice
+    natural: { rate: 0.98, pitch: 1.12 },  // a little brighter and younger, still human
+    plain: { rate: 0.92, pitch: 1.2 },     // older voices: slower and higher sounds friendlier
+  };
+  function speakDevice(clean, retried) {
+    if (!synth) { SA.voice.speaking = false; return; }
+    try {
+      synth.cancel();
+      const tune = TUNE[voiceKind] || TUNE.plain;
+      const parts = sentences(clean);
+      if (!parts.length) parts.push(clean);
+      const us = parts.map(t => {
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = (voice && voice.lang) || 'en-US';
+        u.rate = tune.rate;
+        u.pitch = tune.pitch;
+        if (voice) u.voice = voice;
+        return u;
+      });
+      const first = us[0], lastU = us[us.length - 1];
+      // cancel() makes the previous line fire onend late; only the newest line may clear the flag.
+      current = lastU;
+      SA.voice.speaking = false;   // the new line hasn't started yet
+      first.onstart = () => { if (current === lastU) SA.voice.speaking = true; };
+      lastU.onend = () => { if (current === lastU) SA.voice.speaking = false; };
+      us.forEach(u => {
+        u.onerror = e => {
+          if (current !== lastU) return;
+          SA.voice.speaking = false;
+          // An online voice that can't reach its server stays silent: read the line again once
+          // with a voice that lives on the device, and keep to those until the network is back.
+          const why = e && e.error;
+          if (!retried && why !== 'canceled' && why !== 'interrupted' && voice && voice.localService === false) {
+            avoidOnline = true;
+            pickVoice();
+            speakDevice(clean, true);
+          }
+        };
+      });
+      // iOS sometimes drops a line spoken right after cancel() and sends no events at all;
+      // never let "still speaking" outlast the line, or timed tips would stay up forever.
+      clearTimeout(speakCap);
+      speakCap = setTimeout(() => { if (current === lastU) SA.voice.speaking = false; }, 3000 + clean.length * 95);
+      us.forEach(u => synth.speak(u));
+    } catch (e) { /* speech unsupported */ }
+  }
+
   SA.voice = {
     speaking: false,
+    speakable, sentences, clipKey,
+    missing,                                     // sentences said that have no clip (for the voice scripts)
+    hasRecorded: () => !!(rec && Object.keys(rec.clips).length),
+    // Settings: the best few device voices, and choosing one ('' = automatic).
+    choices() { return rankedVoices().slice(0, 6).map(v => v.name); },
+    current() { return voice ? voice.name : ''; },
+    choose(name) { SA.state.voiceName = name || ''; pickVoice(); },
     say(text) {
-      if (!synth || !SA.state.voice) return;
+      if (!SA.state.voice) return;
+      if (SA.state.voiceName && voice && voice.name !== SA.state.voiceName) pickVoice();
       const clean = speakable(text);
       if (!clean) return;
-      try {
-        synth.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'en-US';
-        u.rate = 0.95;
-        u.pitch = 1.25;
-        if (voice) u.voice = voice;
-        // cancel() makes the previous line fire onend late; only the newest line may clear the flag.
-        current = u;
-        u.onstart = () => { if (current === u) SA.voice.speaking = true; };
-        u.onend = u.onerror = () => { if (current === u) SA.voice.speaking = false; };
-        synth.speak(u);
-      } catch (e) { /* speech unsupported */ }
+      stopClips();
+      const ac = SA.audio.context();
+      if (ac && ac.state !== 'running' && ac.state !== 'closed') quietly(ac.resume());
+      if (rec && ac) {
+        const parts = sentences(clean);
+        const files = parts.map(p => rec.clips[clipKey(p)]);
+        // Only play clips while the audio context is really running; a suspended one would sit
+        // silent, so the device voice reads this line instead and the next one can use clips.
+        if (parts.length && files.every(Boolean) && ac.state === 'running') {
+          try { if (synth) synth.cancel(); } catch (e) { /* ignore */ }
+          current = null;
+          playClips(ac, files, clean);
+          return;
+        }
+        parts.forEach((p, i) => { if (!files[i] && missing.size < 5000) missing.add(p); });
+      }
+      speakDevice(clean);
     },
     stop() {
       SA.voice.speaking = false;
+      stopClips();
       current = null;
       try { if (synth) synth.cancel(); } catch (e) { /* ignore */ }
     },

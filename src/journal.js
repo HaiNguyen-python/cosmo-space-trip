@@ -168,11 +168,15 @@
       this.armed = false;
       this.full = false;
       // Open on today's Moon page (made if needed), or the last page.
-      let made = false;
+      let made = false, reuse = -1;
       if (!this.data.pages.length || !this.data.pages.some(p => p.topic === 'moon' && p.day === SA.dayKey())) {
-        made = this.addPage(true);
+        // A Moon page from another day that was never drawn on becomes today's, so just opening
+        // the journal each day doesn't fill it up with blank pages.
+        reuse = this.data.pages.findIndex(p => p.topic === 'moon' && !(p.s && p.s.length) && !(p.st && p.st.length));
+        if (reuse >= 0) { this.data.pages[reuse].day = SA.dayKey(); made = true; this.saveNow(); }
+        else made = this.addPage(true);
       }
-      this.pi = this.data.pages.length - 1;
+      this.pi = reuse >= 0 ? reuse : this.data.pages.length - 1;
       // A newly arrived postcard opens first.
       if (posted && SA.state.journalSeen) this.pi = Math.max(0, this.data.pages.findIndex(p => p.topic === 'post:' + SA.state.story));
       this.layout();
@@ -255,9 +259,12 @@
 
     saveNow() {
       clearTimeout(this.saveT);
-      if (!this.data) return;
-      try { localStorage.setItem(SA.JOURNAL_KEY, JSON.stringify(this.data, (k, v) => (k === 'pop' ? undefined : v))); }
+      if (!this.data || SA.restoring) return;
+      const json = JSON.stringify(this.data, (k, v) => (k === 'pop' ? undefined : v));
+      try { localStorage.setItem(SA.JOURNAL_KEY, json); }
       catch (e) { if (!this.warned) { this.warned = true; SA.ui.hint('Your journal is very full! Try wiping an old page with 🧽.', 6); } }
+      // Mirrored natively too, so the drawings survive iOS clearing web storage.
+      if (SA.native) SA.native.persist(json, SA.JOURNAL_KEY);
     }
     saveSoon() { clearTimeout(this.saveT); this.saveT = setTimeout(() => this.saveNow(), 400); }
 
@@ -428,7 +435,9 @@
         if (!this.full) { this.full = true; SA.ui.hint('This page is full of drawing! 🎨 Tap ➕ for a new page.', 5); }
         return;
       }
-      this.stroke = { c: this.tool === 'eraser' ? ERASER : this.tool, pts: [[q.x, q.y]] };
+      // room: how many points this stroke may still add, so one endless scribble can't grow the
+      // journal past the page limit (the save shares the device's storage space with it).
+      this.stroke = { c: this.tool === 'eraser' ? ERASER : this.tool, pts: [[q.x, q.y]], room: MAX_POINTS + 600 - this.pointsUsed() };
       this.paintLive();
     }
     onMove(x, y) {
@@ -443,6 +452,10 @@
       const q = this.toPaper(x, y), last = s.pts[s.pts.length - 1];
       q.x = SA.clamp(q.x, 0, PW); q.y = SA.clamp(q.y, 0, PH);
       if (Math.hypot(q.x - last[0], q.y - last[1]) < 4) return;
+      if (s.pts.length >= s.room) {
+        if (!this.full) { this.full = true; SA.ui.hint('This page is full of drawing! 🎨 Tap ➕ for a new page.', 5); }
+        return;
+      }
       s.pts.push([q.x, q.y]);
       this.paintLive();
     }

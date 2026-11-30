@@ -64,8 +64,11 @@
       const st = SA.state;
       if (st.storyNew > st.story || st.story >= CHAPTERS.length) return false;
       if (!CHAPTERS[st.story].when()) return false;
-      // One postcard per new mission finished, so they never arrive in a pile.
-      if (st.story > 0 && doneCount() <= st.storyAt) return false;
+      // One postcard per new mission finished, so they never arrive in a pile. Once every mission
+      // is done there is nothing left to finish, so the rest come without waiting (otherwise the
+      // last postcards and Grandma's hat could never arrive).
+      const allDone = doneCount() >= SA.allMissions().length;
+      if (st.story > 0 && doneCount() <= st.storyAt && !allDone) return false;
       st.storyNew = st.story + 1;
       st.baseNew = true;
       SA.save();

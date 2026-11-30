@@ -38,6 +38,8 @@
       this.got = 0;
       this.down = false;
       this.idle = 0;
+      this.sinceFind = 0;   // seconds of scanning since the last wonder was found
+      this.nudged = false;
       this.hinted = false;
       this.scanned = false;
       this.blipT = 0;
@@ -101,6 +103,8 @@
     brush() { return SA.easy() ? BRUSH * 1.45 : this.expert ? BRUSH * 0.7 : BRUSH; }
     // Seconds of no scanning before the sparkles hint at a hidden wonder (shyer when Expert).
     hintAfter() { return this.expert ? 18 : 9; }
+    // Sparkles also show for a child who keeps rubbing in the wrong places (rubbing resets idle).
+    sparkly() { return this.idle > this.hintAfter() || this.sinceFind > this.hintAfter() * 2.2; }
 
     // Wipes clouds away around (x, y). The cloud context is already scaled to screen units.
     erase(x, y, r, strength) {
@@ -169,6 +173,8 @@
       f.found = true;
       this.got++;
       this.idle = 0;
+      this.sinceFind = 0;
+      this.nudged = false;
       this.updateInfo();
       this.clearFeature(f);
       SA.audio.play('ping');
@@ -221,9 +227,13 @@
         this.dirty = false;
         this.checkFound();
       }
+      this.sinceFind += dt;
       if (this.idle > this.hintAfter() && !this.hinted) {
         this.hinted = true;
         SA.ui.hint('Look for the sparkles! Something is hiding there. ✨', 4);
+      } else if (this.sinceFind > this.hintAfter() * 2.2 && !this.nudged) {
+        this.nudged = true;
+        SA.ui.hint('Try scanning right where the sparkles are! ✨ Something is hiding there.', 5);
       }
     }
 
@@ -242,7 +252,7 @@
       }
 
       // After a while, sparkles show where an unfound wonder hides.
-      if (this.idle > this.hintAfter() && this.phase === 'scan') {
+      if (this.sparkly() && this.phase === 'scan') {
         const f = this.nearestUnfound();
         if (f) {
           for (let i = 0; i < 3; i++) {
@@ -490,7 +500,8 @@
     buildClouds(W, H) {
       const m = this.mask || document.createElement('canvas');
       m.width = Math.ceil(W / MASK); m.height = Math.ceil(H / MASK);
-      const ctx = m.getContext('2d');
+      // The radar checks this mask often (getImageData), so ask for a canvas that's quick to read.
+      const ctx = m.getContext('2d', { willReadFrequently: true });
       ctx.setTransform(1 / MASK, 0, 0, 1 / MASK, 0, 0);
       const rnd = SA.seeded(19);
       const g = ctx.createLinearGradient(0, 0, 0, H);

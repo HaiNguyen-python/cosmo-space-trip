@@ -21,7 +21,7 @@
     { id: 'hop', name: 'Moon hops', icon: '🌙', say: 'Today\'s move: MOON HOPS! 🌙 Do big, slow bunny hops, like an astronaut on the Moon. Do 5, and tap me each time you hop!',
       fact: 'On the Moon you would weigh only about one sixth of what you weigh on Earth, so the Apollo astronauts bounced along! 🐰' },
     { id: 'reach', name: 'Reach for the stars', icon: '🙌', say: 'Today\'s move: REACH FOR THE STARS! 🙌 Stretch up as tall as you can, then touch your toes. Do 5, and tap me each time!',
-      fact: 'In space, astronauts grow a little taller, because without gravity their backs stretch out! 📏' },
+      fact: 'In space, astronauts grow a little taller, because their backs stretch out when they float! 📏' },
     { id: 'float', name: 'Space float', icon: '🛰️', say: 'Today\'s move: SPACE FLOAT! 🛰️ Move your arms super slowly, like you\'re floating on the space station. Do 5 slow swims, and tap me each time!',
       fact: 'On the space station everything floats, so astronauts hold on to handrails and slip their feet into foot loops to stay put! 🦶' },
   ];
@@ -29,6 +29,7 @@
   const MOON_NAMES = ['New Moon', 'Crescent', 'Half Moon', 'Gibbous', 'Full Moon', 'Gibbous', 'Half Moon', 'Crescent'];
 
   SA.campToday = () => SA.state.camp && SA.state.camp.last === SA.dayKey();
+  SA.CAMP_MOVES = MOVES;   // read by tools/screenshots.html, so its Space Camp shot is the same every day
 
   class CampScene {
     constructor() {
@@ -168,7 +169,9 @@
         this.done[2] = true;
         SA.audio.play('collect');
         this.fx.spawn('sparkle', o.x, o.y, 22, { color: '#fff3a0' });
-        SA.ui.say(['That\'s it! 🌙 Tonight\'s Moon is a ' + this.moon.name + '. ' + this.moon.tip]).then(() => { if (SA.scene === this) this.finish(); });
+        const logged = SA.logMoon();
+        SA.ui.say(['That\'s it! 🌙 Tonight\'s Moon is a ' + this.moon.name + '. ' + this.moon.tip +
+          (logged.isNew ? ' It\'s a new shape for your Moon Diary! ✨' : '')]).then(() => { if (SA.scene === this) this.finish(); });
       } else {
         this.wrong.push(k);
         SA.audio.play('boing');

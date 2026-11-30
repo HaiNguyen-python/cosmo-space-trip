@@ -14,7 +14,7 @@
       stars: [[0.02, 0.3, 2], [0.2, 0.17, 2], [0.34, 0.15, 1], [0.48, 0.22, 3], [0.52, 0.47, 2], [0.82, 0.5, 2], [0.86, 0.22, 1]],
       lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
       story: ['You made the Big Dipper! 🥄 It looks like a giant spoon for soup.', 'Long ago, people in Greece imagined it as part of a Great Bear. 🐻 In Britain it\'s called the Plough!'],
-      tip: 'Stargazing tip: the two stars at the end of the spoon point to the North Star! ⭐' },
+      tip: 'Stargazing tip: the two stars on the outer edge of the spoon\'s bowl point to the North Star! ⭐' },
     { id: 'orion', name: 'Orion the Hunter', pic: '🏹', box: [0.8, 1],
       stars: [[0.25, 0.1, 1, '#ffb58a'], [0.72, 0.16, 2], [0.58, 0.48, 2], [0.5, 0.51, 2], [0.42, 0.54, 2], [0.32, 0.92, 2], [0.78, 0.86, 1, '#bcd6ff']],
       lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [5, 6], [6, 2]],
@@ -289,7 +289,9 @@
       SA.save();
       this.updateHud();
       setTimeout(() => {
-        if (SA.scene !== this) return;
+        // Skip if the child already picked another constellation: marking that one "done"
+        // would leave it looking finished but impossible to complete.
+        if (SA.scene !== this || this.cur !== c) return;
         this.done = true;
         SA.audio.play('cheer');
         SA.celebrate(60);

@@ -1,12 +1,14 @@
 # Installed packages and build output (recreated by `npm install` and `npm run build`).
 node_modules/
 www/
+site/
 build/
 *.ipa
 
 # Native projects are generated fresh by Capacitor / Codemagic on every build.
-ios/
-android/
+# Anchored to the top folder, so resources/ios/ (the privacy manifest) is still committed.
+/ios/
+/android/
 
 # Logs and scratch files.
 npm-debug.log*

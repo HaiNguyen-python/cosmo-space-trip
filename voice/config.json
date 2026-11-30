@@ -1,0 +1,9 @@
+{
+  "voice_name": "Teddy Twinkle - Cute Cartoon Boy (ElevenLabs voice library)",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_22050_32",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true, "speed": 0.95 },
+  "seed": 4242,
+  "parallel": 2
+}

@@ -108,6 +108,23 @@
     SA.drawMoonPhase(ctx, 0, 0, r, moon.p);
     ctx.restore();
   };
+  // ---------- The Moon Diary ----------
+  // The 8 Moon shapes in order (NASA's names; "Last Quarter" is also called "Third Quarter").
+  // Each day the child sees tonight's real Moon (Today's Space Fact, or Space Camp's sky watch),
+  // that shape goes into the diary with the day it was first seen. Nothing is lost by missing a
+  // night: every shape comes back next month, about every 29.5 days. There is no streak.
+  SA.MOON_SHAPES = NAMES;
+  SA.MOON_LOOKS = LOOKS;
+  SA.moonSeenCount = () => Object.keys(SA.state.moonSeen || {}).length;
+  SA.logMoon = function () {
+    const moon = SA.moonTonight(), seen = SA.state.moonSeen;
+    if (seen[moon.i]) return { moon, isNew: false };
+    seen[moon.i] = SA.dayKey();
+    if (SA.moonSeenCount() >= 8) SA.state.baseNew = true;   // the Moon Diary sticker
+    SA.save();
+    return { moon, isNew: true };
+  };
+
   SA.renderMoonCanvas = function (px, moon) {
     const c = document.createElement('canvas');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);

@@ -112,6 +112,8 @@
         'Swirl the glowing old gas around and around to make a NEW star! 🌀',
       ];
       SA.ui.hint(tips[this.chapter], 0);
+      this.lastClump = this.t;
+      this.clumpHint = false;
     }
 
     // A chapter is done: let the moment play, then Cosmo explains (the child taps Next).
@@ -216,13 +218,19 @@
     }
 
     tapClump(x, y) {
+      // The moving clumps get easier to catch the longer a child has been trying (up to 2.5 times).
+      const grow = 1 + Math.min(1.5, (this.t - (this.lastClump || 0)) / 20);
       let best = null, bd = 1e9;
       for (const p of this.planets) {
         if (p.made) continue;
         const q = this.clumpPos(p), d = Math.hypot(x - q.x, y - q.y);
-        if (d < (SA.easy() ? 80 : 60) * this.k && d < bd) { best = p; bd = d; }
+        if (d < (SA.easy() ? 80 : 60) * this.k * grow && d < bd) { best = p; bd = d; }
       }
-      if (!best) return;
+      if (!best) {
+        if (grow > 1.6 && !this.clumpHint) { this.clumpHint = true; SA.ui.hint('Tap the little dusty clumps going around the Sun! 👆 Each one becomes a planet.', 5); }
+        return;
+      }
+      this.lastClump = this.t;
       best.made = true;
       best.pop = 1;
       const q = this.clumpPos(best);

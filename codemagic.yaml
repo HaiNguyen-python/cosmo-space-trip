@@ -18,7 +18,7 @@ workflows:
         APP_VERSION: "1.0.0"
         # Your app's Apple ID: App Store Connect > your app > App Information > Apple ID.
         APP_STORE_APPLE_ID: 0000000000
-      node: 20
+      node: 22
       xcode: latest
       cocoapods: default
     triggering:

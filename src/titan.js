@@ -77,6 +77,7 @@
       this.drops = [];
       this.caught = 0;
       this.quietT = 0;
+      this.helpSaid = this.pilotSaid = false;
       this.cam = 0;
       this.chute = 1;   // the parachute, until we land
       this.d = { x: SA.W * 0.4, y: -80 * this.k, vx: 0, vy: 0, tx: null, ty: null, sx: null, sy: null, tilt: 0, spin: 1 };
@@ -165,6 +166,13 @@
           if (dist > 6) { ax = (dx / dist) * Math.min(max, dist * 2.6) - d.vx; ay = (dy / dist) * Math.min(max, dist * 2.6) - d.vy; }
           else { ax = -d.vx; ay = -d.vy; }
           ax *= 2.6; ay *= 2.6;
+        } else if (this.phase === 'play' && this.quietT > 35 && SITES.some(o => !this.found[o.id])) {
+          // Help for a child who has been flying around for a while without finding the next
+          // spot: whenever the finger is off the screen, the drone glides there by itself.
+          const p = this.sitePos(SITES.find(o => !this.found[o.id]));
+          if (!this.pilotSaid) { this.pilotSaid = true; SA.ui.hint('Let me fly us there! 🚁 Let go and watch, or keep flying yourself.', 6); }
+          ax = SA.clamp((p.x - d.x) * 1.2, -200 * k, 200 * k) - d.vx * 1.4;
+          ay = SA.clamp((p.y - d.y) * 1.2, -120 * k, 120 * k) - d.vy * 1.4;
         } else {
           // Thick air and weak gravity: let go and the drone drifts slowly down, swaying a little.
           ax = -d.vx * 1.4 + Math.sin(this.t * 0.8) * 6 * k;
@@ -180,6 +188,14 @@
       d.tilt = SA.lerp(d.tilt, SA.clamp(d.vx / 900, -0.3, 0.3), Math.min(1, dt * 5));
       if (this.phase !== 'play') return;
       this.quietT += dt;
+      // A spoken nudge toward the next spot after a while (the edge arrow is easy to miss).
+      const next = SITES.find(o => !this.found[o.id]);
+      if (next && this.quietT > 18 && !this.helpSaid) {
+        this.helpSaid = true;
+        const left = this.sitePos(next).x < d.x;
+        SA.ui.hint('The next science spot is that way! Follow the arrow ' + (left ? '⬅️' : '➡️') +
+          (next.air ? ' and fly up high, under the rain cloud! 🌧️' : ''), 6);
+      }
       for (const s of SITES) {
         if (this.found[s.id]) continue;
         const p = this.sitePos(s);
@@ -193,6 +209,7 @@
       this.foundN++;
       this.cur = s;
       this.quietT = 0;
+      this.helpSaid = this.pilotSaid = false;
       this.dragging = false;
       this.d.sx = null;
       const p = this.sitePos(s);

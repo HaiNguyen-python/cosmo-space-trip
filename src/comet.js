@@ -75,7 +75,7 @@
       SA.ui.setInfo('☄️ Comet Ride');
       SA.ui.banner('The Comet', SA.NICKNAMES.comet).then(() => SA.scene !== this ? new Promise(() => {}) : SA.ui.say(SA.introLines('comet', [
         'Hop on! Today we\'re riding a COMET! ☄️',
-        'Comets are giant dirty snowballs made of ice, rock and dust. They travel around the Sun on long, stretched-out paths.',
+        'Comets are dirty snowballs, as big as a mountain or a city, made of ice, rock and dust. They travel around the Sun on long, stretched-out paths.',
         'Out here, far from the Sun, it\'s freezing, so our comet has no tail yet. Tap the comet to give it a push! 👆',
       ]))).then(() => {
         if (SA.scene !== this) return;

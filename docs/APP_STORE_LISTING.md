@@ -10,7 +10,7 @@ Ready to paste into App Store Connect. The character limits are Apple's.
 | **Primary category** | Education |
 | **Secondary category** | Games (Educational) |
 | **Kids Category** | Ages 6–8 |
-| **Age rating** | 4+ (answer "None" to every question) |
+| **Age rating** | 4+ (see `IOS_RELEASE.md` step 9 for the 2025–2026 questionnaire, including the new capability and social media questions) |
 | **Content rights** | Contains no third-party content |
 | **Copyright** | © 2026 [Your name] |
 | **Bundle ID** | com.hainguyen.cosmospacetrip |
@@ -34,7 +34,7 @@ Cosmo's Space Trip helps children aged 6 to 9 learn about space by doing, not ju
 💙 NEPTUNE: ride the fastest winds in the Solar System.
 
 BONUS MISSIONS
-🌙 Make the Moon's phases • 🪨 Sort asteroids with a tractor beam • ☄️ Ride a comet and catch a meteor shower • ✨ Watch the life story of a star • 🛰️ Float aboard the Space Station • 🌊 Dive under Europa's ice • 🚁 Fly a drone on Titan • 🌌 Travel to the black hole in the middle of the Milky Way
+🌙 Make the Moon's phases • 🍂 Take Earth around the Sun to see why we have seasons • 🪨 Sort asteroids with a tractor beam • ☄️ Ride a comet and catch a meteor shower • ✨ Watch the life story of a star • 🛰️ Float aboard the Space Station • 🌊 Dive under Europa's ice • 🚁 Fly a drone on Titan • 🌌 Travel to the black hole in the middle of the Milky Way
 
 🎓 EXPERT MISSIONS
 Every planet has a harder version for older explorers, with brand-new facts and a gold Expert badge.
@@ -56,19 +56,20 @@ Every planet has a harder version for older explorers, with brand-new facts and 
 • Find 16 shy critters hiding in the missions.
 • Join up 11 real constellations through Cosmo's telescope.
 • Draw your discoveries in the Space Journal, with a real "Tonight's Moon" page.
+• Keep a Moon Diary: collect all 8 Moon shapes as you see them on real nights.
 • Read postcards from Cosmo's family and help him write back.
 
 ⭐ MORE TO EXPLORE
 • Earn up to 3 stars per mission, and replay to beat your best
 • Dress up Cosmo with hats and rocket paint jobs
-• Collect 17 shiny fact cards
+• Collect 18 shiny fact cards
 • Visit all 8 planets for the Grand Tour, and a secret at the edge of the Solar System...
 
 MADE FOR EVERY YOUNG EXPLORER
 • Everything Cosmo says is read aloud, perfect for early readers
 • No timers, no lives, no "game over": kids can't fail, they just keep exploring
 • Little Explorer mode makes every mission gentler for younger kids
-• Calm effects mode turns down flashing, shaking and confetti
+• Calm effects mode turns down flashing, shaking and confetti, and turns on by itself when the device uses Reduce Motion
 • Short, accurate facts kids love to repeat at the dinner table
 
 SAFE FOR KIDS
@@ -105,10 +106,18 @@ Update text for the version after that:
 Update text for the version after that:
 > New: Cosmo's Space Camp, a 3-minute astronaut workout, brain question and Moon-spotting routine for every day! Play Mission Control as a family in two teams, sing the new Moon Song, and add a science lab and a launch pad to your Mars Base.
 
+Update text for the version after that:
+> New: a Seasons mission! Take Earth around the Sun and see why we have summer and winter (hint: it's the tilt!). Keep a Moon Diary of the real Moon's 8 shapes. And Cosmo now gives extra help whenever a mission gets tricky, so every explorer can finish.
+
+Update text for the version before that:
+> Cosmo now reads more of the game aloud: fact cards (with their numbers), the Space Album, the Wardrobe and every new mission, so children who can't read yet can play on their own. Calm effects switches on by itself when your device uses Reduce Motion, and the planet facts were checked against NASA's latest numbers.
+
 ## URLs
-- **Support URL:** https://<your-github-name>.github.io/<repo-name>/
-- **Privacy Policy URL:** https://<your-github-name>.github.io/<repo-name>/privacy-policy.html
-- **Marketing URL:** optional, leave blank
+- **Support URL:** https://space.haiedutech.com/support.html
+- **Privacy Policy URL:** https://space.haiedutech.com/privacy-policy.html
+- **Marketing URL:** https://space.haiedutech.com/ (the web version; optional)
+
+These work once the website is live (see `WEB_RELEASE.md`).
 
 ## App Privacy
 - "Do you or your third-party partners collect data from this app?" → **No**
@@ -117,7 +126,7 @@ Update text for the version after that:
 ## App Review information
 - **Sign-in required:** No
 - **Notes for the reviewer:**
-  > Cosmo's Space Trip is an offline educational game for children aged 6–8. It has no accounts, ads, analytics, network requests, external links or purchases. The Settings screen (gear icon on the map) is behind a parental gate: answer the multiplication question shown, using the keypad. The "What your child learned" page is inside Settings and is built on the device from saved progress. Progress is stored only on the device.
+  > Cosmo's Space Trip is an offline educational game for children aged 6–8. It has no accounts, ads, analytics, network requests, external links or purchases. The Settings screen (gear icon on the map) is behind a parental gate: answer the multiplication question shown (a two-digit number times a one-digit number, for example 17 × 6) using the keypad, then tap ✓. After 3 wrong answers in a row the gate pauses for 30 seconds. The "What your child learned" page is inside Settings and is built on the device from saved progress. Progress is stored only on the device.
 
 ## Screenshots
 These are ready in `screenshots/`, at 2868×1320 for iPhone 6.9" and 2752×2064 for iPad 13", in this order:

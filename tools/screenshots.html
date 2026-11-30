@@ -65,6 +65,7 @@ Click a link to download a file, then upload them in App Store Connect under the
 <script src="../src/story.js"></script>
 <script src="../src/quizshow.js"></script>
 <script src="../src/marsbase.js"></script>
+<script src="../src/camp.js"></script>
 <script src="../src/base.js"></script>
 <script src="../src/critters.js"></script>
 <script src="png.js"></script>
@@ -540,6 +541,27 @@ Click a link to download a file, then upload them in App Store Connect under the
         s.astros.forEach(a => { a.wait = 9; });
         run(s, 0.5);
         s.astros[1].hi = 0.6;
+        s.fx.list = [];
+        return s;
+      },
+    },
+    {
+      key: 'camp', caption: 'Train at Space Camp', sub: 'a real astronaut workout, every day',
+      make() {
+        // Space Camp, station 1: star jumps, three of five done, Cosmo mid-jump.
+        // The camp scene sets the toy HUD's buttons; this page has no HUD, so give it stand-ins.
+        for (const id of ['btnToyBack', 'toyPick']) {
+          if (document.getElementById(id)) continue;
+          const d = document.createElement('div'); d.id = id; d.hidden = true; document.body.appendChild(d);
+        }
+        SA.state.camp = { days: 2, last: '', seen: true };
+        const s = new SA.CampScene();
+        SA.scene = s;
+        s.enter();
+        s.move = SA.CAMP_MOVES[0];
+        s.startWorkout();
+        for (let i = 0; i < 3; i++) { s.repT = 0; s.rep(); run(s, 0.25); }
+        run(s, 0.12);
         s.fx.list = [];
         return s;
       },

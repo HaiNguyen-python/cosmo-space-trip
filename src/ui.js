@@ -3,12 +3,19 @@
   const $ = id => document.getElementById(id);
   let stage, talkEl, textEl, nextBtn, hearBtn, avCtx, overlay, panel, toastEl;
   let line = '', shown = 0, typing = false, waitMode = false, queue = [], resolveTalk = null, hintLeft = 0;
-  let panelOpen = false, t = 0, toastTimer = 0;
+  let panelOpen = false, t = 0, toastTimer = 0, calmShown = null;
+  let gateWrong = 0, gateLockUntil = 0;   // parental gate: wrong answers in a row, pause end
   let lineCb = null, lineNo = 0, wardCanvas = null, jokeDeck = [];
   const CPS = 42; // typing speed, characters per second
+  // The typewriter steps through whole characters as a reader sees them (graphemes), so an emoji
+  // like 🚀 or 👩‍🚀 never shows up half-typed as "�" or as its separate pieces.
+  const segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
+  const graphemes = s => (segmenter ? Array.from(segmenter.segment(s), g => g.segment) : Array.from(s));
+  let glyphs = [];
 
   function showLine(text) {
-    line = text;
+    line = text == null ? '' : String(text);
+    glyphs = graphemes(line);
     shown = 0;
     typing = true;
     textEl.textContent = '';
@@ -20,7 +27,7 @@
   }
 
   function advance() {
-    if (typing) { shown = line.length; typing = false; textEl.textContent = line; return; }
+    if (typing) { shown = glyphs.length; typing = false; textEl.textContent = line; return; }
     SA.audio.play('click');
     if (queue.length) {
       showLine(queue.shift());
@@ -39,6 +46,14 @@
     const r = resolveTalk;
     resolveTalk = null;
     if (r) r();
+  }
+
+  // Leaving a scene mid-talk: hide Cosmo's bubble WITHOUT finishing the talk. Resolving it
+  // would run the scene's "after talking" step (a quiz, a celebration, the next round) while
+  // the scene is still current, during the fade back to the map.
+  function leaveTalk() {
+    resolveTalk = null;
+    closeTalk();
   }
 
   // Cosmo's face matches what he just said: a big grin for celebrations, wide eyes for surprises.
@@ -127,13 +142,13 @@
       $('btnToyBack').addEventListener('click', () => {
         if (SA.transitioning || panelOpen || !SA.scene || !SA.scene.back) return;
         SA.audio.play('click');
-        closeTalk();
+        leaveTalk();
         SA.scene.back();
       });
       $('btnBack').addEventListener('click', () => {
         if (SA.transitioning || panelOpen) return;
         SA.audio.play('click');
-        closeTalk();
+        leaveTalk();
         SA.go(SA.map, {});
       });
       SA.ui.updateHud();
@@ -141,7 +156,7 @@
     },
 
     // The "Calm effects" setting also tones down CSS animations (sweeps, rays, iris wipe).
-    applyCalm() { document.body.classList.toggle('calm', SA.calm()); },
+    applyCalm() { calmShown = SA.calm(); document.body.classList.toggle('calm', calmShown); },
 
     blocking:() => panelOpen || (!talkEl.hidden && waitMode),
     panelOpen: () => panelOpen,
@@ -230,10 +245,13 @@
 
     tick(dt) {
       t += dt;
+      // Calm effects can follow the device's Reduce Motion setting, which may change while the
+      // game is open; keep the CSS side in step (the canvas effects read SA.calm() every frame).
+      if (SA.calm() !== calmShown) SA.ui.applyCalm();
       if (typing) {
-        shown = Math.min(line.length, shown + CPS * dt);
-        textEl.textContent = line.slice(0, Math.floor(shown));
-        if (shown >= line.length) typing = false;
+        shown = Math.min(glyphs.length, shown + CPS * dt);
+        textEl.textContent = glyphs.slice(0, Math.floor(shown)).join('');
+        if (shown >= glyphs.length) typing = false;
       }
       if (hintLeft > 0 && !typing) {
         hintLeft -= dt;
@@ -355,13 +373,15 @@
           '<div class="panel-actions"><button class="btn ghost hear">🔊 Read to me</button><button class="btn primary ok">' + (opts.isNew ? 'Cool! 👍' : 'Close') + '</button></div>',
           'card-panel' + (opts.isNew ? ' is-new' : ''), opts.isNew);
         panel.querySelector('.fc-art').appendChild(SA.renderBodyCanvas(id, 150));
-        panel.querySelector('.hear').onclick = () => SA.voice.say(b.name + '. ' + b.facts.join(' '));
+        // Read the whole card, stats included, for children who can't read the small print yet.
+        const read = b.name + '. ' + b.stats.map(st => st[1] + ': ' + st[2] + '.').join(' ') + ' ' + b.facts.join(' ');
+        panel.querySelector('.hear').onclick = () => SA.voice.say(read);
         panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); resolve(); };
         if (opts.isNew) {
           SA.audio.play('card');
           SA.celebrate(80);
           SA.voice.say('New card! ' + b.name + '.');
-        }
+        } else SA.voice.say(b.name + '! Tap Read to me to hear its card.');
       });
     },
 
@@ -425,7 +445,7 @@
     },
 
     // ---------- Album ----------
-    album() {
+    album(quiet) {
       openPanel(
         '<div class="panel-kicker">📒 My Space Album</div>' +
         '<p class="panel-sub">Collect a card for every place we visit! <b>' + SA.cardCount() + ' / ' + SA.BODIES.length + '</b></p>' +
@@ -435,10 +455,17 @@
           return '<button class="slot' + (has ? ' has' : '') + '" data-id="' + b.id + '" style="--c:' + b.color + '">' +
             '<div class="slot-art">' + (has ? '' : '?') + '</div><span>' + SA.esc(has ? b.name : '???') + '</span></button>';
         }).join('') + '</div>' +
-        '<div class="panel-actions"><button class="btn primary ok">Close</button></div>', 'album-panel');
+        '<div class="panel-actions"><button class="btn ghost hear" aria-label="Read aloud">🔊</button>' +
+          '<button class="btn ghost diary">🌙 Moon Diary ' + SA.moonSeenCount() + '/8</button><button class="btn primary ok">Close</button></div>', 'album-panel');
+      panel.querySelector('.diary').onclick = () => { SA.audio.play('pop'); SA.ui.moonDiary(() => SA.ui.album(true)); };
+      const n = SA.cardCount();
+      const read = 'My Space Album! You have ' + n + ' of ' + SA.BODIES.length + ' cards. ' +
+        (n ? 'Tap a card to see it again. ' : '') + (n >= SA.BODIES.length ? 'You collected them all! Wow!' : 'Visit more places to collect them all!');
+      if (!quiet) SA.voice.say(read);
+      panel.querySelector('.hear').onclick = () => SA.voice.say(read);
       panel.querySelectorAll('.slot.has').forEach(el => {
         el.querySelector('.slot-art').appendChild(SA.renderBodyCanvas(el.dataset.id, 78));
-        el.onclick = () => { SA.audio.play('pop'); SA.ui.card(el.dataset.id).then(() => SA.ui.album()); };
+        el.onclick = () => { SA.audio.play('pop'); SA.ui.card(el.dataset.id).then(() => SA.ui.album(true)); };
       });
       panel.querySelectorAll('.slot:not(.has)').forEach(el => {
         el.onclick = () => { SA.audio.play('wrong'); SA.ui.toast('Visit this place to unlock its card!'); };
@@ -490,7 +517,8 @@
 
     // ---------- Cosmo's Wardrobe ----------
     // Hats and rocket paints unlock as total stars grow. Stars are never spent.
-    wardrobe(tab) {
+    wardrobe(tab, quiet) {
+      const opening = !tab;
       tab = tab || 'hats';
       SA.state.wardNew = false;
       SA.save();
@@ -515,7 +543,12 @@
             '<canvas width="140" height="140"></canvas><span>' + (ok ? SA.esc(it.name) : it.built ? '🔒 Build one 🔧' : it.tour ? '🔒 Grand Tour' : it.story ? '🔒 💌 Postcards' : it.expert ? '🔒 🎓 ' + SA.expertCount() + '/' + it.expert : '🔒 ⭐ ' + it.need) + '</span></button>';
         }).join('') + '</div>' +
         '<p class="panel-sub small">Earn stars in missions and quizzes to unlock more. Replay missions to beat your best!</p>' +
-        '<div class="panel-actions"><button class="btn primary ok">Done</button></div>', 'ward-panel');
+        '<div class="panel-actions"><button class="btn ghost hear" aria-label="Read aloud">🔊</button><button class="btn primary ok">Done</button></div>', 'ward-panel');
+      const TAB_SAID = { hats: 'Hats! Tap one to put it on me.', paints: 'Rocket paint! Tap a colour for our rocket.', shape: 'Rockets! Pick which rocket we fly.' };
+      const read = 'My Wardrobe! You have ' + total + ' stars. ' + TAB_SAID[tab] + ' Earn more stars to unlock more.';
+      if (opening) SA.voice.say(read);
+      else if (!quiet) SA.voice.say(TAB_SAID[tab]);
+      panel.querySelector('.hear').onclick = () => SA.voice.say(read);
       wardCanvas = panel.querySelector('.ward-preview');
       panel.querySelectorAll('.tab').forEach(b => {
         b.onclick = () => { SA.audio.play('click'); SA.ui.wardrobe(b.dataset.tab); };
@@ -541,7 +574,8 @@
           else if (tab === 'shape') SA.state.rocketShape = it.id;
           else SA.state.paint = it.id;
           SA.save();
-          SA.ui.wardrobe(tab);
+          SA.ui.wardrobe(tab, true);
+          SA.voice.say(it.name + (tab === 'hats' ? (it.id === 'none' ? '. ' : '! How do I look?') : '! Ready to fly!'));
         };
       });
       panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };
@@ -555,7 +589,7 @@
       let status, said;
       if (done && best) { status = '<div class="pc-stars">' + starRow(best.m) + '</div><small>Your best · replay to beat it!</small>'; said = 'You got ' + best.m + (best.m === 1 ? ' star' : ' stars') + ' here.'; }
       else if (done) { status = '<div class="pc-new">✅ Explored!</div><small>Replay to earn stars!</small>'; said = 'You explored it! Replay to earn stars.'; }
-      else if (open) { status = '<div class="pc-new">✨ New mission!</div>'; said = 'New mission!'; }
+      else if (open) { status = '<div class="pc-new">✨ New mission!</div>'; said = 'New mission! Tap the rocket button to fly there!'; }
       else {
         const prev = SA.BONUS[id] || SA.MISSIONS[SA.MISSIONS.indexOf(id) - 1];
         const verb = prev === 'pluto' ? 'Find ' : 'Finish ';
@@ -587,7 +621,7 @@
           '</div>' +
         '</div>' +
         '<div class="panel-actions pc-actions">' +
-          (open ? '<button class="btn primary fly">🚀 Fly there!</button>' : '') +
+          (open ? '<button class="btn primary fly' + (done ? '' : ' go') + '">🚀 Fly there!</button>' : '') +
           (ex ? '<button class="btn expert-btn">🎓 Expert</button>' : '') +
           (SA.state.cards[id] ? '<button class="btn ghost cardbtn">📇 Fact card</button>' : '') +
           bonusIds.map(k => '<button class="btn ghost bonus" data-id="' + k + '">' + SA.esc(SA.MISSION_NAMES[k]) + (bonusIds.length > 1 ? '' : ' (bonus)') + '</button>').join('') +
@@ -618,20 +652,61 @@
     dailyFact() {
       const days = Math.floor(Date.now() / 86400000);
       const fact = SA.DAILY_FACTS[days % SA.DAILY_FACTS.length];
-      const moon = SA.moonTonight();
+      const logged = SA.logMoon(), moon = logged.moon, nSeen = SA.moonSeenCount();
+      const newShape = logged.isNew ? 'A new shape for your Moon Diary! That makes ' + nSeen + ' of 8.' : '';
       openPanel(
         '<div class="daily">' +
           '<div class="daily-burst">🌟</div>' +
           '<div class="panel-kicker">Today\'s Space Fact</div>' +
           '<p class="daily-fact">' + SA.esc(fact) + '</p>' +
-          '<div class="daily-moon"><span class="dm-art"></span><span><b>Tonight\'s Moon: ' + SA.esc(moon.name) + '</b><small>' + SA.esc(moon.tip) + '</small></span></div>' +
-          '<div class="panel-actions"><button class="btn ghost hear">🔊 Read to me</button><button class="btn primary ok">Wow! 🤩</button></div>' +
+          '<div class="daily-moon"><span class="dm-art"></span><span><b>Tonight\'s Moon: ' + SA.esc(moon.name) + '</b><small>' + SA.esc(moon.tip) + '</small>' +
+            (newShape ? '<small class="dm-new">✨ ' + newShape + '</small>' : '') + '</span></div>' +
+          '<div class="panel-actions"><button class="btn ghost hear">🔊 Read to me</button><button class="btn ghost diary">🌙 Moon Diary</button><button class="btn primary ok">Wow! 🤩</button></div>' +
         '</div>', 'daily-panel', true);
       panel.querySelector('.dm-art').appendChild(SA.renderMoonCanvas(54, moon));
       SA.audio.play('card');
-      SA.voice.say('Today\'s space fact! ' + fact);
-      panel.querySelector('.hear').onclick = () => SA.voice.say(fact + ' Tonight\'s Moon: ' + moon.name + '. ' + moon.tip);
+      SA.voice.say('Today\'s space fact! ' + fact + (newShape ? ' ' + newShape : ''));
+      panel.querySelector('.hear').onclick = () => SA.voice.say(fact + ' Tonight\'s Moon: ' + moon.name + '. ' + moon.tip + (newShape ? ' ' + newShape : ''));
+      panel.querySelector('.diary').onclick = () => { SA.audio.play('pop'); SA.ui.moonDiary(); };
       panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };
+    },
+
+    // ---------- The Moon Diary (from Today's Space Fact and the album) ----------
+    // The 8 Moon shapes in order. A shape lights up once the child has seen it on a real night.
+    // Gentle on purpose: no calendar of missed days, no streak, and every shape comes back next month.
+    moonDiary(onClose) {
+      const seen = SA.state.moonSeen, n = SA.moonSeenCount(), tonight = SA.moonTonight();
+      const tomorrow = SA.moonTonight(new Date(Date.now() + 86400000));
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const when = k => { const d = k.split('-'); return +d[2] + ' ' + (MONTHS[+d[1] - 1] || ''); };
+      const soon = n < 8 && !seen[tomorrow.i] && tomorrow.i !== tonight.i;
+      const note = n >= 8 ? 'You found all 8 shapes! 🎉 The Moon keeps going round and round, and so does its pattern.'
+        : soon ? 'Tomorrow night the Moon may show a new shape. Come and see! 🔭'
+        : 'Missed a night? That\'s OK! The Moon shows every shape again next month. 🌙';
+      openPanel(
+        '<div class="panel-kicker">🌙 My Moon Diary <span class="qnum">' + n + ' / 8</span></div>' +
+        '<p class="panel-sub">The Moon\'s shape changes a little every night. Collect all 8 shapes! It takes about 29 and a half days to show them all, then it starts again.</p>' +
+        '<div class="moon-diary">' + SA.MOON_SHAPES.map((name, i) =>
+          '<button class="md-slot' + (seen[i] ? ' has' : '') + (tonight.i === i ? ' tonight' : '') + '" data-i="' + i + '">' +
+            '<span class="md-art">' + (seen[i] ? '' : '?') + '</span><b>' + SA.esc(name) + '</b>' +
+            '<small>' + (tonight.i === i ? '⭐ Tonight' : seen[i] ? 'Seen ' + when(seen[i]) : 'Still to come') + '</small></button>').join('') +
+        '</div>' +
+        '<p class="panel-sub small md-note">' + SA.esc(note) + '</p>' +
+        '<div class="panel-actions"><button class="btn ghost hear" aria-label="Read aloud">🔊</button><button class="btn primary ok">Close</button></div>', 'moon-diary-panel');
+      panel.querySelectorAll('.md-slot.has .md-art').forEach(el => {
+        el.appendChild(SA.renderMoonCanvas(64, { p: +el.parentNode.dataset.i / 8 }));
+      });
+      const read = 'My Moon Diary! You have seen ' + n + ' of the 8 Moon shapes. Tonight\'s Moon is a ' + tonight.name + '. ' + note.replace(/[🎉🔭🌙]/gu, '');
+      SA.voice.say(read);
+      panel.querySelector('.hear').onclick = () => SA.voice.say(read);
+      panel.querySelectorAll('.md-slot').forEach(el => {
+        el.onclick = () => {
+          const i = +el.dataset.i;
+          SA.audio.play(seen[i] ? 'pop' : 'click');
+          SA.voice.say(SA.MOON_SHAPES[i] + '! ' + (seen[i] ? 'It looks like ' + SA.MOON_LOOKS[i] + '.' : 'This shape is still to come. Watch for it!'));
+        };
+      });
+      panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); if (onClose) onClose(); };
     },
 
     // ---------- Space jokes ----------
@@ -645,34 +720,42 @@
     // ---------- Parental gate ----------
     // Apple's Kids Category asks for a gate before grown-up areas. A multiplication question
     // typed on a keypad is easy for adults and hard to guess for young children.
+    // A two-digit number times a one-digit number (e.g. 17 × 6): easy for an adult, beyond
+    // the times tables a 6-9 year old knows. Three wrong answers in a row pause the gate for
+    // 30 seconds (kept across closing and reopening it), so guessing doesn't get in.
     parentGate() {
       return new Promise(resolve => {
-        let a, b, typed = '', settled = false, retry = 0;
+        let a, b, typed = '', settled = false, retry = 0, told = false;
         const finish = ok => { settled = true; clearTimeout(retry); closePanel(); resolve(ok); };
         const ask = () => {
           if (settled) return;
-          a = 3 + Math.floor(Math.random() * 7);
-          b = 3 + Math.floor(Math.random() * 7);
+          a = 12 + Math.floor(Math.random() * 18);   // 12-29
+          b = 3 + Math.floor(Math.random() * 7);     // 3-9
           typed = '';
+          const waitS = Math.ceil((gateLockUntil - Date.now()) / 1000);
           openPanel(
             '<div class="gate">' +
               '<div class="panel-kicker">🔒 For grown-ups</div>' +
               '<p class="panel-sub">Please ask a grown-up to answer:</p>' +
-              '<h2>What is ' + a + ' × ' + b + '?</h2>' +
+              (waitS > 0 ? '<h2 class="gate-wait">Please ask a grown-up.<br>Try again in ' + waitS + ' seconds.</h2>' : '<h2>What is ' + a + ' × ' + b + '?</h2>') +
               '<div class="gate-answer">&nbsp;</div>' +
               '<div class="keypad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map(k =>
                 '<button data-k="' + k + '">' + k + '</button>').join('') + '</div>' +
               '<div class="panel-actions"><button class="btn ghost cancel">Cancel</button></div>' +
             '</div>', 'gate-panel');
+          if (!told) { told = true; SA.voice.say('This part is for grown-ups. Please ask a grown-up to help!'); }
+          if (waitS > 0) retry = setTimeout(() => { retry = 0; ask(); }, gateLockUntil - Date.now() + 50);   // a fresh question when the pause ends
           const out = panel.querySelector('.gate-answer');
           panel.querySelectorAll('.keypad button').forEach(btn => {
             btn.onclick = () => {
               if (retry) return;   // a wrong answer is shaking; a fresh question is on its way
+              if (Date.now() < gateLockUntil) return;
               const k = btn.dataset.k;
               SA.audio.play('click');
               if (k === '⌫') typed = typed.slice(0, -1);
               else if (k === '✓') {
-                if (typed && +typed === a * b) { finish(true); return; }
+                if (typed && +typed === a * b) { gateWrong = 0; finish(true); return; }
+                if (++gateWrong >= 3) { gateWrong = 0; gateLockUntil = Date.now() + 30000; }
                 out.classList.remove('wrong');
                 void out.offsetWidth;
                 out.classList.add('wrong');
@@ -704,7 +787,7 @@
         [done.length + '/' + all.length, 'missions'], [SA.totalStars() + '/' + SA.maxStars(), 'stars'],
         [SA.cardCount() + '/' + SA.BODIES.length, 'fact cards'], [SA.critters.count() + '/' + SA.CRITTERS.length, 'critters'],
         [skyDone.length + '/' + sky.length, 'constellations'], [SA.expertCount() + '/8', 'Expert badges'],
-        [String(st.camp ? st.camp.days : 0), 'Space Camp days'],
+        [String(st.camp ? st.camp.days : 0), 'Space Camp days'], [SA.moonSeenCount() + '/8', 'Moon shapes seen'],
       ];
       const missions = all.map(id => '<li class="' + (st.done[id] ? '' : 'todo') + '">' + (st.done[id] ? '✅ ' : '⬜ ') +
         '<b>' + SA.esc(place(id)) + '</b>: ' + SA.esc(name(id)) + (st.done[id] ? ' <span>' + stars(id) + (st.expert[id] ? ' · 🎓 Expert' : '') + '</span>' : '') +
@@ -743,6 +826,42 @@
 
     // ---------- Settings (grown-ups) ----------
     settings() {
+      // Web version only: full screen, install, and the progress backup file (see web.js).
+      const web = SA.web && SA.web.isWeb ? SA.web : null;
+      let msg = '', pending = null;
+      const fileIn = document.createElement('input');
+      fileIn.type = 'file';
+      fileIn.accept = '.json,application/json';
+      fileIn.onchange = () => {
+        const f = fileIn.files && fileIn.files[0];
+        if (!f) return;
+        if (f.size > 4e6) { msg = 'That file is too big to be a Cosmo backup.'; render(); return; }
+        const r = new FileReader();
+        r.onload = () => {
+          const b = web.readBackup(String(r.result || ''));
+          if (!b.ok) { pending = null; msg = b.why; }
+          else { pending = b; msg = ''; }
+          render();
+        };
+        r.onerror = () => { msg = 'That file could not be read.'; render(); };
+        r.readAsText(f);
+      };
+      const webRows = () => {
+        if (!web) return '';
+        let h = '';
+        if (web.canFullscreen) h += '<button class="toggle" data-k="full">⛶ Full screen <b>' + (web.isFullscreen() ? 'On' : 'Off') + '</b></button>';
+        const ik = web.installKind();
+        if (ik) h += '<button class="toggle" data-k="install"><span>📲 Add the game to this device<small>It opens like an app and plays without the internet</small></span><b>' + (ik === 'ios' ? 'How?' : 'Add') + '</b></button>';
+        h += '<button class="toggle" data-k="backup"><span>💾 Save a backup file<small>Progress lives in this browser. A backup keeps it safe if the browser is cleared.</small></span><b>Save</b></button>';
+        if (pending) {
+          const when = pending.made ? new Date(pending.made) : null;
+          const day = when && !isNaN(when) ? ' from ' + when.toLocaleDateString() : '';
+          h += '<button class="toggle danger" data-k="restore">⚠️ Replace this progress with the backup' + SA.esc(day) + ' (' + pending.stars + ' ⭐)? Tap to confirm</button>';
+        } else {
+          h += '<button class="toggle" data-k="load"><span>📂 Load a backup file<small>Bring progress back, or move it to another device</small></span><b>Load</b></button>';
+        }
+        return h;
+      };
       const render = () => {
         openPanel(
           '<div class="panel-kicker">⚙️ Settings</div>' +
@@ -750,24 +869,57 @@
             '<button class="toggle" data-k="sound">🔊 Sounds <b>' + (SA.state.muted ? 'Off' : 'On') + '</b></button>' +
             '<button class="toggle" data-k="music">🎵 Music <b>' + (SA.state.music !== false ? 'On' : 'Off') + '</b></button>' +
             '<button class="toggle" data-k="voice">🗣️ Read aloud <b>' + (SA.state.voice ? 'On' : 'Off') + '</b></button>' +
+            (SA.state.voice && !SA.voice.hasRecorded() && SA.voice.choices().length > 1
+              ? '<button class="toggle" data-k="voicepick"><span>🎙️ Cosmo&#39;s voice<small>' + SA.esc(SA.voice.current().replace(/^Microsoft |^Google /, '').replace(/ - .*$/, '').slice(0, 44)) +
+                (SA.state.voiceName ? '' : ' (best on this device)') + '. Tap to hear the next one.</small></span><b>Change</b></button>'
+              : '') +
             '<button class="toggle" data-k="easy"><span>🧸 Little Explorer mode<small>Easier missions for younger kids</small></span><b>' + (SA.easy() ? 'On' : 'Off') + '</b></button>' +
-            '<button class="toggle" data-k="calm"><span>😌 Calm effects<small>Less flashing, shaking and confetti</small></span><b>' + (SA.calm() ? 'On' : 'Off') + '</b></button>' +
+            '<button class="toggle" data-k="calm"><span>😌 Calm effects<small>' +
+              (SA.calmFollowsDevice() && SA.deviceCalm() ? 'On because this device has Reduce Motion turned on' : 'Less flashing, shaking and confetti') + '</small></span><b>' + (SA.calm() ? 'On' : 'Off') + '</b></button>' +
             '<button class="toggle" data-k="hemi"><span>🌏 Night sky tips for<small>The half of the world you live in (for "Tonight\'s sky")</small></span><b>' + (SA.state.hemi === 'south' ? 'South' : 'North') + '</b></button>' +
+            webRows() +
             '<button class="toggle" data-k="report"><span>📖 What your child learned<small>Missions, facts and things to try together</small></span><b>Open</b></button>' +
             '<button class="toggle danger" data-k="reset">🗑️ Start over</button>' +
           '</div>' +
-          '<p class="panel-sub small">For grown-ups: no ads, no accounts and no data leaves this device.</p>' +
+          (msg ? '<p class="panel-sub small web-msg">' + SA.esc(msg) + '</p>' : '') +
+          '<p class="panel-sub small">For grown-ups: no ads, no accounts and no data leaves this device.' +
+            (web ? ' Progress is saved in this web browser only.' : '') + '</p>' +
           '<div class="panel-actions"><button class="btn primary ok">Close</button></div>', 'settings-panel');
         let armed = false;
         panel.querySelectorAll('.toggle').forEach(btn => {
           btn.onclick = () => {
             const k = btn.dataset.k;
             if (k === 'report') { SA.audio.play('click'); SA.ui.parentReport(); return; }
+            if (k === 'voicepick') {
+              // Step through the best voices on this device; the first one is the automatic pick.
+              const list = SA.voice.choices(), cur = SA.voice.current();
+              const nextName = list[(list.indexOf(cur) + 1) % list.length];
+              SA.voice.choose(nextName === list[0] ? '' : nextName);
+              SA.save();
+              render();
+              SA.voice.say("Hi! I'm Cosmo. Let's explore the planets together!");
+              return;
+            }
+            if (web && k === 'full') { SA.audio.play('click'); web.toggleFullscreen(); setTimeout(render, 350); return; }
+            if (web && k === 'install') {
+              SA.audio.play('click');
+              if (web.installKind() === 'ios') { msg = 'In Safari, tap the Share button (a square with an arrow), then "Add to Home Screen".'; render(); }
+              else web.install().then(render);
+              return;
+            }
+            if (web && k === 'backup') { SA.audio.play('click'); web.downloadBackup(); msg = 'Backup saved in this device\'s downloads.'; render(); return; }
+            if (web && k === 'load') { SA.audio.play('click'); msg = ''; fileIn.value = ''; fileIn.click(); return; }
+            if (web && k === 'restore') {
+              SA.audio.play('click');
+              if (!web.restoreBackup(pending)) { pending = null; msg = 'The backup could not be saved in this browser.'; render(); }
+              return;
+            }
             if (k === 'sound') { SA.state.muted = !SA.state.muted; SA.audio.setMuted(SA.state.muted); }
             if (k === 'music') { SA.state.music = SA.state.music === false; SA.audio.setMusicOn(SA.state.music); }
             if (k === 'voice') { SA.state.voice = !SA.state.voice; if (!SA.state.voice) SA.voice.stop(); }
             if (k === 'easy') SA.state.easy = !SA.state.easy;
-            if (k === 'calm') { SA.state.calm = !SA.state.calm; SA.ui.applyCalm(); }
+            // A grown-up's choice here wins over the device's Reduce Motion setting from now on.
+            if (k === 'calm') { SA.state.calm = !SA.calm(); SA.ui.applyCalm(); }
             if (k === 'hemi') SA.state.hemi = SA.state.hemi === 'south' ? 'north' : 'south';
             if (k === 'reset') {
               if (!armed) { armed = true; btn.innerHTML = '⚠️ Tap again to erase all progress'; return; }
@@ -777,6 +929,7 @@
               SA.go(SA.title, {});
               return;
             }
+            msg = '';
             SA.save();
             SA.audio.play('click');
             render();

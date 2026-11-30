@@ -253,7 +253,13 @@
     }
     groundY(x) { const dx = x - this.gx; return this.gy - Math.sqrt(Math.max(0, this.gR * this.gR - dx * dx)); }
 
-    resize() { this.layout(); }
+    // After a size change (iPad Split View, rotating), stickers near the top could end up under
+    // the bar, where they can't be grabbed.
+    resize() {
+      this.layout();
+      this.barBottom = this.hudBottom();
+      for (const st of SA.state.base) this.keepClear(st);
+    }
 
     enter() {
       SA.ui.setScene('base');
@@ -270,6 +276,7 @@
       const wasNew = SA.state.baseNew;
       SA.state.baseNew = false;
       // (The HUD is shown by setScene above, so its size is known here.)
+      this.barBottom = this.hudBottom();
       for (const s of SA.state.base) this.keepClear(s);
       SA.save();
       SA.ui.updateHud();
@@ -483,7 +490,8 @@
     }
 
     stickerR(s) { return 34 * this.k * (s.s || 1); }
-    binPos() { return { x: SA.W / 2, y: 64 * this.k, r: 46 * this.k }; }
+    // Just below the top bar: on phones the bar's buttons reach the middle of the screen.
+    binPos() { return { x: SA.W / 2, y: Math.max(64 * this.k, (this.barBottom || 0) + 30 * this.k), r: 46 * this.k }; }
 
     // ---------- Input ----------
     onDown(x, y) {

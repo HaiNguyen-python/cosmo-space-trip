@@ -52,6 +52,8 @@
     showTeams: false, // Mission Control: the last show was a two-team family show
     familyShows: 0,  // family (two-team) quiz shows played
     camp: { days: 0, last: '', seen: false }, // Cosmo's Space Camp: days of camp done (not a streak) and the last day
+    news10: false,   // ...and about the Moon Diary and the Seasons mission
+    moonSeen: {},    // Moon Diary: Moon shape 0-7 -> the day it was first seen on a real night (see sky-today.js)
     muted: false,
     music: true,
     voice: true,
@@ -78,6 +80,9 @@
     if (typeof s.paint !== 'string') s.paint = 'classic';
     if (typeof s.at !== 'string') s.at = 'earth';
     if (s.hemi !== 'south') s.hemi = 'north';
+    if (typeof s.voiceName !== 'string') s.voiceName = '';   // Cosmo's device voice chosen in Settings ('' = automatic)
+    // Calm effects: true/false once chosen in Settings; unset follows the device's Reduce Motion.
+    if (s.calm != null && typeof s.calm !== 'boolean') s.calm = !!s.calm;
     const my = s.myStars;
     if (my && !(isFinite(my.seed) && Array.isArray(my.lines) && my.lines.every(l => Array.isArray(l) && l.length === 2 && l.every(isFinite)))) s.myStars = null;
     if (s.myStars && typeof s.myStars.name !== 'string') s.myStars.name = 'My own constellation';
@@ -117,6 +122,10 @@
     s.familyShows = SA.clamp(Math.floor(+s.familyShows) || 0, 0, 9999);
     s.showTeams = !!s.showTeams;
     s.moonSongDone = !!s.moonSongDone;
+    // Moon Diary: only the 8 shapes (0-7), each with the day it was first seen.
+    const ms = obj(s.moonSeen) ? s.moonSeen : {};
+    s.moonSeen = {};
+    for (const k of Object.keys(ms)) if (/^[0-7]$/.test(k) && typeof ms[k] === 'string' && ms[k]) s.moonSeen[k] = ms[k];
     // Greenhouse pots: a known plant, how many days it has been watered (0-4), the last day watered.
     const g = obj(s.garden) ? s.garden : {};
     const PLANTS = ['lettuce', 'zinnia', 'tomato', 'shroom', 'tulip'];
@@ -143,15 +152,18 @@
   // The sticker "pop" animation is screen-only and never needs saving.
   const skipAnim = (k, v) => (k === 'pop' ? undefined : v);
   SA.save = function () {
+    if (SA.restoring) return;   // a backup file is being put in place (see web.js)
     const json = JSON.stringify(SA.state, skipAnim);
     try { localStorage.setItem(KEY, json); } catch (e) { /* ignore */ }
     if (SA.native) SA.native.persist(json);
   };
   SA.resetProgress = function () {
-    const keep = { muted: SA.state.muted, music: SA.state.music, voice: SA.state.voice, easy: SA.state.easy, calm: SA.state.calm, hemi: SA.state.hemi };    SA.state = Object.assign(SA.defaultState(), keep);
+    const keep = { muted: SA.state.muted, music: SA.state.music, voice: SA.state.voice, easy: SA.state.easy, calm: SA.state.calm, hemi: SA.state.hemi, voiceName: SA.state.voiceName };
+    SA.state = Object.assign(SA.defaultState(), keep);
     SA.save();
     // The Space Journal's drawings are kept apart from the save; starting over clears them too.
     try { localStorage.removeItem(SA.JOURNAL_KEY); } catch (e) { /* ignore */ }
+    if (SA.native) SA.native.forget(SA.JOURNAL_KEY);   // or the backup would bring the drawings back
   };
   SA.JOURNAL_KEY = 'cosmo-space-trip-journal';
 
@@ -176,7 +188,12 @@
 
   // Player-friendly options from Settings.
   SA.easy = () => !!SA.state.easy;     // Little Explorer mode: gentler versions of every mission
-  SA.calm = () => !!SA.state.calm;     // Calm effects: less flashing, shaking and confetti
+  // Calm effects: less flashing, shaking and confetti. Until a grown-up sets it in Settings
+  // (state.calm stays unset), it follows the device's own "Reduce Motion" accessibility setting.
+  const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  SA.deviceCalm = () => !!(motionQuery && motionQuery.matches);
+  SA.calmFollowsDevice = () => typeof SA.state.calm !== 'boolean';
+  SA.calm = () => (SA.calmFollowsDevice() ? SA.deviceCalm() : SA.state.calm);
 
   // Short intros when replaying a mission: a quick hello plus the how-to-play line.
   SA.introLines = function (id, lines) {

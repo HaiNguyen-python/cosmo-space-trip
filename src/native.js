@@ -18,21 +18,32 @@
 
     // iOS may clear web storage when the device is low on space, so saves are mirrored
     // in native Preferences and restored from there if the web copy is missing.
+    // Covers the game save and the Space Journal's drawings (each has its own key).
     async restore() {
       const prefs = plugin('Preferences');
       if (!prefs) return;
-      try {
-        let has = false;
-        try { has = !!localStorage.getItem(SA.SAVE_KEY); } catch (e) { /* ignore */ }
-        if (has) return;
-        const r = await prefs.get({ key: SA.SAVE_KEY });
-        if (r && r.value) localStorage.setItem(SA.SAVE_KEY, r.value);
-      } catch (e) { /* play without the backup */ }
+      for (const key of [SA.SAVE_KEY, SA.JOURNAL_KEY]) {
+        if (!key) continue;
+        try {
+          // A damaged web copy counts as missing: otherwise the game would start fresh and the
+          // next save would overwrite the good backup.
+          let has = false;
+          try { const v = JSON.parse(localStorage.getItem(key)); has = !!v && typeof v === 'object'; } catch (e) { has = false; }
+          if (has) continue;
+          const r = await prefs.get({ key });
+          if (r && r.value) localStorage.setItem(key, r.value);
+        } catch (e) { /* play without the backup */ }
+      }
     },
 
-    persist(json) {
+    persist(json, key) {
       const prefs = plugin('Preferences');
-      if (prefs) quiet(prefs.set({ key: SA.SAVE_KEY, value: json }));
+      if (prefs) quiet(prefs.set({ key: key || SA.SAVE_KEY, value: json }));
+    },
+
+    forget(key) {
+      const prefs = plugin('Preferences');
+      if (prefs) quiet(prefs.remove({ key }));
     },
 
     hapticFor(sfx) {

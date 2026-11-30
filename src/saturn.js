@@ -250,7 +250,7 @@
       }
       await SA.ui.say([
         'You visited Enceladus, Titan and Mimas! 🎉',
-        'Saturn is so light for its size that it would float in a giant bathtub of water!',
+        'Saturn is made of such light gas that it would float in a giant bathtub of water!',
         'And Saturn has more moons than any other planet. 🌙',
       ]);
       SA.finishPlanet('saturn', stars);

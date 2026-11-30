@@ -26,7 +26,7 @@
     earth: ['daynight', ['Wheee! Every spin of Earth makes one day and one night! 🌍', 'Earth is the only planet we know of with life. Hi, everybody! 👋']],
     mars: ['sneeze', ['Achoo! Mars is covered in rusty red dust! 🤧', 'Mars has two tiny moons, Phobos and Deimos!']],
     jupiter: ['wobble', ['Jupiter spins the fastest of all. A day there is only about 10 hours! 🌀', 'Jupiter is so big that all the other planets could fit inside it!']],
-    saturn: ['float', ['Saturn is so light it could float in a giant bathtub! 🛁', 'Saturn\'s rings are made of ice and rock. Some chunks are as big as a house!']],
+    saturn: ['float', ['Saturn is made of such light gas it could float in a giant bathtub! 🛁', 'Saturn\'s rings are made of ice and rock. Some chunks are as big as a house!']],
     uranus: ['roll', ['Uranus rolls around the Sun on its side, like a ball! 🎳', 'Uranus is an ice giant. It looks blue-green because of a gas called methane.']],
     neptune: ['whoosh', ['Whoosh! Neptune has the fastest winds in the Solar System! 💨', 'Neptune is so far away that one trip around the Sun takes 165 years!']],
   };
@@ -177,7 +177,9 @@
         ]).then(() => { SA.state.introSeen = true; this.markNews(); });
       } else if (news && news.length) {
         SA.ui.say(news).then(() => this.markNews());
-      } else if (opts.completed && !SA.state.tourDone && SA.MISSIONS.every(id => SA.state.done[id])) {
+      } else if (!SA.state.tourDone && SA.MISSIONS.every(id => SA.state.done[id])) {
+        // Any map visit, not only the one right after a mission: if the app was closed on
+        // Neptune's quiz or card, the Grand Tour (and Pluto) still happens next time.
         this.grandTour();
       } else if (opts.completed) {
         const id = opts.completed;
@@ -254,10 +256,10 @@
     // told once; someone who missed several hears one combined version, not a long stack.
     newsLines() {
       const st = SA.state, lines = [];
-      const base = !st.news2, sky = !st.news3, toys = !st.news4, v6 = !st.news6, v7 = !st.news7, v8 = !st.news8, v9 = !st.news9;
+      const base = !st.news2, sky = !st.news3, toys = !st.news4, v6 = !st.news6, v7 = !st.news7, v8 = !st.news8, v9 = !st.news9, v10 = !st.news10;
       const open = id => SA.isUnlocked(id) && !st.done[id];
       const and = list => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
-      if (base + sky + toys + v6 + v7 + v8 + v9 > 1) lines.push('Welcome back, explorer! Lots of new things arrived while you were away! 🎉');
+      if (base + sky + toys + v6 + v7 + v8 + v9 + v10 > 1) lines.push('Welcome back, explorer! Lots of new things arrived while you were away! 🎉');
       if (base) {
         lines.push('I built a Space Base! 🏠 Tap the 🏠 button to visit me at home and decorate it! And shy space critters hide in every mission now. Tap one when it peeks in! 🐾');
       }
@@ -301,6 +303,9 @@
       if (v6 && open('europa')) fresh.push('europa');
       if (v6 && open('galaxy')) fresh.push('galaxy');
       if (v7 && open('titan')) fresh.push('titan');
+      if (v10 && open('seasons')) fresh.push('seasons');
+      // This round: the Moon Diary (in Today's Space Fact and the album). Short, and only once.
+      if (v10 && st.done.earth) lines.push('New! A Moon Diary 🌙 Every day, tonight\'s real Moon shape goes into it. Find it in Today\'s Space Fact or your 📒 album. Can you collect all 8 shapes?');
       const name = k => SA.MISSION_NAMES[k].replace(/^\S+ /, '');
       if (fresh.length === 1 && fresh[0] === 'iss' && !lines.length) {
         // The only news: the space station now opens after Saturn, and this player is past Saturn.
@@ -310,12 +315,12 @@
       } else if (fresh.length) {
         lines.push('Bonus missions are waiting for you: ' + and(fresh.map(name)) + '! Look for the glowing spots on the map. ✨');
       }
-      if (base + sky + toys + v6 + v7 + v8 + v9 === 1 && lines.length) lines[0] = 'Guess what? ' + lines[0];
+      if (base + sky + toys + v6 + v7 + v8 + v9 + v10 === 1 && lines.length) lines[0] = 'Guess what? ' + lines[0];
       return lines;
     }
     markNews() {
       const st = SA.state;
-      st.news2 = st.news3 = st.news4 = st.news5 = st.news6 = st.news7 = st.news8 = st.news9 = true;
+      st.news2 = st.news3 = st.news4 = st.news5 = st.news6 = st.news7 = st.news8 = st.news9 = st.news10 = true;
       if (st.rocketBuild && !st.rocketShape) st.rocketShape = 'mine';   // told about it just now
       SA.save();
     }
@@ -581,7 +586,8 @@
 
     // The little spiral galaxy at the top of the map: the Galaxy Trip, once Pluto is found.
     // (Kept in the open sky between Saturn and Neptune, below the buttons along the top.)
-    galaxyPos() { return { x: SA.W * 0.85, y: SA.H * 0.19 }; }
+    // A little lower on phones (shorter game height), where the top bar covers more of the screen.
+    galaxyPos() { return { x: SA.W * 0.85, y: SA.H * (SA.H < 700 ? 0.25 : 0.19) }; }
     tapGalaxy() {
       SA.audio.play('pop');
       const p = this.galaxyPos();
@@ -610,6 +616,7 @@
       if (id === 'europa') n = this.moonPos(this.node('jupiter'), MOONS.jupiter[1], 1);
       if (id === 'titan') n = this.moonPos(this.node('saturn'), MOONS.saturn[0], 0);
       if (id === 'galaxy') n = this.galaxyPos();
+      if (id === 'seasons') n = this.node('earth');   // a trip around the Sun starts from Earth
       const to = { x: n.x, y: n.y };
       const mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - 160 };
       this.flight = { id, from, mid, to, t: 0, dur: 1.3 };
@@ -787,8 +794,8 @@
       ctx.fillStyle = glow;
       SA.circle(ctx, p.x, p.y, 26); ctx.fill();
       SA.drawRock(ctx, p.x, p.y, 11, { seed: 7, kind: 'ceres', lumps: 0.08 });
-      SA.label(ctx, 'Ceres', p.x, p.y + 22, 13, 'rgba(240,225,205,0.95)', { weight: 800 });
       this.drawBonusBadge(ctx, 'belt', p.x, p.y + 44, t, p.x, p.y, 11);
+      SA.label(ctx, 'Ceres', p.x, p.y + 22, 13, 'rgba(240,225,205,0.95)', { weight: 800 });   // on top of the pulsing rings
     }
 
     // The parked comet, its tail pointing away from the Sun like a real one.
@@ -800,9 +807,9 @@
       if (!open) ctx.globalAlpha = 0.7;
       SA.drawComet(ctx, p.x, p.y, 8, { ang, tail: 0.6, t, bend: 1, len: 0.45 });
       ctx.restore();
-      SA.label(ctx, 'Comet', p.x, p.y + 24, 13, 'rgba(210,240,255,0.95)', { weight: 800 });
       if (!open) this.drawLock(ctx, p.x + 22, p.y - 16);
       else this.drawBonusBadge(ctx, 'comet', p.x, p.y + 46, t, p.x, p.y, 10);
+      SA.label(ctx, 'Comet', p.x, p.y + 24, 13, 'rgba(210,240,255,0.95)', { weight: 800 });   // on top of the pulsing rings
     }
 
     // Once Pluto is found, the faraway galaxy in the backdrop lights up and slowly turns.
@@ -819,8 +826,8 @@
       ctx.rotate(-0.5);
       SA.drawGalaxy(ctx, 0, 0, 38, { rot: -t * 0.05, tilt: 0.5 });
       ctx.restore();
-      SA.label(ctx, 'Milky Way', p.x, p.y + 32, 13, 'rgba(225,215,255,0.95)', { weight: 800 });
       this.drawBonusBadge(ctx, 'galaxy', p.x, p.y + 56, t, p.x, p.y, 26);
+      SA.label(ctx, 'Milky Way', p.x, p.y + 32, 13, 'rgba(225,215,255,0.95)', { weight: 800 });   // on top of the pulsing rings
     }
 
     // Under a bonus mission's spot: a pulsing ring and "▶ Play!" when it is open and new,

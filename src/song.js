@@ -23,7 +23,7 @@
   const PLANET_SONG = [
     { p: 'sun', ch: CHORUS, lines: ['Round and round the Sun we go,', 'Eight planets spinning, row by row!'] },
     { p: 'mercury', ch: VERSE, lines: ['Mercury is small and fast,', 'Closest to the Sun, it whizzes past!'] },
-    { p: 'venus', ch: VERSE, lines: ['Venus is the hottest one,', 'Thick clouds trap the heat of the Sun!'] },
+    { p: 'venus', ch: VERSE, lines: ['Venus is the hottest one,', 'Thick air traps the heat of the Sun!'] },
     { p: 'earth', ch: VERSE, lines: ['Earth is home for me and you,', 'With lots of water, green and blue!'] },
     { p: 'mars', ch: VERSE, lines: ['Mars is red with rusty dust,', 'Jump up high on Mars, you must!'] },
     { p: 'belt', ch: CHORUS, lines: ['Round and round the Sun we go,', 'Past the asteroid belt, let\'s go!'] },
@@ -36,7 +36,7 @@
   // The Moon Song: the Moon's shapes in order, as seen from Earth. ph: the phase shown
   // (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter); a chorus shows the Moon slowly turning.
   const MOON_SONG = [
-    { ph: null, ch: M_CHORUS, lines: ['Moon, oh Moon, up in the night,', 'You change your shape, but shine so bright!'] },
+    { ph: null, ch: M_CHORUS, lines: ['Moon, oh Moon, up in the night,', 'You seem to change your shape, but shine so bright!'] },
     { ph: 0, name: 'New Moon', ch: M_VERSE, lines: ['New Moon is hiding, dark and shy,', 'Its sunny side looks away, oh my!'] },
     { ph: 0.14, name: 'Crescent', ch: M_VERSE, lines: ['Then a crescent, thin and bright,', 'Like a smile up in the night!'] },
     { ph: 0.25, name: 'First Quarter', ch: M_VERSE, lines: ['First Quarter: half is lit,', 'Watch it grow a little bit!'] },

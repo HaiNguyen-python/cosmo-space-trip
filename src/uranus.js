@@ -10,7 +10,7 @@
   const SHOT_TIME = 7;
   const MOONS = [
     { id: 'miranda', name: 'Miranda', d: 0.18, a: -150, r: 13, color: '#bdb6ae',
-      fact: 'Snap! Miranda has the tallest cliff in the Solar System, about 20 kilometres high!' },
+      fact: 'Snap! Miranda has the tallest cliff in the Solar System, about 10 kilometres high. That\'s taller than Mount Everest!' },
     { id: 'ariel', name: 'Ariel', d: 0.24, a: 20, r: 16, color: '#ddd8d0',
       fact: 'Snap! Ariel is the brightest of Uranus\'s big moons, with long valleys across it.' },
     { id: 'umbriel', name: 'Umbriel', d: 0.3, a: 140, r: 16, color: '#77706a',
@@ -58,6 +58,9 @@
       this.trail = [];
       this.flash = 0;
       this.crashed = false;
+      this.miss = 0;        // shots in a row that found no new moon
+      this.help = null;     // a pull that really reaches a moon, shown as a glowing finger
+      this.autoAim = false; // Cosmo steers the next shot
       this.updateInfo();
       SA.ui.banner('Uranus', this.expert ? '🎓 Expert: ' + E.name : SA.NICKNAMES.uranus).then(() => SA.scene !== this ? new Promise(() => {}) : SA.ui.say(this.expert ? E.intro : SA.introLines('uranus', [
         'Welcome to Uranus, the sideways planet! It spins tipped over on its side. 🎳',
@@ -95,11 +98,19 @@
       let dx = this.launcher.x - x, dy = this.launcher.y - y;
       const len = Math.hypot(dx, dy);
       if (len > MAX_PULL) { dx *= MAX_PULL / len; dy *= MAX_PULL / len; }
+      // Near Cosmo's glowing finger, the aim clicks onto it, so letting go there always works.
+      if (this.help && Math.hypot(dx - this.help.x, dy - this.help.y) < 45) { dx = this.help.x; dy = this.help.y; }
       this.pull = { x: dx, y: dy };
     }
 
     launch(vx, vy) {
       this.shots++;
+      // Cosmo's helping hand: after many misses he steers this shot to a moon still to find.
+      if (this.autoAim) {
+        const sol = this.solve();
+        if (sol) { vx = sol.x * POWER; vy = sol.y * POWER; }
+        this.autoAim = false;
+      }
       this.probe = { x: this.launcher.x, y: this.launcher.y, vx, vy, t: 0, snaps: 0 };
       this.trail = [];
       SA.audio.play('launch');
@@ -164,8 +175,49 @@
       SA.ui.hint(m.fact, 6);
     }
 
+    // A pull (like this.pull) whose shot reaches a moon not photographed yet, or null. It flies
+    // the same physics as the game, and needs a closer pass than the game asks for, so the real
+    // shot catches the moon too. Easiest shots (short flights) first. reachable: only pulls whose
+    // finger point is on screen and clear of the top buttons (for the glowing-finger hint).
+    solve(reachable) {
+      const top = SA.ui.toyTop ? Math.max(SA.H * 0.12, SA.ui.toyTop() + 20) : SA.H * 0.15;
+      const want = this.moons.filter(m => !m.got);
+      if (!want.length) return null;
+      let best = null;
+      for (let len = 60; len <= MAX_PULL; len += 13) {
+        for (let deg = 0; deg < 360; deg += 4) {
+          const a = deg * Math.PI / 180, pull = { x: Math.cos(a) * len, y: Math.sin(a) * len };
+          const fx = this.launcher.x - pull.x, fy = this.launcher.y - pull.y;
+          if (reachable && (fx < 30 || fx > SA.W - 30 || fy < top || fy > SA.H - 30)) continue;
+          const p = { x: this.launcher.x, y: this.launcher.y, vx: pull.x * POWER, vy: pull.y * POWER };
+          for (let t = 0; t < SHOT_TIME && (!best || t < best.t); t += 1 / 60) {
+            let r = 0;
+            for (let k = 0; k < 8; k++) r = this.step(p, 1 / 480);
+            if (r < this.planet.r + 6 || p.x < -160 || p.x > SA.W + 160 || p.y < -160 || p.y > SA.H + 160) break;
+            if (want.some(m => Math.hypot(p.x - m.x, p.y - m.y) < m.r + HIT * 0.4)) { best = { x: pull.x, y: pull.y, t }; break; }
+          }
+        }
+      }
+      return best;
+    }
+
     endShot(why) {
       const p = this.probe;
+      // Gentle help for children who haven't got the hang of the slingshot yet: after a few
+      // shots in a row with no new moon, a glowing finger shows a pull that works; a few more,
+      // and Cosmo steers the next shot himself. Every shot was always free; now none is wasted.
+      if (p.snaps) { this.miss = 0; this.help = null; }
+      else if (this.got < MOONS.length) {
+        this.miss++;
+        const easy = SA.easy() ? -1 : 0, ex = this.expert ? 2 : 0;
+        if (this.miss === 4 + easy + ex) {
+          this.help = this.solve(true);
+          if (this.help) SA.ui.hint('This is tricky! Pull back to my glowing finger 👆 and let go. Watch Uranus bend the path!', 7);
+        } else if (this.miss === 7 + easy + ex) {
+          this.autoAim = true;
+          SA.ui.hint('Let me help! 🤖 Pull back any way you like and let go. I\'ll steer the probe to a moon!', 7);
+        }
+      }
       this.fx.spawn('sparkle', p.x, p.y, 10, { color: why === 'crash' ? '#bff4ff' : '#ffffff' });
       this.probe = null;
       if (why === 'crash' && !this.crashed) {
@@ -256,6 +308,17 @@
         const L = this.launcher;
         const px = this.pull ? L.x - this.pull.x * 0.3 : L.x, py = this.pull ? L.y - this.pull.y * 0.3 : L.y;
         this.drawProbe(ctx, px, py, this.pull ? Math.atan2(this.pull.y, this.pull.x) : -0.6, t);
+        if (this.help && !this.probe) {
+          const hx = L.x - this.help.x, hy = L.y - this.help.y, k = 0.5 + 0.5 * Math.sin(t * 5);
+          ctx.setLineDash([6, 8]);
+          ctx.strokeStyle = 'rgba(255,224,102,0.5)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(L.x, L.y); ctx.lineTo(hx, hy); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(255,224,102,' + (0.25 + 0.3 * k) + ')';
+          SA.circle(ctx, hx, hy, 26 + (SA.calm() ? 0 : k * 6)); ctx.fill();
+          SA.emoji(ctx, '👆', hx + 6, hy + 30, 36);
+        }
         if (!this.pull && this.shots === 0) {
           const hop = Math.abs(Math.sin(t * 3)) * 10;
           SA.emoji(ctx, '👆', L.x - 50, L.y + 60 + hop, 40);

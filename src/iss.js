@@ -80,6 +80,8 @@
       this.phase = 'play';
       this.idle = 0;
       if (i === 0) {
+        this.sinceFed = 0;     // seconds since Cosmo last ate (drives the gentle help below)
+        this.fedNudge = false;
         this.updateInfo();
         SA.ui.hint('Drag a snack and fling it to me! 😋', 0);
       } else if (i === 1) {
@@ -96,6 +98,8 @@
         this.zipping = false;
         this.sleepT = -1;
         this.driftSaid = false;
+        this.bedT = 0;          // seconds in the bedroom before he's tucked in (for the gentle help)
+        this.sleepySaid = false;
         this.updateInfo();
         SA.ui.hint('Drag me into my sleeping bag on the wall! 🛌', 0);
       }
@@ -264,6 +268,27 @@
       }
       // A nudge for a child who hasn't fed Cosmo for a while.
       if (this.idle > 10 && !SA.ui.talking()) { this.idle = 0; SA.ui.hint('I\'m sooo hungry! Drag a snack to my mouth! 😋', 5); }
+      // Help for a child who keeps tapping without feeding him (tapping resets idle above): after
+      // 12 s the hand shows the drag again and Cosmo asks once more; after 25 s the nearest snack
+      // drifts slowly to his mouth, so nobody gets stuck here.
+      this.sinceFed = (this.sinceFed || 0) + dt;
+      if (this.sinceFed > 12 && !this.fedNudge) {
+        this.fedNudge = true;
+        SA.ui.hint('I\'m sooo hungry! 😋 Drag a snack to my mouth, like my finger shows!', 6);
+      }
+      if (this.sinceFed > 25) {
+        let sn = null, best = 1e9;
+        for (const o of this.items) {
+          const d = o.snack && !o.gone ? Math.hypot(o.x - m.x, o.y - m.y) : 1e9;
+          if (d < best) { best = d; sn = o; }
+        }
+        if (sn && !(this.grab && this.grab.o === sn)) {
+          if (!this.sniffed) { this.sniffed = true; SA.ui.hint('Sniff sniff... I can smell that one! Here it comes! 😋', 5); }
+          const a = Math.atan2(m.y - sn.y, m.x - sn.x);
+          sn.vx = SA.lerp(sn.vx, Math.cos(a) * 120, Math.min(1, dt * 2));
+          sn.vy = SA.lerp(sn.vy, Math.sin(a) * 120, Math.min(1, dt * 2));
+        }
+      }
     }
 
     eat(o) {
@@ -271,6 +296,9 @@
       if (this.grab && this.grab.o === o) this.grab = null;
       this.items = this.items.filter(i => i !== o);
       this.fed++;
+      this.sinceFed = 0;
+      this.fedNudge = false;
+      this.sniffed = false;
       this.cosmo.munch = 0.9;
       SA.audio.play('munch');
       setTimeout(() => SA.audio.play('collect'), 250);
@@ -282,7 +310,7 @@
         SA.audio.play('cheer');
         this.nextRoom([o.fact, 'Burp! Oops, excuse me! 😄 Thank you for the snacks!',
           'Now let\'s float to the Cupola. It\'s the station\'s big window! 🪟']);
-      } else SA.ui.hint(o.fact, 0);
+      } else SA.ui.hint(o.fact, 8);   // not 0: a fact left up forever hid the "I'm hungry" nudges
     }
 
     updateCupola(dt) {
@@ -349,6 +377,15 @@
         }
         // Dragged right over the bag: in he goes, without even letting go.
         if (this.grab && this.grab.o === c && this.inBag(c.x, c.y, 0.25)) this.tryTuck(true);
+        // Help for a child who hasn't managed it after a while: sleepy Cosmo drifts to his bag by
+        // himself (whenever he isn't being held) and climbs in.
+        this.bedT += dt;
+        if (this.phase === 'play' && this.bedT > 30 && !(this.grab && this.grab.o === c)) {
+          if (!this.sleepySaid) { this.sleepySaid = true; SA.ui.hint('Yaaawn... I\'m so sleepy, I\'ll float to my bed by myself! 😴', 5); }
+          c.vx = SA.lerp(c.vx, (b.x - c.x) * 0.9, Math.min(1, dt * 2));
+          c.vy = SA.lerp(c.vy, (b.y - c.y) * 0.9, Math.min(1, dt * 2));
+          if (this.inBag(c.x, c.y, 0.1)) this.tryTuck(true);
+        }
         return;
       }
       if (this.tucked < 1) {
@@ -560,8 +597,8 @@
       if (this.near && !munch && this.phase === 'play') SA.label(ctx, 'Ahh!', c.x + 52 * k, c.y - 52 * k, 20, '#fff');
       for (const o of this.items) this.drawItem(ctx, o, t);
       // First-time hint: a hand showing the drag.
-      if (this.phase === 'play' && this.fed === 0 && !this.grab && this.items.length) {
-        const o = this.items[0];
+      if (this.phase === 'play' && (this.fed === 0 || this.sinceFed > 12) && !this.grab && this.items.some(i => i.snack)) {
+        const o = this.items.find(i => i.snack);
         const u = (t * 0.6) % 1, m = this.mouth();
         ctx.globalAlpha = Math.sin(u * Math.PI);
         SA.emoji(ctx, '👆', SA.lerp(o.x, m.x, SA.easeInOut(u)) + 20, SA.lerp(o.y, m.y, SA.easeInOut(u)) + 34, 34);

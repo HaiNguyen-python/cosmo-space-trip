@@ -1,0 +1,56 @@
+# Extra lines for Cosmo's recorded voice, one per row (lines starting with # are ignored).
+# Use this for sentences the game builds from pieces, such as names and numbers.
+# To see lines the game said without a clip, type this in the browser console while playing:
+#   [...SA.voice.missing].join('\n')
+Mercury.
+The Speedy Planet.
+Finish Venus first.
+The Sun.
+Mars!
+The Red Planet
+Earth!
+Our Home Planet
+Jupiter!
+The Giant Planet
+Saturn!
+The Ringed Planet
+Venus!
+The Hottest Planet
+Mercury!
+The Speedy Planet
+Uranus!
+The Sideways Planet
+Neptune!
+The Windy Planet
+The Moon!
+Our Nearest Neighbor
+Make a FULL MOON!
+Seasons!
+Why Earth Has Seasons
+The Asteroid Belt!
+The Space Rock Ring
+The Sun!
+Our Star
+The Comet!
+The Dirty Snowball
+The Space Station!
+Our Home in Orbit
+Europa!
+The Ice Ocean Moon
+The Milky Way!
+Our Home Galaxy
+Plants grow a little more each day you water them.
+The Orange Haze Moon
+P.S.
+Make two teams: Team Rocket and Team Comet.
+Round and round the Sun we go,
+Radio dish!
+Rover garage!
+Expert: Time Keeper
+Expert: Speedy Scientist
+Expert: Storm Dodger
+Expert: No Helper Circle
+Expert: Narrow Beam
+Expert: Tricky Twilight
+Expert: Short Guide
+Expert: Storm Chaser

@@ -13,13 +13,23 @@ Your PC (Windows) ──push──▶ GitHub ──▶ Codemagic (cloud Mac) ─
 | `package.json` | Capacitor (wraps the game as a native iOS app) plus the Haptics, Preferences and Splash Screen plugins |
 | `capacitor.config.json` | App ID `com.hainguyen.cosmospacetrip`, app name, dark background, no web-view scrolling |
 | `scripts/build-web.mjs` | Copies the game into `www/` for packaging |
-| `scripts/configure-ios.sh` | Landscape only, full screen, hidden status bar, Home Screen name "Space Trip", export compliance answer |
+| `scripts/configure-ios.sh` | Landscape only, full screen, hidden status bar, Home Screen name "Space Trip", export compliance answer, and the privacy manifest |
+| `resources/ios/PrivacyInfo.xcprivacy`, `scripts/add-privacy-manifest.mjs` | Apple's privacy manifest, and the script that puts it into the Xcode project (no Xcode needed; see below) |
 | `resources/` | App icon (1024², no transparency) and launch screens (2732²). Regenerate with `tools/art.html`. |
 | `codemagic.yaml` | The cloud build: creates the Xcode project, signs it, numbers the build and uploads it to TestFlight |
-| `docs/privacy-policy.html`, `docs/index.html` | Privacy policy and support pages to host for free on GitHub Pages |
+| `docs/privacy-policy.html`, `docs/index.html` | Privacy policy and support pages, published with the web version (`WEB_RELEASE.md`) |
 | `docs/APP_STORE_LISTING.md` | Ready-to-paste App Store text and privacy answers |
 
 The game itself is App Store ready. It works fully offline, uses system fonts (no downloads), collects no data, has no ads, keeps Settings behind a parental gate, plays landscape only, and backs up saves to native storage.
+
+### The privacy manifest (PrivacyInfo.xcprivacy)
+Apple asks every app to include a privacy manifest that lists any "required reason" system APIs it uses. Capacitor's own packages ship theirs. This app's manifest, `resources/ios/PrivacyInfo.xcprivacy`, says:
+- no tracking, no tracking domains and no data collected (the same as the App Privacy answers below);
+- **UserDefaults, reason `CA92.1`**: the Preferences plugin keeps the save backup in the app's own UserDefaults. Capacitor's documentation for the Preferences plugin asks apps to declare exactly this.
+
+**You don't need Xcode for it.** `scripts/configure-ios.sh` (which Codemagic runs, and `npm run ios:add` runs) calls `node scripts/add-privacy-manifest.mjs`. That copies the file to `ios/App/App/PrivacyInfo.xcprivacy` and registers it in `App.xcodeproj` in the App target's "Copy Bundle Resources", which is exactly what Xcode's *File → New → App Privacy File* would do. It is safe to run again.
+
+To check it worked: the Codemagic log for "Create and configure the iOS project" says *Privacy manifest added to the App target*, and after uploading to TestFlight Apple sends no email about a missing privacy manifest (ITMS-91053). If you ever add a plugin that uses another required-reason API, add its entry to `resources/ios/PrivacyInfo.xcprivacy`; the plugin's documentation names the category and reason.
 
 > **Changing the App ID:** it must be unique on the App Store, and it can't change after the first upload. To use a different one, edit it in **both** `capacitor.config.json` (`appId`) and `codemagic.yaml` (`bundle_identifier`).
 
@@ -76,19 +86,24 @@ App Store Connect needs screenshots for:
 - **iPhone 6.9"**: 2868 × 1320 (landscape)
 - **iPad 13"**: 2752 × 2064 (landscape), because the app runs on iPad
 
-**They're already made.** The `screenshots/` folder has 10 framed, captioned screenshots for each size (`iphone-01-map.png` … `ipad-10-wardrobe.png`, including the Space Base, critters, Star Story and the asteroid belt), which is Apple's maximum. Upload them in this order.
+**They're already made.** The `screenshots/` folder has 10 framed, captioned screenshots for each size (`iphone-01-map.png` … `ipad-10-base.png`), which is Apple's maximum. Upload them in this order.
+
+**Up to date as of 2026-11-04:** all 20 were re-rendered on the Windows PC (Chrome), so the lettering and emoji match, and the Mars Base shot now shows the 10-spot base with the science lab and launch pad. The previous set is in `M:\Game Design\_backups\cosmo-screenshots-before-2026-11-04\`. `?all=1` also renders a Space Camp shot (`camp`) if you want to swap it into the top 10.
 
 To remake them after changing the game, open http://localhost:8124/tools/screenshots.html while the game's local server is running, then click each file name to download it.
 
 ## Step 9: Fill in the listing and submit
 1. Copy the text from `docs/APP_STORE_LISTING.md` into the app's **App Store** tab.
-2. **Privacy policy and support URLs:** first replace `[YOUR SUPPORT EMAIL]` in `docs/privacy-policy.html` and `docs/index.html` with a real contact address. Then host them with GitHub Pages, which is free for **public** repositories:
-   - If the game's repository is public: on github.com, go to **Settings → Pages → Deploy from a branch → main → /docs**.
-   - If it's private: create a second, **public** repository (for example `cosmo-space-trip-site`), put just `index.html` and `privacy-policy.html` in it, and turn on Pages there from the **main** branch, **/ (root)** folder.
-
-   Your URLs will look like `https://<your-github-name>.github.io/<repo-name>/privacy-policy.html` (privacy policy) and `https://<your-github-name>.github.io/<repo-name>/` (support page).
+2. **Privacy policy and support URLs:** first replace `[YOUR SUPPORT EMAIL]` in `docs/privacy-policy.html` and `docs/index.html` with a real contact address. Both pages are published with the web version (see `WEB_RELEASE.md`), so once space.haiedutech.com is live the URLs are:
+   - Privacy policy: `https://space.haiedutech.com/privacy-policy.html`
+   - Support: `https://space.haiedutech.com/support.html`
 3. **App Privacy → Get Started →** answer **"No, we do not collect data from this app."**
-4. **Age Rating:** answer "None" to everything. The result is 4+.
+4. **Age Rating:** Apple's questionnaire changed in 2025 (new 13+, 16+ and 18+ ratings) and gained social media questions in 2026. Answer from what the app really does:
+   - **Content questions** (violence, scary themes, medical or wellness topics, gambling, and so on): **None**. The Space Camp exercises are gentle play, not health or medical advice.
+   - **In-app controls / parental controls:** the app has a parental gate in front of Settings, but no content restrictions or screen-time controls. Answer **No** unless App Store Connect describes exactly a gate like this.
+   - **Capabilities:** unrestricted web access **No**, user-generated content shared with others **No** (Journal drawings never leave the device), messaging or chat **No**, advertising **No**, age assurance **No**.
+   - **Social media / feeds of user content:** **No**.
+   - The result should be **4+**. If App Store Connect shows anything higher, stop and check which answer caused it.
 5. Under **Kids Category**, choose **Ages 6–8**.
 6. Add the TestFlight build under **Build**, then click **Add for Review → Submit**.
 

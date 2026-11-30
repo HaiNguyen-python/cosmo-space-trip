@@ -25,6 +25,10 @@
     canvas.style.left = (vw - cw) / 2 + 'px';
     canvas.style.top = (vh - ch) / 2 + 'px';
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    // Big computer screens (a full-screen 4K monitor) would mean a huge canvas to repaint every
+    // frame; above about an iPad Pro's pixel count the drawing resolution is eased down instead.
+    const MAX_PX = 6.2e6;
+    if (cw * ch * dpr * dpr > MAX_PX) dpr = Math.max(1, Math.sqrt(MAX_PX / (cw * ch)));
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
     scale = cw / SA.W;
@@ -43,8 +47,15 @@
     return { x: ((e.clientX - r.left) / r.width) * SA.W, y: ((e.clientY - r.top) / r.height) * SA.H };
   }
 
+  // Only the first finger of each touch steers the game. Children often rest a second finger
+  // or a palm on the iPad; mixing its positions into a drag made Earth spin twice as far and
+  // lifting either finger ended the drag. The browser marks the first finger of every new
+  // touch as primary, so a new touch always takes over and nothing can get stuck.
+  let activeId = null;
   canvas.addEventListener('pointerdown', e => {
     SA.audio.init();
+    if (!e.isPrimary) return;
+    activeId = e.pointerId;
     if (!SA.scene || SA.ui.blocking() || SA.transitioning) return;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     const p = toLocal(e);
@@ -52,10 +63,13 @@
     if (SA.scene.onDown) SA.scene.onDown(p.x, p.y);
   });
   canvas.addEventListener('pointermove', e => {
+    if (activeId !== null && e.pointerId !== activeId) return;
     const p = toLocal(e);
     if (SA.scene && SA.scene.onMove) SA.scene.onMove(p.x, p.y);
   });
   const up = e => {
+    if (activeId !== null && e.pointerId !== activeId) return;
+    activeId = null;
     const p = toLocal(e);
     if (SA.scene && SA.scene.onUp) SA.scene.onUp(p.x, p.y);
   };
@@ -86,9 +100,12 @@
     SA.transitioning = true;
     fade.classList.add('on');
     setTimeout(() => {
-      SA.setScene(scene, opts);
-      fade.classList.remove('on');
-      setTimeout(() => { SA.transitioning = false; }, 350);
+      // Even if the new scene throws while opening, lift the fade and unblock input.
+      try { SA.setScene(scene, opts); } catch (e) { console.error('scene error', e); }
+      finally {
+        fade.classList.remove('on');
+        setTimeout(() => { SA.transitioning = false; }, 350);
+      }
     }, 380);
     return true;
   };
@@ -141,6 +158,7 @@
     SA.uranus = new SA.UranusScene();
     SA.neptune = new SA.NeptuneScene();
     SA.moon = new SA.MoonScene();
+    SA.seasons = new SA.SeasonsScene();
     SA.belt = new SA.BeltScene();
     SA.sun = new SA.SunScene();
     SA.comet = new SA.CometScene();
@@ -172,7 +190,18 @@
   window.addEventListener('pagehide', SA.save);
 
   let last = performance.now();
+  // One unexpected error must never freeze the game: it is reported once to the console and
+  // the next frame is always scheduled.
+  let frameErrors = 0;
   function frame(now) {
+    requestAnimationFrame(frame);
+    try {
+      step(now);
+    } catch (e) {
+      if (frameErrors++ < 3) console.error('frame error', e);
+    }
+  }
+  function step(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     SA.scene.update(dt);
@@ -191,7 +220,6 @@
       SA.screenFx.draw(fxCtx);
       fxDirty = SA.screenFx.list.length > 0;
     }
-    requestAnimationFrame(frame);
   }
   boot();
 })(window.SA);

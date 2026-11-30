@@ -705,6 +705,14 @@
     }
     if (id === 'iss') { SA.drawStation(ctx, x, y, r * 1.1, { t, ang: -0.35 }); return; }
     if (id === 'galaxy') { SA.drawGalaxy(ctx, x, y, r * 1.2, { t, tilt: 0.62, rot: -0.35 + t * 0.02 }); return; }
+    if (id === 'seasons') {
+      // Card art for the Seasons mission: sunlit Earth with its tilted axis (23.4°, always leaning the same way).
+      SA.drawBody(ctx, 'earth', x, y, r * 0.86, { t, lx: -1, ly: -0.1 });
+      const ax = Math.sin(0.408), ay = -Math.cos(0.408), L = r * 1.12;
+      ctx.strokeStyle = '#ffe066'; ctx.lineWidth = Math.max(2, r * 0.06); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x - ax * L, y - ay * L); ctx.lineTo(x + ax * L, y + ay * L); ctx.stroke();
+      return;
+    }
     const big = r > 18;   // fine detail only where it can be seen
     if (AIR[id]) atmosphere(ctx, x, y, r, AIR[id][0], AIR[id][1], AIR[id][2]);
     if (id === 'saturn') saturnRings(ctx, x, y, r, 'back');

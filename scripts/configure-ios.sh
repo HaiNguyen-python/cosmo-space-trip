@@ -14,6 +14,10 @@ plutil -replace UISupportedInterfaceOrientations -json "$LANDSCAPE" "$PLIST"
 plutil -replace "UISupportedInterfaceOrientations~ipad" -json "$LANDSCAPE" "$PLIST"
 plutil -replace UIRequiresFullScreen -bool YES "$PLIST"
 
+# Capacitor's template still says "armv7"; the app is built arm64-only (all iOS 14+ devices),
+# and App Store validation expects arm64-only apps to list arm64 here.
+plutil -replace UIRequiredDeviceCapabilities -json '["arm64"]' "$PLIST"
+
 # No status bar over the game.
 plutil -replace UIStatusBarHidden -bool YES "$PLIST"
 plutil -replace UIViewControllerBasedStatusBarAppearance -bool NO "$PLIST"
@@ -21,4 +25,7 @@ plutil -replace UIViewControllerBasedStatusBarAppearance -bool NO "$PLIST"
 # The app uses no encryption beyond Apple's own (answers the export compliance question).
 plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$PLIST"
 
-echo "iOS project configured: landscape, full screen, no status bar."
+# Apple's privacy manifest (no tracking, no data collected; UserDefaults for the save backup).
+node scripts/add-privacy-manifest.mjs
+
+echo "iOS project configured: landscape, full screen, no status bar, privacy manifest."

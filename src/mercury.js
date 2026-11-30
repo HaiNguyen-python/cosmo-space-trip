@@ -8,7 +8,7 @@
   const TRACK = 4700;
   const ITEMS = [
     { x: 700, icon: '🕳️', name: 'Craters', fact: 'Mercury is covered in craters, just like our Moon!' },
-    { x: 1500, icon: '☀️', name: 'Giant Sun', fact: 'Look at the giant Sun! From Mercury, it looks about 3 times bigger than from Earth.' },
+    { x: 1500, icon: '☀️', name: 'Giant Sun', fact: 'Look at the giant Sun! From Mercury, it looks about 2 to 3 times bigger than from Earth.' },
     { x: 2300, icon: '⛰️', name: 'Wrinkle ridge', fact: 'A wrinkle ridge! Mercury shrank a little as it cooled, so its ground got wrinkles.' },
     { x: 3100, icon: '🧊', name: 'Hidden ice', fact: 'Ice! Some deep craters on Mercury never get sunlight, so ice can hide inside them.' },
     { x: 3900, icon: '🛰️', name: 'MESSENGER', fact: 'MESSENGER! This spacecraft went around Mercury for 4 years and mapped the whole planet.' },

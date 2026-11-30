@@ -1,8 +1,9 @@
 // Expert missions: optional harder replays of the 8 planet missions, for 8-9 year olds who want more.
 // Each one keeps the same mission with a twist (a trickier time-of-day puzzle, a faster rover, drifting
 // storms, no helper circle...) and swaps in new, deeper facts. Finishing one earns a gold 🎓 Expert
-// badge for that planet. Expert missions are never required and never add to the star total, so a
-// younger child loses nothing by skipping them. All 8 badges unlock the Expert cap and a medal sticker.
+// badge for that planet. Expert missions are never required and the star total doesn't grow (a
+// good Expert run can lift that planet's mission stars to its best, never past 3), so a younger
+// child loses nothing by skipping them. All 8 badges unlock the Expert cap and a medal sticker.
 (function (SA) {
   SA.EXPERT = {
     earth: {
@@ -170,11 +171,11 @@
         { name: 'Slow day', fact: 'One day on Mercury, from one sunrise to the next, lasts about 176 Earth days. That\'s two of its years!' },
         { name: 'Iron heart', icon: '⚙️', fact: 'Mercury has a giant iron core. For its size, it\'s the biggest core of any planet!' },
         { name: 'Radar ice', fact: 'Scientists first spotted Mercury\'s hidden ice with radar from Earth. MESSENGER checked it later!' },
-        { name: 'BepiColombo', fact: 'BepiColombo, a spacecraft from Europe and Japan, is the next explorer sent to study Mercury!' },
+        { name: 'BepiColombo', fact: 'BepiColombo, a spacecraft from Europe and Japan, has been flying to Mercury for years to study it!' },
       ],
       outro: [
         'Tricky Twilight complete! You walked the trickiest sunrise in the Solar System! 🎉',
-        'Even though Mercury is closest to the Sun, it isn\'t the hottest planet. Venus is, because of its thick, heat-trapping clouds!',
+        'Even though Mercury is closest to the Sun, it isn\'t the hottest planet. Venus is, because of its super thick, heat-trapping air!',
       ],
       card: [
         'A day on Mercury, sunrise to sunrise, lasts about 176 Earth days.',

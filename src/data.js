@@ -56,19 +56,19 @@
     {
       id: 'venus', name: 'Venus', kind: 'Rocky planet', mapR: 21, playable: true,
       color: '#e6bf73',
-      teaser: 'Venus is the hottest planet, even though Mercury is closer to the Sun. Its thick clouds trap the heat like a blanket!',
+      teaser: 'Venus is the hottest planet, even though Mercury is closer to the Sun. Its super thick air traps the heat like a blanket!',
       facts: [
         'Venus is the hottest planet. It is hot enough to melt lead!',
-        'Thick clouds trap the Sun\'s heat like a heavy blanket.',
+        'Venus\'s super thick air is full of a gas called carbon dioxide. It traps the Sun\'s heat like a heavy blanket.',
         'Venus spins backwards, so the Sun rises in the west there.',
       ],
       stats: [['🌡️', 'Heat', '465 °C'], ['🗓️', 'Year', '225 days'], ['🌙', 'Moons', '0']],
       quiz: [
         {
           q: 'Why is Venus so hot?',
-          options: [['🧣', 'Thick clouds trap heat'], ['🔥', 'It is on fire'], ['☀️', 'It touches the Sun']],
+          options: [['🧣', 'Thick air traps heat'], ['🔥', 'It is on fire'], ['☀️', 'It touches the Sun']],
           answer: 0,
-          explain: 'Yes! Venus\'s thick clouds trap the Sun\'s heat like a heavy blanket.',
+          explain: 'Yes! Venus\'s super thick air traps the Sun\'s heat like a heavy blanket.',
         },
         {
           q: 'How did scientists see through Venus\'s clouds?',
@@ -110,7 +110,7 @@
         'Olympus Mons on Mars is the biggest volcano in the Solar System.',
         'Mars has weak gravity, so you could jump more than twice as high there!',
       ],
-      stats: [['🕐', 'Day', '24 h 37 min'], ['🗓️', 'Year', '687 days'], ['🌙', 'Moons', '2']],
+      stats: [['🕐', 'Day', '24 h 40 min'], ['🗓️', 'Year', '687 days'], ['🌙', 'Moons', '2']],
       quiz: [
         {
           q: 'Why is Mars red?',
@@ -160,7 +160,7 @@
         'The Great Red Spot is a giant storm that is bigger than Earth.',
         'Jupiter is a gas giant. There is no solid ground to stand on!',
       ],
-      stats: [['🕐', 'Day', '10 hours'], ['🗓️', 'Year', '12 Earth years'], ['🌙', 'Moons', '95+']],
+      stats: [['🕐', 'Day', '10 hours'], ['🗓️', 'Year', '12 Earth years'], ['🌙', 'Moons', '115+']],
       quiz: [
         {
           q: 'What is the Great Red Spot?',
@@ -207,10 +207,10 @@
       teaser: 'Saturn\'s beautiful rings are made of ice and rock. Some pieces are tiny, and some are as big as a house!',
       facts: [
         'Saturn\'s rings are made of billions of chunks of ice and rock.',
-        'Saturn is so light that it would float in a giant bathtub!',
+        'Saturn is made of such light gas that it would float in a giant bathtub!',
         'Saturn has more moons than any other planet.',
       ],
-      stats: [['🕐', 'Day', '10.5 hours'], ['🗓️', 'Year', '29 Earth years'], ['🌙', 'Moons', '270+']],
+      stats: [['🕐', 'Day', '10.5 hours'], ['🗓️', 'Year', '29 Earth years'], ['🌙', 'Moons', '290+']],
       quiz: [
         {
           q: 'What are Saturn\'s rings made of?',
@@ -260,7 +260,7 @@
         'It is an ice giant. A gas called methane makes it look blue-green.',
         'Uranus was the first planet found with a telescope, in 1781.',
       ],
-      stats: [['🕐', 'Day', '17 hours'], ['🗓️', 'Year', '84 Earth years'], ['🌙', 'Moons', '28+']],
+      stats: [['🕐', 'Day', '17 hours'], ['🗓️', 'Year', '84 Earth years'], ['🌙', 'Moons', '29+']],
       quiz: [
         {
           q: 'How does Uranus spin?',
@@ -327,11 +327,38 @@
       ],
     },
     {
+      // Bonus mission "Seasons" (seasons.js), reached from Earth's card. Facts: NASA Space Place,
+      // "What Causes the Seasons?"; NASA's Earth facts page (23.4° tilt, 365.25 days a year); and
+      // NASA Earth Observatory (equinoxes: day and night the same length everywhere).
+      id: 'seasons', name: 'Earth\'s Seasons', kind: 'Why we have seasons', mapR: 0, playable: true, bonus: true,
+      color: '#7cc4ff',
+      facts: [
+        'Earth is tilted, and its axis always points the same way as it goes around the Sun.',
+        'When your half of Earth leans toward the Sun, sunlight hits it more directly. That\'s summer!',
+        'Seasons don\'t come from getting closer to the Sun. Earth is closest to the Sun in January!',
+      ],
+      stats: [['📐', 'Tilt', '23.4°'], ['🗓️', 'Trip around the Sun', '1 year'], ['🍂', 'Seasons', '4']],
+      quiz: [
+        {
+          q: 'What makes the seasons?',
+          options: [['📐', 'Earth\'s tilt'], ['📏', 'Getting closer to the Sun'], ['☁️', 'The clouds']],
+          answer: 0,
+          explain: 'Yes! Earth is tilted, so each half takes turns leaning toward the Sun. Getting closer to the Sun is not the reason!',
+        },
+        {
+          q: 'When it is summer in the north half of Earth, what season is it in the south half?',
+          options: [['⛄', 'Winter'], ['☀️', 'Summer too'], ['🚫', 'No season at all']],
+          answer: 0,
+          explain: 'Right! When the north half leans toward the Sun, the south half leans away. So it\'s winter there.',
+        },
+      ],
+    },
+    {
       // Bonus mission "Comet Ride" (comet.js), reached from the comet on the map after Saturn.
       id: 'comet', name: 'The Comet', kind: 'Icy space traveller', mapR: 0, playable: true, bonus: true,
       color: '#8fe3ff',
       facts: [
-        'A comet is a giant dirty snowball made of ice, rock and dust.',
+        'A comet is a dirty snowball, as big as a mountain or a city, made of ice, rock and dust.',
         'Near the Sun, some of its ice turns to gas and makes a long glowing tail.',
         'A comet\'s tail always points away from the Sun.',
       ],
@@ -339,9 +366,9 @@
       quiz: [
         {
           q: 'Which way does a comet\'s tail point?',
-          options: [['💨', 'Away from the Sun'], ['🔙', 'Always behind the comet'], ['🌍', 'Toward Earth']],
+          options: [['💨', 'Away from the Sun'], ['☀️', 'Toward the Sun'], ['🌍', 'Toward Earth']],
           answer: 0,
-          explain: 'Yes! Sunlight and the Sun\'s wind push the tail, so it always points away from the Sun.',
+          explain: 'Yes! Even when the comet is flying away from the Sun, sunlight and the Sun\'s wind push the tail, so it always points away from the Sun.',
         },
         {
           q: 'What makes a meteor shower?',
@@ -428,8 +455,8 @@
     jupiter: 'Did you know? The Juno spacecraft took about 5 years to fly all the way to Jupiter!',
     saturn: 'Did you know? Saturn is so far away that sunlight takes more than an hour to get there!',
     venus: 'Did you know? Venus is the brightest planet in our night sky. People call it the Evening Star!',
-    mercury: 'Did you know? Mercury is so close to the Sun that the Sun looks about 3 times bigger from there!',
-    uranus: 'Did you know? Uranus is so far away that Voyager 2 took about 9 years to get there!',
+    mercury: 'Did you know? Mercury is so close to the Sun that the Sun looks about 2 to 3 times bigger from there!',
+    uranus: 'Did you know? Uranus is so far away that Voyager 2 took more than 8 years to get there!',
     neptune: 'Did you know? Neptune is the farthest planet. Voyager 2 took 12 years to reach it!',
   };
   // Playable missions, in the order they unlock.
@@ -439,11 +466,12 @@
     venus: '📡 Radar Explorer', mercury: '🌅 Sunrise Escape', uranus: '🎯 Gravity Slingshot', neptune: '💨 Wind Rider',
     moon: '🌙 Moon Phases', belt: '🪨 Space Rock Sorter', sun: '✨ Star Story', comet: '☄️ Comet Ride',
     iss: '🛰️ Space Station Visit', europa: '🌊 Ice Ocean Dive', galaxy: '🌌 Galaxy Trip', titan: '🚁 Titan Drone Flight',
+    seasons: '🍂 Seasons',
   };
   // Bonus missions and the planet that opens each one. Saturn opens two: the space station used
   // to wait until Neptune (the very end), and many kids never got that far.
   // Europa opens after Jupiter; the Galaxy Trip opens once Pluto is found (see SA.isUnlocked).
-  SA.BONUS = { moon: 'earth', belt: 'mars', comet: 'saturn', sun: 'mercury', iss: 'saturn', europa: 'jupiter', galaxy: 'pluto', titan: 'saturn' };
+  SA.BONUS = { moon: 'earth', seasons: 'earth', belt: 'mars', comet: 'saturn', sun: 'mercury', iss: 'saturn', europa: 'jupiter', galaxy: 'pluto', titan: 'saturn' };
   // Where to find each bonus mission on the map (said when it unlocks).
   SA.BONUS_WHERE = {
     moon: 'Tap the little Moon next to Earth. 🌙',
@@ -454,6 +482,7 @@
     europa: 'Tap Jupiter, then tap Ice Ocean Dive. Or catch little Europa as it circles Jupiter! 🧊',
     galaxy: 'Tap the swirly galaxy at the top of the map. 🌌',
     titan: 'Tap Saturn, then tap Titan Drone Flight. Or catch little orange Titan as it circles Saturn! 🚁',
+    seasons: 'Tap Earth, then tap Seasons. 🍂',
   };
   SA.BONUS_DONE = {
     moon: 'Bonus mission complete! You\'re a Moon expert now! 🌙',
@@ -464,9 +493,12 @@
     europa: 'Bonus mission complete! You explored an ocean under the ice! 🌊',
     galaxy: 'You flew all the way to the middle of our galaxy and back! You\'re a true galaxy explorer! 🌌',
     titan: 'Bonus mission complete! You flew a drone through Titan\'s orange sky! 🚁',
+    seasons: 'Bonus mission complete! Now you know why we have seasons: Earth\'s tilt! 🍂',
   };
   SA.FLIGHT_FACTS.titan = 'Did you know? A real drone called Dragonfly is being built to fly on Titan. It should get there in 2034!';
   SA.NICKNAMES.titan = 'The Orange Haze Moon';
+  SA.FLIGHT_FACTS.seasons = 'Did you know? Earth takes one whole year to go once around the Sun. That\'s one trip through all four seasons!';
+  SA.NICKNAMES.seasons = 'Why Earth Has Seasons';
   SA.FLIGHT_FACTS.europa = 'Did you know? Europa is a bit smaller than our Moon, but its hidden ocean may hold about twice as much water as all of Earth\'s oceans!';
   SA.NICKNAMES.europa = 'The Ice Ocean Moon';
   SA.FLIGHT_FACTS.galaxy = 'Did you know? Light is the fastest thing there is, and it still takes about 100,000 years to cross our galaxy!';
@@ -494,7 +526,7 @@
     { id: 'mercury', name: 'Zip', color: '#b9b4c8', eyes: 1, feature: 'horns', line: 'Zip is super speedy, just like Mercury racing around the Sun!' },
     { id: 'uranus', name: 'Tilt', color: '#7fe0e6', eyes: 2, feature: 'tilt', line: 'Tilt likes to lean over sideways, just like Uranus!' },
     { id: 'neptune', name: 'Gust', color: '#5b8cff', eyes: 3, feature: 'fins', line: 'Gust surfs on Neptune\'s super fast winds. Wheee!' },
-    { id: 'moon', name: 'Moonbeam', color: '#d8d8e8', eyes: 2, feature: 'spots', line: 'Moonbeam naps all day and glows at night! 🌙' },
+    { id: 'moon', name: 'Moonbeam', color: '#d8d8e8', eyes: 2, feature: 'spots', line: 'Moonbeam naps all day and shines with sunlight at night! 🌙' },
     { id: 'sun', name: 'Sparky', color: '#ffc93c', eyes: 2, feature: 'flame', line: 'Sparky is a little ray of sunshine! ☀️' },
     { id: 'comet', name: 'Frosty', color: '#bfefff', eyes: 2, feature: 'tail', line: 'Frosty is a snowball critter from a comet. Brrr! Its sparkly tail always points away from the Sun! ❄️' },
     { id: 'iss', name: 'Floaty', color: '#c9b8ff', eyes: 2, feature: 'helmet', line: 'Floaty grew up on the space station, so it floats everywhere, even at bedtime! 💤' },
@@ -512,7 +544,7 @@
     earth: ['🌻', 'Sunflower'], mars: ['🚙', 'Rover'], belt: ['💎', 'Space gem'], jupiter: ['📸', 'Camera'],
     saturn: ['🧊', 'Ring ice'], venus: ['📡', 'Radar dish'], mercury: ['🛰️', 'MESSENGER'], uranus: ['🔭', 'Telescope'],
     neptune: ['💨', 'Wind puff'], moon: ['🚩', 'Moon flag'], sun: ['🌟', 'Baby star'], comet: ['☄️', 'Comet'],
-    iss: ['🌮', 'Space tortilla'], europa: ['🤿', 'Diving mask'], galaxy: ['🌌', 'Milky Way'], titan: ['🚁', 'Drone'],
+    iss: ['🌮', 'Space tortilla'], europa: ['🤿', 'Diving mask'], galaxy: ['🌌', 'Milky Way'], titan: ['🚁', 'Drone'], seasons: ['🍂', 'Autumn leaf'],
   };
   SA.DECOR = [
     { e: '🪴', name: 'Space plant', need: 0 },
@@ -578,6 +610,12 @@
     { e: '🏕️', name: 'Space Camp patch', need: 0, check: () => SA.state.camp.days >= 1, hint: 'Finish a day of Cosmo\'s Space Camp to unlock this! Tap 🎤 on the map. 🏕️' },
     { e: '🏋️', name: 'Strong astronaut', need: 0, check: () => SA.state.camp.days >= 3, hint: 'Go to Space Camp on 3 different days to unlock this! 🏕️' },
     { e: '🎖️', name: 'Camp star', need: 0, check: () => SA.state.camp.days >= 7, hint: 'Go to Space Camp on 7 different days to unlock this! 🏕️' },
+  );
+  // The Moon Diary (sky-today.js): all 8 Moon shapes seen on real nights. Pushed last, so every
+  // saved sticker keeps its position.
+  SA.DECOR.push(
+    { e: '🌗', name: 'Moon Diary', need: 0, check: () => Object.keys(SA.state.moonSeen || {}).length >= 8,
+      hint: 'Collect all 8 Moon shapes in your Moon Diary to unlock this! Tonight\'s Moon is in Today\'s Space Fact and at Space Camp. 🌙' },
   );
 
   // ---------- Mars Base builder (marsbase.js, from Mars's card once Mars is explored) ----------
@@ -647,7 +685,7 @@
     mars: ['Mars is red because of rusty dust, and its weak gravity lets you jump higher.', 'Look for Mars in the night sky: it looks like a small orange-red "star" that hardly twinkles.'],
     jupiter: ['Jupiter is the biggest planet, with a giant storm and many moons.', 'With ordinary binoculars held very still, Jupiter\'s four biggest moons can show up as tiny dots beside it.'],
     saturn: ['Saturn\'s rings are chunks of ice and rock, and the inner rings move fastest.', 'Saturn\'s rings can be seen through even a small telescope. Many astronomy clubs hold free public viewing nights.'],
-    venus: ['Venus is the hottest planet because its thick clouds trap heat. Radar sees through them.', 'Look for Venus near sunset or sunrise. It is the brightest "star" in the sky, often called the Evening Star.'],
+    venus: ['Venus is the hottest planet because its super thick air traps heat. Radar sees through them.', 'Look for Venus near sunset or sunrise. It is the brightest "star" in the sky, often called the Evening Star.'],
     mercury: ['Mercury has almost no air, so its days are scorching and its nights freezing.', 'Talk about why a blanket keeps you warm at night, just like air keeps a planet warm.'],
     uranus: ['Uranus spins on its side, and gravity can bend a spacecraft\'s path (a slingshot).', 'Put a lamp in the middle of the room and carry a ball around it, tipped right over on its side. That\'s how Uranus travels!'],
     neptune: ['Neptune is the farthest planet, with the fastest winds. It was found using maths.', 'Imagine a scale model: if the Sun were a football, Neptune would be a pea about 700 metres away!'],
@@ -658,7 +696,8 @@
     iss: ['On the space station everything floats, astronauts sleep in bags tied to the wall, and they see about 16 sunrises a day.', 'The space station can often be seen from your garden: look online together for "spot the station" times where you live, then watch for a bright, steady dot gliding across the sky.'],
     europa: ['Jupiter\'s moon Europa has an ice shell, and scientists think a salty ocean lies underneath, kept liquid by Jupiter squeezing it.', 'Float an ice cube in a glass of salty water and talk about how Europa\'s ice shell floats on its ocean. Nobody knows yet if anything lives there: what do you think?'],
     galaxy: ['Our Sun is one star in the Milky Way, a spiral galaxy with a giant black hole in the middle. Black holes are black because not even light escapes.', 'On a very dark night away from town lights, look for the Milky Way as a faint, milky band across the sky. Binoculars show it is made of countless stars.'],
-    titan: ['Saturn\'s moon Titan has thick orange air, weak gravity, and rain, rivers and lakes of liquid methane. The Huygens probe landed there in 2005, and the Dragonfly drone is on its way next.', 'Drop a feather and a coin together, then talk about why the feather drifts: air pushes back. On Titan the air is so thick, and gravity so weak, that things fall slowly, even raindrops.'],
+    titan: ['Saturn\'s moon Titan has thick orange air, weak gravity, and rain, rivers and lakes of liquid methane. The Huygens probe landed there in 2005, and a drone called Dragonfly is being built to fly there, arriving in 2034.', 'Drop a feather and a coin together, then talk about why the feather drifts: air pushes back. On Titan the air is so thick, and gravity so weak, that things fall slowly, even raindrops.'],
+    seasons: ['Earth is tilted, and its axis always points the same way, so each half of Earth takes turns leaning toward the Sun. That makes the seasons, not Earth\'s distance from the Sun (Earth is closest to the Sun in January).', 'Shine a torch straight down onto paper, then at a slant: the slanted light spreads out and is weaker, like winter sunshine.'],
   };
   SA.STARGAZING_TIPS = [
     'Go somewhere away from street lights, and give your eyes about 20 minutes to get used to the dark.',
@@ -692,12 +731,12 @@
     'A day on Venus is longer than a whole year on Venus!',
     'The Sun is so big that about 1.3 million Earths could fit inside it.',
     'Footprints on the Moon could last for millions of years, because there is no wind to blow them away.',
-    'Saturn is so light that it would float in a giant bathtub of water.',
+    'Saturn is made of such light gas that, in a bathtub big enough for a planet, it would float.',
     'Jupiter has the shortest day of any planet: only about 10 hours!',
     'Light from the Sun takes about 8 minutes to reach Earth.',
     'Mars has the biggest volcano in the Solar System, Olympus Mons.',
     'Astronauts on the space station see about 16 sunrises every day!',
-    'In space, astronauts grow a little taller, because their backs stretch out without gravity.',
+    'In space, astronauts grow a little taller, because their backs stretch out when nothing is pulling them down onto a floor or a chair.',
     'Neptune\'s winds can blow faster than 2,000 kilometres per hour!',
     'The Moon is slowly drifting away from Earth, about 4 centimetres every year.',
     'Uranus spins on its side, like a ball rolling around the Sun.',
@@ -784,7 +823,7 @@
   // Extra things to tap on the map.
   SA.EXTRA_FACTS = {
     belt: 'That\'s the asteroid belt! It\'s a ring of space rocks between Mars and Jupiter. The biggest one, Ceres, is a dwarf planet!',
-    comet: 'A comet! Comets are like giant dirty snowballs. When they get close to the Sun, they grow a long glowing tail!',
+    comet: 'A comet! Comets are like dirty snowballs. When they get close to the Sun, they grow a long glowing tail!',
     moon: 'That\'s our Moon! It goes around Earth about once a month. It has no light of its own. It shines because sunlight bounces off it.',
     iss: 'That\'s the International Space Station! Astronauts live and work there, high above Earth. 🛰️',
     titan: 'That\'s Titan, Saturn\'s biggest moon! It\'s wrapped in thick orange haze.',

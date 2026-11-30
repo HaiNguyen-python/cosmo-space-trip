@@ -65,6 +65,9 @@
       this.visitor = null;
       this.vi = 0;
       this.phase = 'intro';
+      this.sinceSort = 0;   // seconds of play since the last rock was sorted (for the gentle help)
+      this.helpSaid = this.beamSaid = false;
+      this.beamMode = false;   // once the tractor beam has helped, it keeps helping (sooner)
       // Exactly 4 of each kind, shuffled, so every pod can be filled.
       this.queue = [];
       for (const p of PODS) for (let i = 0; i < PER_POD; i++) this.queue.push(p.kind);
@@ -125,10 +128,14 @@
         if (d < r.r + 26 * this.k && d < bd) { best = r; bd = d; }
       }
       if (!best) return;
-      this.drag = { r: best, ox: best.x - x, oy: best.y - y, tx: x, ty: y };
+      this.drag = { r: best, ox: best.x - x, oy: best.y - y, tx: x, ty: y, sx: best.x, sy: best.y };
       best.pop = 1;
       SA.audio.play('blip');
       SA.ui.hideTalk();
+      if (this.sinceSort > 20) {
+        this.pod(best.kind).flash = 1;
+        SA.ui.hint(PODS.find(o => o.kind === best.kind).tip, 4);
+      }
     }
 
     onMove(x, y) { if (this.drag) { this.drag.tx = x; this.drag.ty = y; } }
@@ -146,12 +153,25 @@
         const dx = Math.abs(r.x - p.x), dy = Math.abs(r.y - p.y);
         if (dx < p.w * reach && dy < p.h * reach && dy < best) { hit = p; best = dy; }
       }
+      const beam = this.sinceSort > 40 || (this.beamMode && this.sinceSort > 6);
+      const toward = r.x > this.field.x1 - 40 * this.k || (r.x - d.sx > 60 * this.k && Math.hypot(r.x - d.sx, r.y - d.sy) > 110 * this.k);
+      if (!hit && beam && toward) {
+        const right = this.pod(r.kind);
+        if (right.n < PER_POD) {
+          this.beamMode = true;
+          if (!this.beamSaid) { this.beamSaid = true; SA.ui.hint('My tractor beam will help! 🚀 That rock goes in the ' + right.name.toUpperCase() + ' pod.', 5); }
+          this.sortRock(r, right);
+          return;
+        }
+      }
       if (!hit) return;   // just let go: the rock floats back home
       if (hit.kind === r.kind && hit.n < PER_POD) this.sortRock(r, hit);
       else this.bounceRock(r, hit);
     }
 
     sortRock(r, p) {
+      this.sinceSort = 0;
+      this.helpSaid = false;
       r.inPod = true;
       this.rocks = this.rocks.filter(o => o !== r);
       p.n++;
@@ -216,6 +236,11 @@
 
       // Keep up to three rocks floating while there are rocks left to sort.
       if (this.phase === 'play') {
+        this.sinceSort += dt;
+        if (this.sinceSort > 20 && !this.helpSaid) {
+          this.helpSaid = true;
+          SA.ui.hint('Grab a rock and drag it all the way into a pod on the right! 👆 Follow my finger.', 6);
+        }
         this.spawnWait -= dt;
         const loose = this.rocks.length;
         if (this.queue.length && loose < 3 && this.spawnWait <= 0) {
@@ -345,7 +370,7 @@
       }
 
       // A helping hand before the first rock is sorted.
-      if (this.phase === 'play' && !this.drag && this.sorted === 0 && this.rocks.length) {
+      if (this.phase === 'play' && !this.drag && (this.sorted === 0 || this.sinceSort > 20) && this.rocks.length) {
         const r = this.rocks[0], p = this.pod(r.kind);
         const u = (t * 0.6) % 1, e = SA.easeInOut(Math.min(1, u * 1.4));
         ctx.globalAlpha = Math.sin(u * Math.PI);

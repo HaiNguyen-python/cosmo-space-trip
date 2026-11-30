@@ -1,0 +1,20 @@
+{
+  "name": "Cosmo's Space Trip",
+  "short_name": "Cosmo",
+  "description": "Explore the Solar System with Cosmo the friendly alien. A space learning game for kids aged 6 to 9.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0a0d2c",
+  "theme_color": "#0a0d2c",
+  "lang": "en",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "web/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

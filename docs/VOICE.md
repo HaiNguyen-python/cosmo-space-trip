@@ -1,0 +1,82 @@
+# Cosmo's recorded voice (ElevenLabs)
+
+The game can play recorded, human-sounding clips for everything Cosmo says. Lines without a recording
+are still read by the device voice, so the game works at every step of the way, and a single line
+never mixes the two voices.
+
+The clips are ordinary MP3 files inside the game (`voice/clips/`). The game never contacts ElevenLabs,
+so the iOS app stays fine for the Kids Category and the website keeps working offline.
+
+## How it works
+- `scripts/voice-lines.mjs` reads every text string in `src/` and splits it into sentences, using the
+  same code the game uses. It writes `voice/lines.json`: about 2,300 sentences and 90,000 characters.
+- `scripts/make-voice.mjs` sends the sentences that have no clip yet to ElevenLabs and saves the MP3s.
+  It keeps `voice/index.json` (sentence → file) up to date.
+- In the game (`src/audio.js`), each spoken line is split into sentences. If every sentence has a clip,
+  the clips play back to back, with music lowered as before. Otherwise the device voice reads the line.
+
+## The voice
+`voice/config.json` holds the settings:
+- **Voice:** "Teddy Twinkle – Cute Cartoon Boy" from the ElevenLabs voice library (`XjGYkUkzth8BPs29fmcV`):
+  a sweet, cheerful little cartoon boy, which suits Cosmo.
+- **Model:** `eleven_multilingual_v2`, which gives the most consistent sound across thousands of
+  separate clips. `eleven_v3` is more expressive and also works if you prefer it after a test.
+- **Sound file:** `mp3_22050_32`, small files that are plenty for speech (about 25 MB for the whole game).
+- `stability`, `style`, `speed` and `seed` keep the delivery steady from clip to clip.
+
+Changing `voice_id` or `model_id` makes every line count as missing again, so the game never ends up
+with two voices.
+
+## Cost
+About 1 credit per character, so **about 90,000 credits** for the whole game, plus a little for re-takes.
+- The free plan (10,000 credits a month) is too small, and library voices may not be usable through the
+  API on it.
+- A monthly plan with about 100,000 credits covers everything in one month. Check the current plans at
+  elevenlabs.io/pricing. You can cancel after the recording month: the clips stay yours in the game.
+  On paid plans the audio can be used commercially (it's still worth reading ElevenLabs' terms).
+
+## Recording, step by step (Windows PowerShell)
+1. Choose a plan on ElevenLabs, then create an API key: elevenlabs.io → **Developers → API Keys**.
+   Give it "Text to Speech" access only. Keep the key private: don't put it in any file in this folder.
+2. In PowerShell, in the `space-adventure` folder:
+   ```powershell
+   $env:ELEVENLABS_API_KEY = "paste-your-key-here"
+   node scripts/voice-lines.mjs
+   node scripts/make-voice.mjs --dry
+   ```
+   `--dry` shows how many lines and credits are left, and sends nothing.
+3. Record a small test batch first and listen to it in the game:
+   ```powershell
+   node scripts/make-voice.mjs --only "earth"
+   ```
+   (`--only` records lines containing that word; `--max 5000` records up to 5,000 characters.)
+   Start the game, play the Earth mission, and listen. If you'd like a different voice or more
+   energy, change `voice/config.json` and run it again.
+4. Record everything:
+   ```powershell
+   node scripts/make-voice.mjs
+   ```
+   It takes about an hour. You can stop it (Ctrl+C) and run it again: finished clips are kept.
+   If the credits run out it stops cleanly, and the next run continues where it stopped.
+5. Rebuild and publish as usual (`npm run build` for iOS, push for the website). The clips are part of
+   the game files.
+
+## Lines built from pieces
+Some lines are made while playing, such as "Mars Expert! You have 3 of 8 Expert badges." These are read
+by the device voice unless the full sentence is recorded. To find them, play with the browser console
+open and type:
+```js
+[...SA.voice.missing].join('\n')
+```
+Copy the lines you want into `voice/extra-lines.txt`, then run steps 2 and 4 again (only the new lines
+are recorded).
+
+## When the game's text changes
+Run `node scripts/voice-lines.mjs` and `node scripts/make-voice.mjs` again. New and changed sentences are
+recorded; unchanged ones keep their clips; clips for removed sentences drop out of the index.
+
+## Notes
+- On the website, clips are saved for offline play the first time each one is heard.
+- iPhone silent switch: recorded clips play through the same sound system as the music and effects, so
+  with the silent switch on, the recorded voice is silent too (the device voice used to keep talking).
+  iPads have no switch. Turning the switch off, or Read aloud in Settings, behaves as expected.
