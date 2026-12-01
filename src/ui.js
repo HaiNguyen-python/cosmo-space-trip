@@ -828,6 +828,32 @@
       panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };
     },
 
+    // ---------- Learning right now (website, signed-in players; see presence.js) ----------
+    studyingNow() {
+      const P = SA.presence;
+      if (!P) return;
+      const all = P.learners();
+      const me = all.find(l => l.me), others = all.filter(l => !l.me);
+      const SUB = {
+        space: ['🚀', 'Space trip'], codelab: ['🧑‍💻', 'Code Lab'], english: ['🇬🇧', 'English'], chinese: ['🇨🇳', 'Chinese'],
+        vietnamese: ['🇻🇳', 'Vietnamese'], finnish: ['🇫🇮', 'Finnish'], swedish: ['🇸🇪', 'Swedish'], technology: ['💻', 'Coding'],
+        scholarship: ['🎓', 'Study abroad'], softskills: ['🌱', 'Soft skills'], bookstore: ['📚', 'Books'], dashboard: ['🏠', 'HaiEduTech'],
+      };
+      const sub = s => SUB[s] || ['✨', 'Exploring'];
+      const list = (me ? [me] : []).concat(others.slice().sort((a, b) => Number(!a.first) - Number(!b.first) || a.subject.localeCompare(b.subject))).slice(0, 30);
+      const items = list.map(l => '<li><b>' + SA.esc(l.first || 'An explorer') + (l.me ? ' <small>(you)</small>' : '') + '</b><span>' +
+        sub(l.subject)[0] + ' ' + SA.esc(sub(l.subject)[1]) + '</span></li>').join('');
+      openPanel(
+        '<div class="panel-kicker">🔥 Learning right now</div>' +
+        '<h2>' + (me ? 'You and ' + others.length + ' other ' + (others.length === 1 ? 'explorer are' : 'explorers are')
+          : others.length + ' ' + (others.length === 1 ? 'explorer is' : 'explorers are')) + ' learning right now!</h2>' +
+        '<ul class="sn-list">' + items + '</ul>' +
+        (all.length > list.length ? '<p class="panel-sub small">And ' + (all.length - list.length) + ' more!</p>' : '') +
+        '<p class="panel-sub small">Only first names are shown. A grown-up can change this in Settings.</p>' +
+        '<div class="panel-actions"><button class="btn primary ok">Close</button></div>', 'sn-panel');
+      panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };
+    },
+
     // ---------- Settings (grown-ups) ----------
     settings() {
       // Web version only: full screen, install, and the progress backup file (see web.js).
@@ -873,6 +899,10 @@
           h += deleteArmed
             ? '<button class="toggle danger" data-k="hai-delete">⚠️ Tap again to delete the online copy and sign out (this device keeps its progress)</button>'
             : '<button class="toggle" data-k="hai-delete"><span>🗑️ Delete the online copy<small>Removes the progress saved to the account and signs out</small></span><b>Delete</b></button>';
+          if (SA.presence) {
+            h += '<button class="toggle" data-k="hai-online"><span>👋 Show me to other learners<small>Signed-in HaiEduTech learners see your first name while you play</small></span><b>' +
+              (SA.presence.showMe() ? 'On' : 'Off') + '</b></button>';
+          }
         } else if (acc) {
           h += '<button class="toggle" data-k="hai-in"><span>🔑 Save progress to a HaiEduTech account<small>' +
             SA.esc(acc.error() || 'Sign in with the same account as on haiedutech.com, and play on any device') + '</small></span><b>Sign in</b></button>';
@@ -929,6 +959,7 @@
               return;
             }
             if (SA.account && k === 'hai-in') { SA.audio.play('click'); msg = 'Opening haiedutech.com…'; render(); SA.account.signIn(); return; }
+            if (SA.presence && k === 'hai-online') { SA.audio.play('click'); SA.presence.setShowMe(!SA.presence.showMe()); render(); return; }
             if (SA.account && k === 'hai-out') {
               SA.audio.play('click');
               btn.disabled = true;

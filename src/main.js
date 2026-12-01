@@ -182,6 +182,8 @@
     resize();
     SA.setScene(SA.title);
     if (SA.account) SA.account.afterLoad();
+    // Website, signed-in players: "learning right now" across HaiEduTech (see presence.js).
+    if (SA.presence) SA.presence.start();
     requestAnimationFrame(frame);
     requestAnimationFrame(() => SA.native.ready());
   }

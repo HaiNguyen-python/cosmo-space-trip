@@ -189,6 +189,20 @@
     error: () => lastError,
     signIn() { setAutoOff(false); goToHub(false); },
 
+    // For presence.js ("studying now"): the database address and public key, the account id, a fresh
+    // access token and the name on the HaiEduTech profile (the player's own row only).
+    db: { url: DB.url, key: DB.key },
+    userId: () => (load() || {}).userId || '',
+    accessToken: () => token(),
+    async profileName() {
+      const s = load();
+      if (!s) return '';
+      try {
+        const rows = await rest('profiles?id=eq.' + encodeURIComponent(s.userId) + '&select=full_name');
+        return (rows && rows[0] && rows[0].full_name) || '';
+      } catch (e) { return ''; }
+    },
+
     // Before the game reads its save: finish a sign-in, and take the online progress if it is further along.
     async beforeLoad() {
       const err = await finishHub();

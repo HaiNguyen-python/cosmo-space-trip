@@ -881,3 +881,25 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .many-actions .pc-actions { gap: 8px; }
   .many-actions .pc-actions .btn { font-size: 15px; padding: 10px 12px; }
 }
+
+/* ---------- Learning right now (website, signed-in players; src/presence.js) ---------- */
+.sn-pill { display: none; }
+.web #stage[data-scene="title"] .sn-pill:not([hidden]),
+.web #stage[data-scene="map"] .sn-pill:not([hidden]) {
+  display: inline-flex; align-items: center; gap: 8px; position: absolute; z-index: 5;
+  padding: 8px 14px; border: 2px solid rgba(255,255,255,0.35); border-radius: 999px;
+  background: rgba(20, 24, 70, 0.82); color: #fff; font-family: inherit; font-weight: 800; font-size: 16px; line-height: 1;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35); cursor: pointer;
+}
+/* Title screen: bottom left (the HaiEduTech badge is top left). Map: top left (the buttons are top right). */
+.web #stage[data-scene="title"] .sn-pill { left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); }
+.web #stage[data-scene="map"] .sn-pill { left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); }
+.sn-pill:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+.sn-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #34d399; flex: none; }
+.sn-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #34d399; animation: sn-ping 1.6s ease-out infinite; }
+.calm .sn-dot::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sn-dot::after { animation: none; } }
+@keyframes sn-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.sn-panel .sn-list { list-style: none; margin: 10px 0; padding: 0; max-height: 42vh; overflow-y: auto; text-align: left; }
+.sn-panel .sn-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 18px; }
+.sn-panel .sn-list li span { opacity: 0.85; white-space: nowrap; }
