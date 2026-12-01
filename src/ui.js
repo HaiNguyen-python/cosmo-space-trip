@@ -817,7 +817,11 @@
             '<li class="tip"><b>Family quiz show</b> (🎤, then Mission Control, then "Family show"): two teams take turns answering questions about the places your child has explored. Every team wins a prize.</li>' +
             '<li class="tip"><b>The Moon Song</b> (🎤): sing it at bedtime, then look for the Moon\'s shape together.</li>' +
           '</ul>' +
-          '<p class="report-note">This page is made on this device from the game\'s saved progress. Nothing is sent anywhere, and there are no accounts or ads.</p>' +
+          '<p class="report-note">This page is made on this device from the game\'s saved progress. There are no ads. ' +
+            (SA.account && SA.account.signedIn()
+              ? 'Progress is also saved to the HaiEduTech account chosen in Settings; nothing else is sent anywhere.'
+              : SA.account ? 'Nothing is sent anywhere unless a grown-up signs in to a HaiEduTech account in Settings.' : 'Nothing is sent anywhere, and there are no accounts.') +
+          '</p>' +
         '</div>' +
         '<div class="panel-actions"><button class="btn ghost back">◀ Settings</button><button class="btn primary ok">Close</button></div>', 'report-panel');
       panel.querySelector('.back').onclick = () => { SA.audio.play('click'); SA.ui.settings(); };
@@ -860,8 +864,22 @@
         } else {
           h += '<button class="toggle" data-k="load"><span>📂 Load a backup file<small>Bring progress back, or move it to another device</small></span><b>Load</b></button>';
         }
+        // Optional HaiEduTech account (website only, see account.js).
+        const acc = SA.account;
+        if (acc && acc.signedIn()) {
+          const last = acc.lastSaved();
+          const when = acc.error() || (acc.saving() ? 'Saving…' : last ? 'Last saved online at ' + new Date(last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Saved online as you play');
+          h += '<button class="toggle" data-k="hai-out"><span>☁️ Progress saved to ' + SA.esc(acc.email()) + '<small>' + SA.esc(when) + '</small></span><b>Sign out</b></button>';
+          h += deleteArmed
+            ? '<button class="toggle danger" data-k="hai-delete">⚠️ Tap again to delete the online copy and sign out (this device keeps its progress)</button>'
+            : '<button class="toggle" data-k="hai-delete"><span>🗑️ Delete the online copy<small>Removes the progress saved to the account and signs out</small></span><b>Delete</b></button>';
+        } else if (acc) {
+          h += '<button class="toggle" data-k="hai-in"><span>🔑 Save progress to a HaiEduTech account<small>' +
+            SA.esc(acc.error() || 'Sign in with the same account as on haiedutech.com, and play on any device') + '</small></span><b>Sign in</b></button>';
+        }
         return h;
       };
+      let deleteArmed = false;
       const render = () => {
         openPanel(
           '<div class="panel-kicker">⚙️ Settings</div>' +
@@ -882,8 +900,11 @@
             '<button class="toggle danger" data-k="reset">🗑️ Start over</button>' +
           '</div>' +
           (msg ? '<p class="panel-sub small web-msg">' + SA.esc(msg) + '</p>' : '') +
-          '<p class="panel-sub small">For grown-ups: no ads, no accounts and no data leaves this device.' +
-            (web ? ' Progress is saved in this web browser only.' : '') + '</p>' +
+          '<p class="panel-sub small">' + (
+            !web ? 'For grown-ups: no ads, no accounts and no data leaves this device.'
+              : SA.account && SA.account.signedIn() ? 'For grown-ups: no ads. Progress is saved in this web browser and to the HaiEduTech account above.'
+                : 'For grown-ups: no ads. Progress is saved in this web browser only, unless you sign in to a HaiEduTech account above.'
+          ) + '</p>' +
           '<div class="panel-actions"><button class="btn primary ok">Close</button></div>', 'settings-panel');
         let armed = false;
         panel.querySelectorAll('.toggle').forEach(btn => {
@@ -905,6 +926,23 @@
               SA.audio.play('click');
               if (web.installKind() === 'ios') { msg = 'In Safari, tap the Share button (a square with an arrow), then "Add to Home Screen".'; render(); }
               else web.install().then(render);
+              return;
+            }
+            if (SA.account && k === 'hai-in') { SA.audio.play('click'); msg = 'Opening haiedutech.com…'; render(); SA.account.signIn(); return; }
+            if (SA.account && k === 'hai-out') {
+              SA.audio.play('click');
+              btn.disabled = true;
+              SA.account.signOut().then(() => { msg = 'Signed out. Progress stays on this device.'; render(); });
+              return;
+            }
+            if (SA.account && k === 'hai-delete') {
+              SA.audio.play('click');
+              if (!deleteArmed) { deleteArmed = true; render(); return; }
+              deleteArmed = false;
+              btn.disabled = true;
+              SA.account.deleteOnline()
+                .then(() => { msg = 'The online copy was deleted. Progress stays on this device.'; render(); })
+                .catch(() => { msg = 'Could not delete the online copy right now. Please try again.'; render(); });
               return;
             }
             if (web && k === 'backup') { SA.audio.play('click'); web.downloadBackup(); msg = 'Backup saved in this device\'s downloads.'; render(); return; }

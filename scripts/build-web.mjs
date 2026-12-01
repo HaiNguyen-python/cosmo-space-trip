@@ -23,7 +23,19 @@ if (!SITE) rmSync(join(OUT, 'web', 'og.jpg'), { force: true });
 for (const f of ['lines.json', 'config.json', 'extra-lines.txt']) rmSync(join(OUT, 'voice', f), { force: true });
 
 if (!SITE) {
-  console.log(`Copied ${GAME.join(', ')} into ${OUT}/`);
+  // The iOS app has no accounts and never connects to the internet (Apple's Kids Category):
+  // the optional HaiEduTech account of the website is left out of the app completely.
+  rmSync(join(OUT, 'src', 'account.js'), { force: true });
+  // The website's HaiEduTech title-screen badge stays out of the app too. (The web/icon-* files are
+  // only the website's browser and home-screen icons; the app's icon comes from resources/.)
+  rmSync(join(OUT, 'web', 'haiedutech-logo.png'), { force: true });
+  const html = readFileSync(join(OUT, 'index.html'), 'utf8');
+  const noScript = html.replace(/^<script src="src\/account\.js"><\/script>\r?\n/m, '');
+  if (noScript === html) throw new Error('index.html: could not remove the account script from the app build');
+  const appHtml = noScript.replace(/^\s*<img class="hai-badge"[^>]*>\r?\n/m, '');
+  if (appHtml === noScript) throw new Error('index.html: could not remove the HaiEduTech badge from the app build');
+  writeFileSync(join(OUT, 'index.html'), appHtml);
+  console.log(`Copied ${GAME.join(', ')} into ${OUT}/ (website-only account and badge left out)`);
   process.exit(0);
 }
 

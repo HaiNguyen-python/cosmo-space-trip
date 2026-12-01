@@ -142,6 +142,8 @@
   // ---------- Boot ----------
   async function boot() {
     await SA.native.restore();
+    // Website only: finish a HaiEduTech sign-in and take the online progress if it is further along.
+    if (SA.account) await SA.account.beforeLoad();
     SA.load();
     SA.audio.setMuted(SA.state.muted);
     SA.audio.setMusicOn(SA.state.music !== false);
@@ -179,6 +181,7 @@
     SA.base = new SA.BaseScene();
     resize();
     SA.setScene(SA.title);
+    if (SA.account) SA.account.afterLoad();
     requestAnimationFrame(frame);
     requestAnimationFrame(() => SA.native.ready());
   }

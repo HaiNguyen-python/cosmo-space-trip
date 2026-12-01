@@ -7,7 +7,7 @@ An iPad-first learning game for **ages 6–9 (English)**. The player flies aroun
 2. **No failure.** No lives, no timers, no game-over. Wrong quiz answers get "try another one!" Missed samples just mean a smaller count.
 3. **Read-aloud everywhere.** Every line Cosmo says is spoken (Web Speech API) and has a 🔊 replay button, for kids who are still learning to read.
 4. **Facts a kid can repeat at dinner.** One short sentence each, checked for accuracy.
-5. **Safe for kids.** No ads, accounts, chat or analytics. Progress stays on the device (Apple Kids Category friendly).
+5. **Safe for kids.** No ads, accounts, chat or analytics. Progress stays on the device (Apple Kids Category friendly). One website-only exception: a grown-up can save progress to a HaiEduTech account (`src/account.js`, behind the parental gate). The iOS app build leaves it out.
 
 ## Core loop
 Map → tap planet → rocket flight → Cosmo intro → mini-game (2–4 min) → wrap-up facts → quiz (⭐ for a right answer on the first try) → fact card → map (next planet unlocks)

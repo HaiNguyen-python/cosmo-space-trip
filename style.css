@@ -502,6 +502,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* Web version: full screen button in the title screen's corner (hidden where it can't work). */
 .title-full { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); font-size: 26px; }
 .title-full[hidden] { display: none; }
+/* HaiEduTech logo on the title screen: website only (the iOS app build removes it). */
+.hai-badge { display: none; }
+.web .hai-badge {
+  display: block; position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left));
+  width: 64px; height: 64px; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
 .web-msg { color: var(--violet); }
 .toggle small { display: block; font-size: 14px; font-weight: 700; color: #8a90ad; text-align: left; }
 .toggle { text-align: left; gap: 12px; }

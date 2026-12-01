@@ -33,7 +33,7 @@ python -m http.server 8124
 On Windows you can use `py -m http.server 8124` instead. Then open <http://localhost:8124> and turn the window sideways (landscape). On a computer, Space jumps or continues and F toggles full screen.
 
 ## The web version
-The game is also published as a website at **<https://space.haiedutech.com>**: offline play, add to home screen, full screen and a progress backup file. `npm run build:site` builds it into `site/`, and GitHub Actions publishes it to GitHub Pages on every push to `main`. Setup and DNS: **[docs/WEB_RELEASE.md](docs/WEB_RELEASE.md)**.
+The game is also published as a website at **<https://space.haiedutech.com>**: offline play, add to home screen, full screen and a progress backup file. On the website only, a grown-up can also sign in (Settings, behind the parental gate) with the student's **HaiEduTech account**, the same account as on haiedutech.com, to save progress online in the `space_progress` table of HaiEduTech's database (`src/account.js`). The iOS app build leaves that file out, so the app stays offline with no accounts. `npm run build:site` builds it into `site/`, and GitHub Actions publishes it to GitHub Pages on every push to `main`. Setup and DNS: **[docs/WEB_RELEASE.md](docs/WEB_RELEASE.md)**.
 
 ## Project layout
 | Path | Contents |
