@@ -93,6 +93,13 @@ open and type:
 Copy the lines you want into `voice/extra-lines.txt`, then run steps 2 and 4 again (only the new lines
 are recorded).
 
+In December 2026 every such sentence was collected at once (about 1,600: fact-card stats like
+"Width: 109 Earths.", quiz answer choices read aloud, scores and counts, sky names, mission results) and
+added to `voice/extra-lines.txt`. They were found by opening every panel in the browser with
+`SA.voice.say` replaced by a function that only records the text, and by building each scene line from
+its code with every realistic number. If you add a new line that contains a name or number, add its
+variants to `voice/extra-lines.txt` the same way.
+
 ## When the game's text changes
 Run `node scripts/voice-lines.mjs` and `node scripts/make-voice.mjs` again. New and changed sentences are
 recorded; unchanged ones keep their clips; clips for removed sentences drop out of the index.

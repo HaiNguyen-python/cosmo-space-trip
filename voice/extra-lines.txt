@@ -54,3 +54,1609 @@ Expert: Narrow Beam
 Expert: Tricky Twilight
 Expert: Short Guide
 Expert: Storm Chaser
+
+# Added December 2026: every sentence the game builds from pieces (fact-card stats, quiz answer choices
+# read aloud, scores and counts, sky names, mission results), collected from the real game by driving
+# its panels and rebuilding scene lines from the code. See docs/VOICE.md.
+Type: Star.
+Width: 109 Earths.
+Surface: 5,500 degrees Celsius.
+Finish Mercury first.
+Size: Smallest.
+Year: 88 days.
+Moons: 0.
+Heat: 465 degrees Celsius.
+Year: 225 days.
+Finish Saturn first.
+Day: 24 hours.
+Year: 365 days.
+Moons: 1.
+Day: 24 hours 40 minutes.
+Year: 687 days.
+Moons: 2.
+Finish Earth first.
+Rocks: Millions.
+Where: Mars to Jupiter.
+Biggest: Ceres.
+Finish Mars first.
+Day: 10 hours.
+Year: 12 Earth years.
+Moons: at least 115.
+Size: A bit smaller than our Moon.
+Outside: Ice.
+Ocean: About 2 times Earth's water.
+Finish Jupiter first.
+Day: 10.5 hours.
+Year: 29 Earth years.
+Moons: at least 290.
+Size: Bigger than Mercury.
+Cold: About minus 180 degrees Celsius.
+Rain: Liquid methane.
+Day: 17 hours.
+Year: 84 Earth years.
+Moons: at least 29.
+Day: 16 hours.
+Year: 165 Earth years.
+Moons: 16.
+Finish Uranus first.
+Trip around Earth: 27 days.
+Size: a quarter of Earth.
+Moonwalkers: 12 people.
+Tilt: 23.4 degrees.
+Trip around the Sun: 1 year.
+Seasons: 4.
+Made of: Ice and dust.
+Tail: Millions of kilometres.
+Halley's Comet: Every 76 years.
+Trip around Earth: 90 minutes.
+Height: About 400 kilometres up.
+Sunrises: 16 a day.
+Year: 248 Earth years.
+Moons: 5.
+Size: Smaller than our Moon.
+Stars: Hundreds of billions.
+Across: About 100,000 light-years.
+In the middle: A giant black hole.
+Find Pluto first.
+You have 0 of 8 Expert badges.
+You have 0 of 18 cards.
+This shy critter hides in the Earth mission.
+This shy critter hides in the Mars mission.
+This shy critter hides in the Asteroid Belt mission.
+This shy critter hides in the Jupiter mission.
+This shy critter hides in the Saturn mission.
+This shy critter hides in the Venus mission.
+This shy critter hides in the Mercury mission.
+This shy critter hides in the Uranus mission.
+This shy critter hides in the Neptune mission.
+This shy critter hides in the Moon mission.
+This shy critter hides in the Sun mission.
+This shy critter hides in the Comet mission.
+This shy critter hides in the Space Station mission.
+This shy critter hides in the Europa mission.
+This shy critter hides in the Milky Way mission.
+This shy critter hides in the Titan mission.
+You have 0 stars.
+Collect 3 stars to unlock this!
+Collect 8 stars to unlock this!
+Collect 14 stars to unlock this!
+Collect 20 stars to unlock this!
+Collect 27 stars to unlock this!
+Collect 5 stars to unlock this!
+Collect 11 stars to unlock this!
+Collect 17 stars to unlock this!
+Collect 24 stars to unlock this!
+Collect 32 stars to unlock this!
+Collect 42 stars to unlock this!
+Collect 50 stars to unlock this!
+Collect 58 stars to unlock this!
+Collect 66 stars to unlock this!
+Collect 74 stars to unlock this!
+Space Camp, today's astronaut training.
+That makes 1 of 8.
+Tonight's Moon: Last Quarter.
+You have seen 0 of the 8 Moon shapes.
+Tonight's Moon is a Last Quarter.
+Waxing Crescent!
+First Quarter!
+Waxing Gibbous!
+Waning Gibbous!
+Last Quarter!
+Waning Crescent!
+You have seen 8 of the 8 Moon shapes.
+It looks like hiding.
+It looks like a thin smile.
+It looks like half a Moon.
+It looks like almost full.
+It looks like a big round full Moon.
+It looks like a bit less than full.
+You have 18 of 18 cards.
+Critter friend: Sparky.
+Critter friend: Zip.
+Critter friend: Toasty.
+Critter friend: Pip.
+Critter friend: Rusty.
+Critter friend: Pebble.
+Critter friend: Swirl.
+Critter friend: Glimmer.
+Critter friend: Hula.
+Critter friend: Drizzle.
+Critter friend: Tilt.
+Critter friend: Gust.
+Critter friend: Moonbeam.
+Critter friend: Frosty.
+Critter friend: Floaty.
+Critter friend: Nova.
+Pip!
+Rusty!
+Pebble!
+Hula!
+Toasty!
+Zip!
+Tilt!
+Gust!
+Moonbeam!
+Sparky!
+Frosty!
+Floaty!
+Glimmer!
+Nova!
+Drizzle!
+In giant clouds of gas and dust?
+In giant eggs?
+In the ocean?
+Is it: In giant clouds of gas and dust?
+Or In the ocean?
+Or In giant eggs?
+Is it: In giant eggs?
+Or In giant clouds of gas and dust?
+Is it: In the ocean?
+A red giant star?
+A planet?
+A comet?
+Is it: A red giant star?
+Or A comet?
+Or A planet?
+Is it: A planet?
+Or A red giant star?
+Is it: A comet?
+It gets freezing cold?
+It stays hot?
+It rains?
+Is it: It gets freezing cold?
+Or It rains?
+Or It stays hot?
+Is it: It stays hot?
+Or It gets freezing cold?
+Is it: It rains?
+Mercury?
+Saturn?
+Earth?
+Is it: Mercury?
+Or Earth?
+Or Saturn?
+Is it: Saturn?
+Or Mercury?
+Is it: Earth?
+Thick air traps heat?
+It is on fire?
+It touches the Sun?
+Is it: Thick air traps heat?
+Or It touches the Sun?
+Or It is on fire?
+Is it: It is on fire?
+Or Thick air traps heat?
+Is it: It touches the Sun?
+With radar?
+With a flashlight?
+They opened a window?
+Is it: With radar?
+Or They opened a window?
+Or With a flashlight?
+Is it: With a flashlight?
+Or With radar?
+Is it: They opened a window?
+Earth spins around?
+The Sun turns off?
+Clouds hide the Sun?
+Is it: Earth spins around?
+Or Clouds hide the Sun?
+Or The Sun turns off?
+Is it: The Sun turns off?
+Or Earth spins around?
+Is it: Clouds hide the Sun?
+Most of it?
+Just a little?
+None at all?
+Is it: Most of it?
+Or None at all?
+Or Just a little?
+Is it: Just a little?
+Or Most of it?
+Is it: None at all?
+Its dust is rusty?
+It is made of jam?
+Is it: Its dust is rusty?
+Or It is made of jam?
+Or Its dust is rusty?
+Is it: It is made of jam?
+Higher than on Earth?
+Lower than on Earth?
+Not at all?
+Is it: Higher than on Earth?
+Or Not at all?
+Or Lower than on Earth?
+Is it: Lower than on Earth?
+Or Higher than on Earth?
+Is it: Not at all?
+Between Mars and Jupiter?
+Around the Moon?
+Inside the Sun?
+Is it: Between Mars and Jupiter?
+Or Inside the Sun?
+Or Around the Moon?
+Is it: Around the Moon?
+Or Between Mars and Jupiter?
+Is it: Inside the Sun?
+No, they are very far apart?
+Yes, they crash all the time?
+They are stuck together?
+Is it: No, they are very far apart?
+Or They are stuck together?
+Or Yes, they crash all the time?
+Is it: Yes, they crash all the time?
+Or No, they are very far apart?
+Is it: They are stuck together?
+A giant storm?
+A red ocean?
+A volcano?
+Is it: A giant storm?
+Or A volcano?
+Or A red ocean?
+Is it: A red ocean?
+Or A giant storm?
+Is it: A volcano?
+No, it's made of gas?
+Yes, on the grass?
+Yes, on the ice?
+Is it: No, it's made of gas?
+Or Yes, on the ice?
+Or Yes, on the grass?
+Is it: Yes, on the grass?
+Or No, it's made of gas?
+Is it: Yes, on the ice?
+A giant salty ocean?
+Ice cream?
+Hot lava?
+Is it: A giant salty ocean?
+Or Hot lava?
+Or Ice cream?
+Is it: Ice cream?
+Or A giant salty ocean?
+Is it: Hot lava?
+Jupiter squeezes it?
+A big warm coat?
+The Sun is very close?
+Is it: Jupiter squeezes it?
+Or The Sun is very close?
+Or A big warm coat?
+Is it: A big warm coat?
+Or Jupiter squeezes it?
+Is it: The Sun is very close?
+Ice and rock?
+Candy?
+Fire?
+Is it: Ice and rock?
+Or Fire?
+Or Candy?
+Is it: Candy?
+Or Ice and rock?
+Is it: Fire?
+Closest to Saturn?
+Farthest from Saturn?
+All the same speed?
+Is it: Closest to Saturn?
+Or All the same speed?
+Or Farthest from Saturn?
+Is it: Farthest from Saturn?
+Or Closest to Saturn?
+Is it: All the same speed?
+Liquid methane?
+Water, like ours?
+Orange juice?
+Is it: Liquid methane?
+Or Orange juice?
+Or Water, like ours?
+Is it: Water, like ours?
+Or Liquid methane?
+Is it: Orange juice?
+Thick air and weak gravity?
+Giant magnets?
+Strong tornadoes?
+Is it: Thick air and weak gravity?
+Or Strong tornadoes?
+Or Giant magnets?
+Is it: Giant magnets?
+Or Thick air and weak gravity?
+Is it: Strong tornadoes?
+On its side, like a rolling ball?
+Straight up and down?
+It does not spin?
+Is it: On its side, like a rolling ball?
+Or It does not spin?
+Or Straight up and down?
+Is it: Straight up and down?
+Or On its side, like a rolling ball?
+Is it: It does not spin?
+Voyager 2?
+A space car?
+A balloon?
+Is it: Voyager 2?
+Or A balloon?
+Or A space car?
+Is it: A space car?
+Or Voyager 2?
+Is it: A balloon?
+The fastest winds?
+Lava oceans?
+Palm trees?
+Is it: The fastest winds?
+Or Palm trees?
+Or Lava oceans?
+Is it: Lava oceans?
+Or The fastest winds?
+Is it: Palm trees?
+Using math?
+A dog sniffed it out?
+On TV?
+Is it: Using math?
+Or On TV?
+Or A dog sniffed it out?
+Is it: A dog sniffed it out?
+Or Using math?
+Is it: On TV?
+We see different parts of its sunny side?
+Someone takes a bite?
+Clouds cover it?
+Is it: We see different parts of its sunny side?
+Or Clouds cover it?
+Or Someone takes a bite?
+Is it: Someone takes a bite?
+Or We see different parts of its sunny side?
+Is it: Clouds cover it?
+About a month?
+One hour?
+Ten years?
+Is it: About a month?
+Or Ten years?
+Or One hour?
+Is it: One hour?
+Or About a month?
+Is it: Ten years?
+Earth's tilt?
+Getting closer to the Sun?
+The clouds?
+Is it: Earth's tilt?
+Or The clouds?
+Or Getting closer to the Sun?
+Is it: Getting closer to the Sun?
+Or Earth's tilt?
+Is it: The clouds?
+Winter?
+Summer too?
+No season at all?
+Is it: Winter?
+Or No season at all?
+Or Summer too?
+Is it: Summer too?
+Or Winter?
+Is it: No season at all?
+Away from the Sun?
+Toward the Sun?
+Toward Earth?
+Is it: Away from the Sun?
+Or Toward Earth?
+Or Toward the Sun?
+Is it: Toward the Sun?
+Or Away from the Sun?
+Is it: Toward Earth?
+Earth passes through comet dust?
+Rain clouds?
+Fireworks in space?
+Is it: Earth passes through comet dust?
+Or Fireworks in space?
+Or Rain clouds?
+Is it: Rain clouds?
+Or Earth passes through comet dust?
+Is it: Fireworks in space?
+So they don't float away?
+Because it is snowy?
+To hide from aliens?
+Is it: So they don't float away?
+Or To hide from aliens?
+Or Because it is snowy?
+Is it: Because it is snowy?
+Or So they don't float away?
+Is it: To hide from aliens?
+About 16?
+Just 1?
+None?
+Is it: About 16?
+Or None?
+Or Just 1?
+Is it: Just 1?
+Or About 16?
+Is it: None?
+Our galaxy, full of stars?
+A chocolate bar in space?
+A river of milk?
+Is it: Our galaxy, full of stars?
+Or A river of milk?
+Or A chocolate bar in space?
+Is it: A chocolate bar in space?
+Or Our galaxy, full of stars?
+Is it: A river of milk?
+Not even light can get out?
+Someone painted it?
+It is in a shadow?
+Is it: Not even light can get out?
+Or It is in a shadow?
+Or Someone painted it?
+Is it: Someone painted it?
+Or Not even light can get out?
+Is it: It is in a shadow?
+Midnight?
+Noon too?
+Breakfast time?
+Is it: Midnight?
+Or Breakfast time?
+Or Noon too?
+Is it: Noon too?
+Or Midnight?
+Is it: Breakfast time?
+Earth spins toward the east?
+The Sun runs around Earth?
+The Sun likes the east best?
+Is it: Earth spins toward the east?
+Or The Sun likes the east best?
+Or The Sun runs around Earth?
+Is it: The Sun runs around Earth?
+Or Earth spins toward the east?
+Is it: The Sun likes the east best?
+Blue?
+Green?
+Black?
+Is it: Blue?
+Or Black?
+Or Green?
+Is it: Green?
+Or Blue?
+Is it: Black?
+Seals them in tubes?
+Eats them for lunch?
+Throws them away?
+Is it: Seals them in tubes?
+Or Throws them away?
+Or Eats them for lunch?
+Is it: Eats them for lunch?
+Or Seals them in tubes?
+Is it: Throws them away?
+Ganymede?
+Io?
+Europa?
+Is it: Ganymede?
+Or Europa?
+Or Io?
+Is it: Io?
+Or Ganymede?
+Is it: Europa?
+It is slowly shrinking?
+It doubles in size every day?
+It stopped spinning?
+Is it: It is slowly shrinking?
+Or It stopped spinning?
+Or It doubles in size every day?
+Is it: It doubles in size every day?
+Or It is slowly shrinking?
+Is it: It stopped spinning?
+Water ice?
+Sugar?
+Gold?
+Is it: Water ice?
+Or Gold?
+Or Sugar?
+Is it: Sugar?
+Or Water ice?
+Is it: Gold?
+An ocean under the ice?
+A giant shower?
+Is it: An ocean under the ice?
+Or A giant shower?
+Is it: A giant shower?
+Or An ocean under the ice?
+About 4 days?
+About 100 years?
+They never move?
+Is it: About 4 days?
+Or They never move?
+Or About 100 years?
+Is it: About 100 years?
+Or About 4 days?
+Is it: They never move?
+Lava covered old ones?
+Robots swept them away?
+Magnets push rocks away?
+Is it: Lava covered old ones?
+Or Magnets push rocks away?
+Or Robots swept them away?
+Is it: Robots swept them away?
+Or Lava covered old ones?
+Is it: Magnets push rocks away?
+About 176 Earth days?
+One Earth day?
+Is it: About 176 Earth days?
+Or One Earth day?
+Or About 176 Earth days?
+Is it: One Earth day?
+A giant iron core?
+Chocolate?
+A big ocean?
+Is it: A giant iron core?
+Or A big ocean?
+Or Chocolate?
+Is it: Chocolate?
+Or A giant iron core?
+Is it: A big ocean?
+With a telescope?
+By an astronaut?
+By a space dog?
+Is it: With a telescope?
+Or By a space dog?
+Or By an astronaut?
+Is it: By an astronaut?
+Or With a telescope?
+Is it: By a space dog?
+It bends the path and can speed it up?
+Magnets push it?
+It stops for fuel?
+Is it: It bends the path and can speed it up?
+Or It stops for fuel?
+Or Magnets push it?
+Is it: Magnets push it?
+Or It bends the path and can speed it up?
+Is it: It stops for fuel?
+Methane gas soaks up red light?
+It is covered in oceans?
+Is it: Methane gas soaks up red light?
+Or It is covered in oceans?
+Is it: It is covered in oceans?
+Or Methane gas soaks up red light?
+It disappeared?
+It froze solid?
+It turned into a moon?
+Is it: It disappeared?
+Or It turned into a moon?
+Or It froze solid?
+Is it: It froze solid?
+Or It disappeared?
+Is it: It turned into a moon?
+You scored 0 space points!
+You scored 50 space points!
+You scored 100 space points!
+You scored 150 space points!
+You scored 200 space points!
+You scored 250 space points!
+You scored 300 space points!
+You scored 350 space points!
+You scored 400 space points!
+You scored 450 space points!
+You scored 500 space points!
+You scored 550 space points!
+You scored 600 space points!
+You scored 650 space points!
+You scored 700 space points!
+You scored 750 space points!
+You scored 800 space points!
+Team Rocket, it's your turn!
+Team Comet, it's your turn!
+Round 1!
+Round 2!
+Round 3!
+Round 4!
+Round 5!
+Round 6!
+Mission Complete!!
+0 of 6 samples collected
+1 of 6 samples collected
+2 of 6 samples collected
+3 of 6 samples collected
+4 of 6 samples collected
+5 of 6 samples collected
+6 of 6 samples collected
+0 of 5 photos taken
+0 of 5 discoveries
+1 of 5 photos taken
+1 of 5 discoveries
+2 of 5 photos taken
+2 of 5 discoveries
+3 of 5 photos taken
+3 of 5 discoveries
+4 of 5 photos taken
+4 of 5 discoveries
+5 of 5 photos taken
+5 of 5 discoveries
+0 of 5 discoveries · 0
+0 of 5 discoveries · 1
+0 of 5 discoveries · 2
+0 of 5 discoveries · 3
+0 of 5 discoveries · 4
+0 of 5 discoveries · 5
+0 of 5 discoveries · 6
+0 of 5 discoveries · 7
+0 of 5 discoveries · 8
+0 of 5 discoveries · 9
+0 of 5 discoveries · 10
+0 of 5 discoveries · 11
+0 of 5 discoveries · 12
+0 of 5 discoveries · 13
+0 of 5 discoveries · 14
+0 of 5 discoveries · 15
+0 of 5 discoveries · 16
+0 of 5 discoveries · 17
+0 of 5 discoveries · 18
+0 of 5 discoveries · 19
+0 of 5 discoveries · 20
+0 of 5 discoveries · 21
+0 of 5 discoveries · 22
+0 of 5 discoveries · 23
+0 of 5 discoveries · 24
+0 of 5 discoveries · 25
+0 of 5 discoveries · 26
+0 of 5 discoveries · 27
+0 of 5 discoveries · 28
+0 of 5 discoveries · 29
+0 of 5 discoveries · 30
+0 of 5 discoveries · 31
+0 of 5 discoveries · 32
+0 of 5 discoveries · 33
+0 of 5 discoveries · 34
+0 of 5 discoveries · 35
+0 of 5 discoveries · 36
+0 of 5 discoveries · 37
+0 of 5 discoveries · 38
+0 of 5 discoveries · 39
+0 of 5 discoveries · 40
+1 of 5 discoveries · 0
+1 of 5 discoveries · 1
+1 of 5 discoveries · 2
+1 of 5 discoveries · 3
+1 of 5 discoveries · 4
+1 of 5 discoveries · 5
+1 of 5 discoveries · 6
+1 of 5 discoveries · 7
+1 of 5 discoveries · 8
+1 of 5 discoveries · 9
+1 of 5 discoveries · 10
+1 of 5 discoveries · 11
+1 of 5 discoveries · 12
+1 of 5 discoveries · 13
+1 of 5 discoveries · 14
+1 of 5 discoveries · 15
+1 of 5 discoveries · 16
+1 of 5 discoveries · 17
+1 of 5 discoveries · 18
+1 of 5 discoveries · 19
+1 of 5 discoveries · 20
+1 of 5 discoveries · 21
+1 of 5 discoveries · 22
+1 of 5 discoveries · 23
+1 of 5 discoveries · 24
+1 of 5 discoveries · 25
+1 of 5 discoveries · 26
+1 of 5 discoveries · 27
+1 of 5 discoveries · 28
+1 of 5 discoveries · 29
+1 of 5 discoveries · 30
+1 of 5 discoveries · 31
+1 of 5 discoveries · 32
+1 of 5 discoveries · 33
+1 of 5 discoveries · 34
+1 of 5 discoveries · 35
+1 of 5 discoveries · 36
+1 of 5 discoveries · 37
+1 of 5 discoveries · 38
+1 of 5 discoveries · 39
+1 of 5 discoveries · 40
+2 of 5 discoveries · 0
+2 of 5 discoveries · 1
+2 of 5 discoveries · 2
+2 of 5 discoveries · 3
+2 of 5 discoveries · 4
+2 of 5 discoveries · 5
+2 of 5 discoveries · 6
+2 of 5 discoveries · 7
+2 of 5 discoveries · 8
+2 of 5 discoveries · 9
+2 of 5 discoveries · 10
+2 of 5 discoveries · 11
+2 of 5 discoveries · 12
+2 of 5 discoveries · 13
+2 of 5 discoveries · 14
+2 of 5 discoveries · 15
+2 of 5 discoveries · 16
+2 of 5 discoveries · 17
+2 of 5 discoveries · 18
+2 of 5 discoveries · 19
+2 of 5 discoveries · 20
+2 of 5 discoveries · 21
+2 of 5 discoveries · 22
+2 of 5 discoveries · 23
+2 of 5 discoveries · 24
+2 of 5 discoveries · 25
+2 of 5 discoveries · 26
+2 of 5 discoveries · 27
+2 of 5 discoveries · 28
+2 of 5 discoveries · 29
+2 of 5 discoveries · 30
+2 of 5 discoveries · 31
+2 of 5 discoveries · 32
+2 of 5 discoveries · 33
+2 of 5 discoveries · 34
+2 of 5 discoveries · 35
+2 of 5 discoveries · 36
+2 of 5 discoveries · 37
+2 of 5 discoveries · 38
+2 of 5 discoveries · 39
+2 of 5 discoveries · 40
+3 of 5 discoveries · 0
+3 of 5 discoveries · 1
+3 of 5 discoveries · 2
+3 of 5 discoveries · 3
+3 of 5 discoveries · 4
+3 of 5 discoveries · 5
+3 of 5 discoveries · 6
+3 of 5 discoveries · 7
+3 of 5 discoveries · 8
+3 of 5 discoveries · 9
+3 of 5 discoveries · 10
+3 of 5 discoveries · 11
+3 of 5 discoveries · 12
+3 of 5 discoveries · 13
+3 of 5 discoveries · 14
+3 of 5 discoveries · 15
+3 of 5 discoveries · 16
+3 of 5 discoveries · 17
+3 of 5 discoveries · 18
+3 of 5 discoveries · 19
+3 of 5 discoveries · 20
+3 of 5 discoveries · 21
+3 of 5 discoveries · 22
+3 of 5 discoveries · 23
+3 of 5 discoveries · 24
+3 of 5 discoveries · 25
+3 of 5 discoveries · 26
+3 of 5 discoveries · 27
+3 of 5 discoveries · 28
+3 of 5 discoveries · 29
+3 of 5 discoveries · 30
+3 of 5 discoveries · 31
+3 of 5 discoveries · 32
+3 of 5 discoveries · 33
+3 of 5 discoveries · 34
+3 of 5 discoveries · 35
+3 of 5 discoveries · 36
+3 of 5 discoveries · 37
+3 of 5 discoveries · 38
+3 of 5 discoveries · 39
+3 of 5 discoveries · 40
+4 of 5 discoveries · 0
+4 of 5 discoveries · 1
+4 of 5 discoveries · 2
+4 of 5 discoveries · 3
+4 of 5 discoveries · 4
+4 of 5 discoveries · 5
+4 of 5 discoveries · 6
+4 of 5 discoveries · 7
+4 of 5 discoveries · 8
+4 of 5 discoveries · 9
+4 of 5 discoveries · 10
+4 of 5 discoveries · 11
+4 of 5 discoveries · 12
+4 of 5 discoveries · 13
+4 of 5 discoveries · 14
+4 of 5 discoveries · 15
+4 of 5 discoveries · 16
+4 of 5 discoveries · 17
+4 of 5 discoveries · 18
+4 of 5 discoveries · 19
+4 of 5 discoveries · 20
+4 of 5 discoveries · 21
+4 of 5 discoveries · 22
+4 of 5 discoveries · 23
+4 of 5 discoveries · 24
+4 of 5 discoveries · 25
+4 of 5 discoveries · 26
+4 of 5 discoveries · 27
+4 of 5 discoveries · 28
+4 of 5 discoveries · 29
+4 of 5 discoveries · 30
+4 of 5 discoveries · 31
+4 of 5 discoveries · 32
+4 of 5 discoveries · 33
+4 of 5 discoveries · 34
+4 of 5 discoveries · 35
+4 of 5 discoveries · 36
+4 of 5 discoveries · 37
+4 of 5 discoveries · 38
+4 of 5 discoveries · 39
+4 of 5 discoveries · 40
+5 of 5 discoveries · 0
+5 of 5 discoveries · 1
+5 of 5 discoveries · 2
+5 of 5 discoveries · 3
+5 of 5 discoveries · 4
+5 of 5 discoveries · 5
+5 of 5 discoveries · 6
+5 of 5 discoveries · 7
+5 of 5 discoveries · 8
+5 of 5 discoveries · 9
+5 of 5 discoveries · 10
+5 of 5 discoveries · 11
+5 of 5 discoveries · 12
+5 of 5 discoveries · 13
+5 of 5 discoveries · 14
+5 of 5 discoveries · 15
+5 of 5 discoveries · 16
+5 of 5 discoveries · 17
+5 of 5 discoveries · 18
+5 of 5 discoveries · 19
+5 of 5 discoveries · 20
+5 of 5 discoveries · 21
+5 of 5 discoveries · 22
+5 of 5 discoveries · 23
+5 of 5 discoveries · 24
+5 of 5 discoveries · 25
+5 of 5 discoveries · 26
+5 of 5 discoveries · 27
+5 of 5 discoveries · 28
+5 of 5 discoveries · 29
+5 of 5 discoveries · 30
+5 of 5 discoveries · 31
+5 of 5 discoveries · 32
+5 of 5 discoveries · 33
+5 of 5 discoveries · 34
+5 of 5 discoveries · 35
+5 of 5 discoveries · 36
+5 of 5 discoveries · 37
+5 of 5 discoveries · 38
+5 of 5 discoveries · 39
+5 of 5 discoveries · 40
+All 5 moons in 5 shots
+All 5 moons in 6 shots
+All 5 moons in 7 shots
+All 5 moons in 8 shots
+All 5 moons in 9 shots
+All 5 moons in 10 shots
+All 5 moons in 11 shots
+All 5 moons in 12 shots
+All 5 moons in 13 shots
+All 5 moons in 14 shots
+All 5 moons in 15 shots
+All 5 moons in 16 shots
+All 5 moons in 17 shots
+All 5 moons in 18 shots
+All 5 moons in 19 shots
+All 5 moons in 20 shots
+All 5 moons in 21 shots
+All 5 moons in 22 shots
+All 5 moons in 23 shots
+All 5 moons in 24 shots
+All 5 moons in 25 shots
+All 5 moons in 26 shots
+All 5 moons in 27 shots
+All 5 moons in 28 shots
+All 5 moons in 29 shots
+All 5 moons in 30 shots
+All 5 moons in 31 shots
+All 5 moons in 32 shots
+All 5 moons in 33 shots
+All 5 moons in 34 shots
+All 5 moons in 35 shots
+All 5 moons in 36 shots
+All 5 moons in 37 shots
+All 5 moons in 38 shots
+All 5 moons in 39 shots
+All 5 moons in 40 shots
+All 4 friends are happy
+All 5 friends are happy
+Camp complete!!
+Camp day 1
+That's your first camp day!
+Camp day 2
+That's 2 camp days!
+Camp day 3
+That's 3 camp days!
+Camp day 4
+That's 4 camp days!
+Camp day 5
+That's 5 camp days!
+Camp day 6
+That's 6 camp days!
+Camp day 7
+That's 7 camp days!
+Camp day 8
+That's 8 camp days!
+Camp day 9
+That's 9 camp days!
+Camp day 10
+That's 10 camp days!
+Camp day 11
+That's 11 camp days!
+Camp day 12
+That's 12 camp days!
+Camp day 13
+That's 13 camp days!
+Camp day 14
+That's 14 camp days!
+Camp day 15
+That's 15 camp days!
+Camp day 16
+That's 16 camp days!
+Camp day 17
+That's 17 camp days!
+Camp day 18
+That's 18 camp days!
+Camp day 19
+That's 19 camp days!
+Camp day 20
+That's 20 camp days!
+Camp day 21
+That's 21 camp days!
+Camp day 22
+That's 22 camp days!
+Camp day 23
+That's 23 camp days!
+Camp day 24
+That's 24 camp days!
+Camp day 25
+That's 25 camp days!
+Camp day 26
+That's 26 camp days!
+Camp day 27
+That's 27 camp days!
+Camp day 28
+That's 28 camp days!
+Camp day 29
+That's 29 camp days!
+Camp day 30
+That's 30 camp days!
+Camp day 31
+That's 31 camp days!
+Camp day 32
+That's 32 camp days!
+Camp day 33
+That's 33 camp days!
+Camp day 34
+That's 34 camp days!
+Camp day 35
+That's 35 camp days!
+Camp day 36
+That's 36 camp days!
+Camp day 37
+That's 37 camp days!
+Camp day 38
+That's 38 camp days!
+Camp day 39
+That's 39 camp days!
+Camp day 40
+That's 40 camp days!
+Camp day 41
+That's 41 camp days!
+Camp day 42
+That's 42 camp days!
+Camp day 43
+That's 43 camp days!
+Camp day 44
+That's 44 camp days!
+Camp day 45
+That's 45 camp days!
+Camp day 46
+That's 46 camp days!
+Camp day 47
+That's 47 camp days!
+Camp day 48
+That's 48 camp days!
+Camp day 49
+That's 49 camp days!
+Camp day 50
+That's 50 camp days!
+Camp day 51
+That's 51 camp days!
+Camp day 52
+That's 52 camp days!
+Camp day 53
+That's 53 camp days!
+Camp day 54
+That's 54 camp days!
+Camp day 55
+That's 55 camp days!
+Camp day 56
+That's 56 camp days!
+Camp day 57
+That's 57 camp days!
+Camp day 58
+That's 58 camp days!
+Camp day 59
+That's 59 camp days!
+Camp day 60
+That's 60 camp days!
+Camp day 61
+That's 61 camp days!
+Camp day 62
+That's 62 camp days!
+Camp day 63
+That's 63 camp days!
+Camp day 64
+That's 64 camp days!
+Camp day 65
+That's 65 camp days!
+Camp day 66
+That's 66 camp days!
+Camp day 67
+That's 67 camp days!
+Camp day 68
+That's 68 camp days!
+Camp day 69
+That's 69 camp days!
+Camp day 70
+That's 70 camp days!
+Camp day 71
+That's 71 camp days!
+Camp day 72
+That's 72 camp days!
+Camp day 73
+That's 73 camp days!
+Camp day 74
+That's 74 camp days!
+Camp day 75
+That's 75 camp days!
+Camp day 76
+That's 76 camp days!
+Camp day 77
+That's 77 camp days!
+Camp day 78
+That's 78 camp days!
+Camp day 79
+That's 79 camp days!
+Camp day 80
+That's 80 camp days!
+Camp day 81
+That's 81 camp days!
+Camp day 82
+That's 82 camp days!
+Camp day 83
+That's 83 camp days!
+Camp day 84
+That's 84 camp days!
+Camp day 85
+That's 85 camp days!
+Camp day 86
+That's 86 camp days!
+Camp day 87
+That's 87 camp days!
+Camp day 88
+That's 88 camp days!
+Camp day 89
+That's 89 camp days!
+Camp day 90
+That's 90 camp days!
+Camp day 91
+That's 91 camp days!
+Camp day 92
+That's 92 camp days!
+Camp day 93
+That's 93 camp days!
+Camp day 94
+That's 94 camp days!
+Camp day 95
+That's 95 camp days!
+Camp day 96
+That's 96 camp days!
+Camp day 97
+That's 97 camp days!
+Camp day 98
+That's 98 camp days!
+Camp day 99
+That's 99 camp days!
+Camp day 100
+That's 100 camp days!
+Camp day 101
+That's 101 camp days!
+Camp day 102
+That's 102 camp days!
+Camp day 103
+That's 103 camp days!
+Camp day 104
+That's 104 camp days!
+Camp day 105
+That's 105 camp days!
+Camp day 106
+That's 106 camp days!
+Camp day 107
+That's 107 camp days!
+Camp day 108
+That's 108 camp days!
+Camp day 109
+That's 109 camp days!
+Camp day 110
+That's 110 camp days!
+Camp day 111
+That's 111 camp days!
+Camp day 112
+That's 112 camp days!
+Camp day 113
+That's 113 camp days!
+Camp day 114
+That's 114 camp days!
+Camp day 115
+That's 115 camp days!
+Camp day 116
+That's 116 camp days!
+Camp day 117
+That's 117 camp days!
+Camp day 118
+That's 118 camp days!
+Camp day 119
+That's 119 camp days!
+Camp day 120
+That's 120 camp days!
+Extra practice
+You earned a Space Camp patch!
+You earned a Strong Astronaut patch!
+You earned a Camp Star medal!
+1 more camp day until your next patch!
+2 more camp days until your next patch!
+3 more camp days until your next patch!
+4 more camp days until your next patch!
+5 more camp days until your next patch!
+6 more camp days until your next patch!
+Here's a question about the Sun!
+Here's a question about Mercury!
+Here's a question about Venus!
+Here's a question about Earth!
+Here's a question about Mars!
+Here's a question about the Asteroid Belt!
+Here's a question about Jupiter!
+Here's a question about Europa!
+Here's a question about Saturn!
+Here's a question about Titan!
+Here's a question about Uranus!
+Here's a question about Neptune!
+Here's a question about the Moon!
+Here's a question about Earth's Seasons!
+Here's a question about the Comet!
+Here's a question about the Space Station!
+Here's a question about Pluto!
+Here's a question about the Milky Way!
+Tonight's Moon is a Waning Crescent.
+Tonight's Moon is a New Moon.
+Tonight's Moon is a Waxing Crescent.
+Tonight's Moon is a First Quarter.
+Tonight's Moon is a Waxing Gibbous.
+Tonight's Moon is a Full Moon.
+Tonight's Moon is a Waning Gibbous.
+You found 0 of 6 expert samples!
+You found 0 of 6 samples.
+You found 1 of 6 expert samples!
+You found 1 of 6 samples.
+You found 2 of 6 expert samples!
+You found 2 of 6 samples.
+You found 3 of 6 expert samples!
+You found 3 of 6 samples.
+You found 4 of 6 expert samples!
+You found 4 of 6 samples.
+You found 5 of 6 expert samples!
+You found 5 of 6 samples.
+ALL 6 expert samples!
+We made it to Mars Base with ALL 6 samples!
+You took 0 of 5 photos!
+You took 1 of 5 photos!
+You took 2 of 5 photos!
+You took 3 of 5 photos!
+You took 4 of 5 photos!
+You found 0 discoveries and 0 diamonds!
+You found 0 discoveries and 1 diamonds!
+You found 0 discoveries and 2 diamonds!
+You found 0 discoveries and 3 diamonds!
+You found 0 discoveries and 4 diamonds!
+You found 0 discoveries and 5 diamonds!
+You found 0 discoveries and 6 diamonds!
+You found 0 discoveries and 7 diamonds!
+You found 0 discoveries and 8 diamonds!
+You found 0 discoveries and 9 diamonds!
+You found 0 discoveries and 10 diamonds!
+You found 0 discoveries and 11 diamonds!
+You found 0 discoveries and 12 diamonds!
+You found 0 discoveries and 13 diamonds!
+You found 0 discoveries and 14 diamonds!
+You found 0 discoveries and 15 diamonds!
+You found 0 discoveries and 16 diamonds!
+You found 0 discoveries and 17 diamonds!
+You found 0 discoveries and 18 diamonds!
+You found 0 discoveries and 19 diamonds!
+You found 0 discoveries and 20 diamonds!
+You found 0 discoveries and 21 diamonds!
+You found 0 discoveries and 22 diamonds!
+You found 0 discoveries and 23 diamonds!
+You found 0 discoveries and 24 diamonds!
+You found 0 discoveries and 25 diamonds!
+You found 0 discoveries and 26 diamonds!
+You found 0 discoveries and 27 diamonds!
+You found 0 discoveries and 28 diamonds!
+You found 0 discoveries and 29 diamonds!
+You found 0 discoveries and 30 diamonds!
+You found 0 discoveries and 31 diamonds!
+You found 0 discoveries and 32 diamonds!
+You found 0 discoveries and 33 diamonds!
+You found 0 discoveries and 34 diamonds!
+You found 0 discoveries and 35 diamonds!
+You found 0 discoveries and 36 diamonds!
+You found 0 discoveries and 37 diamonds!
+You found 0 discoveries and 38 diamonds!
+You found 0 discoveries and 39 diamonds!
+You found 0 discoveries and 40 diamonds!
+You found 1 discoveries and 0 diamonds!
+You found 1 discoveries and 1 diamonds!
+You found 1 discoveries and 2 diamonds!
+You found 1 discoveries and 3 diamonds!
+You found 1 discoveries and 4 diamonds!
+You found 1 discoveries and 5 diamonds!
+You found 1 discoveries and 6 diamonds!
+You found 1 discoveries and 7 diamonds!
+You found 1 discoveries and 8 diamonds!
+You found 1 discoveries and 9 diamonds!
+You found 1 discoveries and 10 diamonds!
+You found 1 discoveries and 11 diamonds!
+You found 1 discoveries and 12 diamonds!
+You found 1 discoveries and 13 diamonds!
+You found 1 discoveries and 14 diamonds!
+You found 1 discoveries and 15 diamonds!
+You found 1 discoveries and 16 diamonds!
+You found 1 discoveries and 17 diamonds!
+You found 1 discoveries and 18 diamonds!
+You found 1 discoveries and 19 diamonds!
+You found 1 discoveries and 20 diamonds!
+You found 1 discoveries and 21 diamonds!
+You found 1 discoveries and 22 diamonds!
+You found 1 discoveries and 23 diamonds!
+You found 1 discoveries and 24 diamonds!
+You found 1 discoveries and 25 diamonds!
+You found 1 discoveries and 26 diamonds!
+You found 1 discoveries and 27 diamonds!
+You found 1 discoveries and 28 diamonds!
+You found 1 discoveries and 29 diamonds!
+You found 1 discoveries and 30 diamonds!
+You found 1 discoveries and 31 diamonds!
+You found 1 discoveries and 32 diamonds!
+You found 1 discoveries and 33 diamonds!
+You found 1 discoveries and 34 diamonds!
+You found 1 discoveries and 35 diamonds!
+You found 1 discoveries and 36 diamonds!
+You found 1 discoveries and 37 diamonds!
+You found 1 discoveries and 38 diamonds!
+You found 1 discoveries and 39 diamonds!
+You found 1 discoveries and 40 diamonds!
+You found 2 discoveries and 0 diamonds!
+You found 2 discoveries and 1 diamonds!
+You found 2 discoveries and 2 diamonds!
+You found 2 discoveries and 3 diamonds!
+You found 2 discoveries and 4 diamonds!
+You found 2 discoveries and 5 diamonds!
+You found 2 discoveries and 6 diamonds!
+You found 2 discoveries and 7 diamonds!
+You found 2 discoveries and 8 diamonds!
+You found 2 discoveries and 9 diamonds!
+You found 2 discoveries and 10 diamonds!
+You found 2 discoveries and 11 diamonds!
+You found 2 discoveries and 12 diamonds!
+You found 2 discoveries and 13 diamonds!
+You found 2 discoveries and 14 diamonds!
+You found 2 discoveries and 15 diamonds!
+You found 2 discoveries and 16 diamonds!
+You found 2 discoveries and 17 diamonds!
+You found 2 discoveries and 18 diamonds!
+You found 2 discoveries and 19 diamonds!
+You found 2 discoveries and 20 diamonds!
+You found 2 discoveries and 21 diamonds!
+You found 2 discoveries and 22 diamonds!
+You found 2 discoveries and 23 diamonds!
+You found 2 discoveries and 24 diamonds!
+You found 2 discoveries and 25 diamonds!
+You found 2 discoveries and 26 diamonds!
+You found 2 discoveries and 27 diamonds!
+You found 2 discoveries and 28 diamonds!
+You found 2 discoveries and 29 diamonds!
+You found 2 discoveries and 30 diamonds!
+You found 2 discoveries and 31 diamonds!
+You found 2 discoveries and 32 diamonds!
+You found 2 discoveries and 33 diamonds!
+You found 2 discoveries and 34 diamonds!
+You found 2 discoveries and 35 diamonds!
+You found 2 discoveries and 36 diamonds!
+You found 2 discoveries and 37 diamonds!
+You found 2 discoveries and 38 diamonds!
+You found 2 discoveries and 39 diamonds!
+You found 2 discoveries and 40 diamonds!
+You found 3 discoveries and 0 diamonds!
+You found 3 discoveries and 1 diamonds!
+You found 3 discoveries and 2 diamonds!
+You found 3 discoveries and 3 diamonds!
+You found 3 discoveries and 4 diamonds!
+You found 3 discoveries and 5 diamonds!
+You found 3 discoveries and 6 diamonds!
+You found 3 discoveries and 7 diamonds!
+You found 3 discoveries and 8 diamonds!
+You found 3 discoveries and 9 diamonds!
+You found 3 discoveries and 10 diamonds!
+You found 3 discoveries and 11 diamonds!
+You found 3 discoveries and 12 diamonds!
+You found 3 discoveries and 13 diamonds!
+You found 3 discoveries and 14 diamonds!
+You found 3 discoveries and 15 diamonds!
+You found 3 discoveries and 16 diamonds!
+You found 3 discoveries and 17 diamonds!
+You found 3 discoveries and 18 diamonds!
+You found 3 discoveries and 19 diamonds!
+You found 3 discoveries and 20 diamonds!
+You found 3 discoveries and 21 diamonds!
+You found 3 discoveries and 22 diamonds!
+You found 3 discoveries and 23 diamonds!
+You found 3 discoveries and 24 diamonds!
+You found 3 discoveries and 25 diamonds!
+You found 3 discoveries and 26 diamonds!
+You found 3 discoveries and 27 diamonds!
+You found 3 discoveries and 28 diamonds!
+You found 3 discoveries and 29 diamonds!
+You found 3 discoveries and 30 diamonds!
+You found 3 discoveries and 31 diamonds!
+You found 3 discoveries and 32 diamonds!
+You found 3 discoveries and 33 diamonds!
+You found 3 discoveries and 34 diamonds!
+You found 3 discoveries and 35 diamonds!
+You found 3 discoveries and 36 diamonds!
+You found 3 discoveries and 37 diamonds!
+You found 3 discoveries and 38 diamonds!
+You found 3 discoveries and 39 diamonds!
+You found 3 discoveries and 40 diamonds!
+You found 4 discoveries and 0 diamonds!
+You found 4 discoveries and 1 diamonds!
+You found 4 discoveries and 2 diamonds!
+You found 4 discoveries and 3 diamonds!
+You found 4 discoveries and 4 diamonds!
+You found 4 discoveries and 5 diamonds!
+You found 4 discoveries and 6 diamonds!
+You found 4 discoveries and 7 diamonds!
+You found 4 discoveries and 8 diamonds!
+You found 4 discoveries and 9 diamonds!
+You found 4 discoveries and 10 diamonds!
+You found 4 discoveries and 11 diamonds!
+You found 4 discoveries and 12 diamonds!
+You found 4 discoveries and 13 diamonds!
+You found 4 discoveries and 14 diamonds!
+You found 4 discoveries and 15 diamonds!
+You found 4 discoveries and 16 diamonds!
+You found 4 discoveries and 17 diamonds!
+You found 4 discoveries and 18 diamonds!
+You found 4 discoveries and 19 diamonds!
+You found 4 discoveries and 20 diamonds!
+You found 4 discoveries and 21 diamonds!
+You found 4 discoveries and 22 diamonds!
+You found 4 discoveries and 23 diamonds!
+You found 4 discoveries and 24 diamonds!
+You found 4 discoveries and 25 diamonds!
+You found 4 discoveries and 26 diamonds!
+You found 4 discoveries and 27 diamonds!
+You found 4 discoveries and 28 diamonds!
+You found 4 discoveries and 29 diamonds!
+You found 4 discoveries and 30 diamonds!
+You found 4 discoveries and 31 diamonds!
+You found 4 discoveries and 32 diamonds!
+You found 4 discoveries and 33 diamonds!
+You found 4 discoveries and 34 diamonds!
+You found 4 discoveries and 35 diamonds!
+You found 4 discoveries and 36 diamonds!
+You found 4 discoveries and 37 diamonds!
+You found 4 discoveries and 38 diamonds!
+You found 4 discoveries and 39 diamonds!
+You found 4 discoveries and 40 diamonds!
+You found 5 discoveries and 0 diamonds!
+You found 5 discoveries and 1 diamonds!
+You found 5 discoveries and 2 diamonds!
+You found 5 discoveries and 3 diamonds!
+You found 5 discoveries and 4 diamonds!
+You found 5 discoveries and 5 diamonds!
+You found 5 discoveries and 6 diamonds!
+You found 5 discoveries and 7 diamonds!
+You found 5 discoveries and 8 diamonds!
+You found 5 discoveries and 9 diamonds!
+You found 5 discoveries and 10 diamonds!
+You found 5 discoveries and 11 diamonds!
+You found 5 discoveries and 12 diamonds!
+You found 5 discoveries and 13 diamonds!
+You found 5 discoveries and 14 diamonds!
+You found 5 discoveries and 15 diamonds!
+You found 5 discoveries and 16 diamonds!
+You found 5 discoveries and 17 diamonds!
+You found 5 discoveries and 18 diamonds!
+You found 5 discoveries and 19 diamonds!
+You found 5 discoveries and 20 diamonds!
+You found 5 discoveries and 21 diamonds!
+You found 5 discoveries and 22 diamonds!
+You found 5 discoveries and 23 diamonds!
+You found 5 discoveries and 24 diamonds!
+You found 5 discoveries and 25 diamonds!
+You found 5 discoveries and 26 diamonds!
+You found 5 discoveries and 27 diamonds!
+You found 5 discoveries and 28 diamonds!
+You found 5 discoveries and 29 diamonds!
+You found 5 discoveries and 30 diamonds!
+You found 5 discoveries and 31 diamonds!
+You found 5 discoveries and 32 diamonds!
+You found 5 discoveries and 33 diamonds!
+You found 5 discoveries and 34 diamonds!
+You found 5 discoveries and 35 diamonds!
+You found 5 discoveries and 36 diamonds!
+You found 5 discoveries and 37 diamonds!
+You found 5 discoveries and 38 diamonds!
+You found 5 discoveries and 39 diamonds!
+You found 5 discoveries and 40 diamonds!
+You caught 5 shooting stars!
+You caught 6 shooting stars!
+3 stars are going around the black hole!
+THE SPARKLY SPACE NOODLE!
+THE SPARKLY DRAGON!
+THE SPARKLY ROCKET!
+THE SPARKLY UNICORN!
+THE SPARKLY BANANA!
+THE SPARKLY KITTEN!
+THE SPARKLY ROBOT!
+THE SPARKLY JELLYFISH!
+THE SPARKLY DINOSAUR!
+THE SPARKLY TEAPOT!
+THE SPARKLY PIZZA!
+THE SPARKLY OCTOPUS!
+THE GIANT SPACE NOODLE!
+THE GIANT DRAGON!
+THE GIANT ROCKET!
+THE GIANT UNICORN!
+THE GIANT BANANA!
+THE GIANT KITTEN!
+THE GIANT ROBOT!
+THE GIANT JELLYFISH!
+THE GIANT DINOSAUR!
+THE GIANT TEAPOT!
+THE GIANT PIZZA!
+THE GIANT OCTOPUS!
+THE SLEEPY SPACE NOODLE!
+THE SLEEPY DRAGON!
+THE SLEEPY ROCKET!
+THE SLEEPY UNICORN!
+THE SLEEPY BANANA!
+THE SLEEPY KITTEN!
+THE SLEEPY ROBOT!
+THE SLEEPY JELLYFISH!
+THE SLEEPY DINOSAUR!
+THE SLEEPY TEAPOT!
+THE SLEEPY PIZZA!
+THE SLEEPY OCTOPUS!
+THE DANCING SPACE NOODLE!
+THE DANCING DRAGON!
+THE DANCING ROCKET!
+THE DANCING UNICORN!
+THE DANCING BANANA!
+THE DANCING KITTEN!
+THE DANCING ROBOT!
+THE DANCING JELLYFISH!
+THE DANCING DINOSAUR!
+THE DANCING TEAPOT!
+THE DANCING PIZZA!
+THE DANCING OCTOPUS!
+THE WOBBLY SPACE NOODLE!
+THE WOBBLY DRAGON!
+THE WOBBLY ROCKET!
+THE WOBBLY UNICORN!
+THE WOBBLY BANANA!
+THE WOBBLY KITTEN!
+THE WOBBLY ROBOT!
+THE WOBBLY JELLYFISH!
+THE WOBBLY DINOSAUR!
+THE WOBBLY TEAPOT!
+THE WOBBLY PIZZA!
+THE WOBBLY OCTOPUS!
+THE HAPPY SPACE NOODLE!
+THE HAPPY DRAGON!
+THE HAPPY ROCKET!
+THE HAPPY UNICORN!
+THE HAPPY BANANA!
+THE HAPPY KITTEN!
+THE HAPPY ROBOT!
+THE HAPPY JELLYFISH!
+THE HAPPY DINOSAUR!
+THE HAPPY TEAPOT!
+THE HAPPY PIZZA!
+THE HAPPY OCTOPUS!
+THE COSMIC SPACE NOODLE!
+THE COSMIC DRAGON!
+THE COSMIC ROCKET!
+THE COSMIC UNICORN!
+THE COSMIC BANANA!
+THE COSMIC KITTEN!
+THE COSMIC ROBOT!
+THE COSMIC JELLYFISH!
+THE COSMIC DINOSAUR!
+THE COSMIC TEAPOT!
+THE COSMIC PIZZA!
+THE COSMIC OCTOPUS!
+THE TWINKLY SPACE NOODLE!
+THE TWINKLY DRAGON!
+THE TWINKLY ROCKET!
+THE TWINKLY UNICORN!
+THE TWINKLY BANANA!
+THE TWINKLY KITTEN!
+THE TWINKLY ROBOT!
+THE TWINKLY JELLYFISH!
+THE TWINKLY DINOSAUR!
+THE TWINKLY TEAPOT!
+THE TWINKLY PIZZA!
+THE TWINKLY OCTOPUS!
+THE SUPER SPACE NOODLE!
+THE SUPER DRAGON!
+THE SUPER ROCKET!
+THE SUPER UNICORN!
+THE SUPER BANANA!
+THE SUPER KITTEN!
+THE SUPER ROBOT!
+THE SUPER JELLYFISH!
+THE SUPER DINOSAUR!
+THE SUPER TEAPOT!
+THE SUPER PIZZA!
+THE SUPER OCTOPUS!
+THE FUZZY SPACE NOODLE!
+THE FUZZY DRAGON!
+THE FUZZY ROCKET!
+THE FUZZY UNICORN!
+THE FUZZY BANANA!
+THE FUZZY KITTEN!
+THE FUZZY ROBOT!
+THE FUZZY JELLYFISH!
+THE FUZZY DINOSAUR!
+THE FUZZY TEAPOT!
+THE FUZZY PIZZA!
+THE FUZZY OCTOPUS!
+THE BOUNCY SPACE NOODLE!
+THE BOUNCY DRAGON!
+THE BOUNCY ROCKET!
+THE BOUNCY UNICORN!
+THE BOUNCY BANANA!
+THE BOUNCY KITTEN!
+THE BOUNCY ROBOT!
+THE BOUNCY JELLYFISH!
+THE BOUNCY DINOSAUR!
+THE BOUNCY TEAPOT!
+THE BOUNCY PIZZA!
+THE BOUNCY OCTOPUS!
+THE MAGIC SPACE NOODLE!
+THE MAGIC DRAGON!
+THE MAGIC ROCKET!
+THE MAGIC UNICORN!
+THE MAGIC BANANA!
+THE MAGIC KITTEN!
+THE MAGIC ROBOT!
+THE MAGIC JELLYFISH!
+THE MAGIC DINOSAUR!
+THE MAGIC TEAPOT!
+THE MAGIC PIZZA!
+THE MAGIC OCTOPUS!
+Your home is on the north half of Earth.
+Your home is on the south half of Earth.
+Plants grow a little more each day you water them (twice as fast for Little Explorers!).
