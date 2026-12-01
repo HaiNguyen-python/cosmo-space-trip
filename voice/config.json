@@ -1,4 +1,14 @@
 {
+  "provider": "azure",
+  "azure": {
+    "voice_name": "Guy (Azure neural), cheerful style, pitched up for a cartoon-boy Cosmo",
+    "voice": "en-US-GuyNeural",
+    "lang": "en-US",
+    "style": "cheerful",
+    "pitch": "+25%",
+    "rate": "+6%",
+    "output_format": "audio-24khz-48kbitrate-mono-mp3"
+  },
   "voice_name": "Teddy Twinkle - Cute Cartoon Boy (ElevenLabs voice library)",
   "voice_id": "XjGYkUkzth8BPs29fmcV",
   "model_id": "eleven_multilingual_v2",

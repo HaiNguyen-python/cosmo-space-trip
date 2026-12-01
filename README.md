@@ -44,7 +44,7 @@ The game is also published as a website at **<https://space.haiedutech.com>**: o
 | `docs/IOS_RELEASE.md` | Step-by-step guide to building and publishing the iOS app |
 | `docs/APP_STORE_LISTING.md` | App Store text, ready to paste |
 | `docs/WEB_RELEASE.md` | Publishing the web version at space.haiedutech.com |
-| `docs/VOICE.md`, `voice/` | Cosmo's recorded ElevenLabs voice: how to record it, the settings and the clips |
+| `docs/VOICE.md`, `voice/` | Cosmo's recorded voice (Azure Speech free tier; ElevenLabs also supported): how to record it, the settings and the clips |
 | `docs/index.html`, `docs/privacy-policy.html` | Support page and privacy policy (published as `support.html` and `privacy-policy.html` on the website) |
 | `manifest.webmanifest`, `web/` | Web app manifest, web icons and the social preview picture |
 | `.github/workflows/pages.yml` | Builds and publishes the website on every push to `main` |
