@@ -845,8 +845,9 @@
         sub(l.subject)[0] + ' ' + SA.esc(sub(l.subject)[1]) + '</span></li>').join('');
       openPanel(
         '<div class="panel-kicker">🔥 Learning right now</div>' +
-        '<h2>' + (me ? 'You and ' + others.length + ' other ' + (others.length === 1 ? 'explorer are' : 'explorers are')
-          : others.length + ' ' + (others.length === 1 ? 'explorer is' : 'explorers are')) + ' learning right now!</h2>' +
+        '<h2>' + (!others.length ? 'No other explorers are learning right now. When friends join, their names will pop up here!'
+          : (me ? 'You and ' + others.length + ' other ' + (others.length === 1 ? 'explorer are' : 'explorers are')
+            : others.length + ' ' + (others.length === 1 ? 'explorer is' : 'explorers are')) + ' learning right now!') + '</h2>' +
         '<ul class="sn-list">' + items + '</ul>' +
         (all.length > list.length ? '<p class="panel-sub small">And ' + (all.length - list.length) + ' more!</p>' : '') +
         '<p class="panel-sub small">Only first names are shown. A grown-up can change this in Settings.</p>' +

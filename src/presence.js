@@ -75,6 +75,7 @@
         changed();
       })
       .subscribe(status => { joined = status === 'SUBSCRIBED'; if (joined) syncTracking(); });
+    changed();
     // The access token expires after an hour: hand the channel a fresh one regularly.
     timer = setInterval(async () => {
       try { const t = await SA.account.accessToken(); if (t && client) client.setAuth(t); } catch (e) { /* next time */ }
@@ -113,12 +114,15 @@
   pill.hidden = true;
   pill.addEventListener('click', () => { SA.audio.play('pop'); SA.ui.studyingNow(); });
   if (stage) stage.appendChild(pill);
+  // Signed-in players always see it, even when nobody else is online yet.
   SA.presence.onChange(() => {
+    pill.hidden = !channel;
+    if (!channel) return;
     const others = learners.filter(l => !l.me).length;
-    pill.hidden = others === 0;
-    if (!others) return;
     const n = learners.length;
-    pill.innerHTML = '<span class="sn-dot" aria-hidden="true"></span>🔥 ' + n + ' ' + (n === 1 ? 'explorer' : 'explorers') + ' learning now';
-    pill.setAttribute('aria-label', n + ' learners are learning on HaiEduTech right now');
+    const text = others ? '🔥 ' + n + ' ' + (n === 1 ? 'explorer' : 'explorers') + ' learning now'
+      : n ? "🔥 You're learning now" : '🔥 Learn together';
+    pill.innerHTML = '<span class="sn-dot" aria-hidden="true"></span>' + text;
+    pill.setAttribute('aria-label', others ? n + ' learners are learning on HaiEduTech right now' : text.slice(3));
   });
 })(window.SA);
