@@ -57,6 +57,44 @@ writeFileSync(join(OUT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ['', 'support.html', 'privacy-policy.html'].map(p => `  <url><loc>https://${DOMAIN}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
   '\n</urlset>\n');
+// Search and AI answer engines: what the game is, for whom, and who makes it (website only).
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: "Cosmo's Space Trip",
+  url: `https://${DOMAIN}/`,
+  description: 'A hands-on Solar System game for kids aged 6 to 9. Fly with Cosmo, a friendly alien, to all eight planets: every planet is a short mission that is its main science fact. Bonus missions on Moon phases, seasons, comets, the Space Station and more; 11 real constellations; read-aloud everywhere; no ads.',
+  image: `https://${DOMAIN}/web/og.jpg`,
+  genre: ['Educational', 'Science'],
+  about: ['Solar System', 'Astronomy', 'Planets', 'Moon phases'],
+  audience: { '@type': 'PeopleAudience', suggestedMinAge: 6, suggestedMaxAge: 9 },
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any (web browser)',
+  gamePlatform: ['Web browser', 'iPad', 'iPhone'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  publisher: { '@type': 'EducationalOrganization', name: 'HaiEduTech', url: 'https://haiedutech.com' },
+};
+const siteHtml = readFileSync(join(OUT, 'index.html'), 'utf8');
+const withLd = siteHtml.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+if (withLd === siteHtml) throw new Error('index.html: could not add the structured data');
+writeFileSync(join(OUT, 'index.html'), withLd);
+writeFileSync(join(OUT, 'llms.txt'), `# Cosmo's Space Trip
+
+> A free, hands-on Solar System game for children aged 6 to 9, made by HaiEduTech (https://haiedutech.com). Plays in the browser at https://${DOMAIN}/ and as an iPad and iPhone app.
+
+- 8 planet missions: every planet is a short mission that is its main science fact (spin Earth to make day and night, float a rover in Mars's weak gravity), each with a picture quiz, a fact card and a harder Expert version.
+- Bonus missions: Moon phases, the seasons (Earth's tilt), the asteroid belt, the life of a star, a comet ride, the Space Station, Europa's ocean, a drone flight on Titan, Pluto and the black hole in the middle of the Milky Way.
+- Mission Control quiz show (alone or as a family), Space Camp (a 3-minute daily astronaut routine), the Planet Song and the Moon Song.
+- Toys: Mars Base builder, Rocket Workshop, gravity Playground, Night Sky telescope with 11 real constellations, a Moon Diary for real nights.
+- Made for young children: no failure (no lives, timers or game over), every line read aloud, facts checked against NASA's pages, no ads, no analytics. Settings for grown-ups sit behind a parental gate.
+- Optional on the website: a grown-up can sign in with the child's HaiEduTech account to keep progress online.
+
+Support: https://${DOMAIN}/support.html
+Privacy: https://${DOMAIN}/privacy-policy.html
+`);
+
 writeFileSync(join(OUT, '404.html'),
   '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
   '<title>Lost in space</title><meta http-equiv="refresh" content="3; url=/">' +
@@ -68,7 +106,7 @@ const walk = dir => readdirSync(dir).flatMap(n => {
   const p = join(dir, n);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-const skip = new Set(['CNAME', 'robots.txt', 'sitemap.xml', '404.html', 'web/og.jpg']);
+const skip = new Set(['CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', '404.html', 'web/og.jpg']);
 const files = walk(OUT).map(p => relative(OUT, p).split(sep).join('/')).filter(p => !skip.has(p)).sort();
 // The cache name changes whenever any file changes, so a new upload replaces the old copy.
 const hash = createHash('sha256');
