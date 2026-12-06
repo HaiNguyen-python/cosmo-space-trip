@@ -403,45 +403,65 @@
     }).catch(() => {});
   } catch (e) { /* no recorded voice: the device voice reads everything */ }
 
+  // Each recorded clip starts with about 0.2 s and ends with about 0.8 s of silence. Played back to
+  // back, that left a pause of more than a second between the sentences of one line, so Cosmo
+  // sounded hesitant. Only the spoken part of a clip is played (plus a short natural margin).
+  function voicedPart(b) {
+    const d = b.getChannelData(0), n = d.length;
+    let peak = 0;
+    for (let i = 0; i < n; i += 4) { const v = Math.abs(d[i]); if (v > peak) peak = v; }
+    const th = Math.max(0.004, peak * 0.02);
+    let a = 0, z = n - 1;
+    while (a < n && Math.abs(d[a]) < th) a++;
+    while (z > a && Math.abs(d[z]) < th) z--;
+    if (z <= a) return { start: 0, dur: b.duration };
+    const sr = b.sampleRate;
+    const start = Math.max(0, a / sr - 0.04);
+    const end = Math.min(b.duration, z / sr + 0.12);   // keep the tail of the last sound
+    return { start, dur: Math.max(0.05, end - start) };
+  }
   async function clipBuffer(ac, file) {
     if (bufs.has(file)) { const b = bufs.get(file); bufs.delete(file); bufs.set(file, b); return b; }
     const data = await (await fetch('voice/' + file)).arrayBuffer();
-    const b = await new Promise((ok, no) => { const p = ac.decodeAudioData(data, ok, no); if (p && p.catch) p.catch(no); });
+    const buf = await new Promise((ok, no) => { const p = ac.decodeAudioData(data, ok, no); if (p && p.catch) p.catch(no); });
+    const b = { buf, part: voicedPart(buf) };
     bufs.set(file, b);
     while (bufs.size > 80) bufs.delete(bufs.keys().next().value);
     return b;
   }
-  async function playClips(ac, files, clean) {
+  async function playClips(ac, files, clean, parts) {
     const token = {};
     recToken = token;
     SA.voice.speaking = true;
     clearTimeout(speakCap);
-    speakCap = setTimeout(() => { if (recToken === token) SA.voice.speaking = false; }, 6000 + clean.length * 110);
+    speakCap = setTimeout(() => { if (recToken === token) { SA.voice.speaking = false; lineDone(); } }, 6000 + clean.length * 110);
     try {
       if (!voiceGain) { voiceGain = ac.createGain(); voiceGain.gain.value = 1; voiceGain.connect(ac.destination); }
       const list = await Promise.all(files.map(f => clipBuffer(ac, f)));
       for (let i = 0; i < list.length; i++) {
         if (recToken !== token) return;
         const src = ac.createBufferSource();
-        src.buffer = list[i];
+        const { buf, part } = list[i];
+        src.buffer = buf;
         src.connect(voiceGain);
         recSrc = src;
         // If the audio context is stuck (iOS interruption), onended never fires: give up after the
         // clip's own length plus a margin, and the catch below reads the line with the device voice.
         await new Promise((done, fail) => {
-          const dog = setTimeout(() => fail(new Error('clip did not play')), (list[i].duration + 1.5) * 1000);
+          const dog = setTimeout(() => fail(new Error('clip did not play')), (part.dur + 1.5) * 1000);
           src.onended = () => { clearTimeout(dog); done(); };
-          src.start();
+          src.start(0, part.start, part.dur);
         });
         if (recToken !== token) return;
-        if (i < list.length - 1) await new Promise(r => setTimeout(r, 140));
+        // A short breath between sentences, a little longer after a question or an exclamation.
+        if (i < list.length - 1) await new Promise(r => setTimeout(r, /[?!]["')\]]*$/.test(parts[i]) ? 320 : 240));
       }
     } catch (e) {
       // A clip could not be played: read the line with the device voice instead.
       if (recToken === token) { recToken = null; speakDevice(clean); }
       return;
     }
-    if (recToken === token) { recToken = null; recSrc = null; SA.voice.speaking = false; }
+    if (recToken === token) { recToken = null; recSrc = null; SA.voice.speaking = false; lineDone(); }
   }
   function stopClips() {
     recToken = null;
@@ -457,8 +477,11 @@
     plain: { rate: 0.92, pitch: 1.2 },     // older voices: slower and higher sounds friendlier
   };
   function speakDevice(clean, retried) {
-    if (!synth) { SA.voice.speaking = false; return; }
+    if (!synth) { SA.voice.speaking = false; lineDone(); return; }
     try {
+      // Chrome drops (or reports "interrupted" for) a line spoken in the same moment as cancel():
+      // after stopping a line that was still being read, wait a moment before starting the next one.
+      const busy = synth.speaking || synth.pending;
       synth.cancel();
       const tune = TUNE[voiceKind] || TUNE.plain;
       const parts = sentences(clean);
@@ -476,7 +499,7 @@
       current = lastU;
       SA.voice.speaking = false;   // the new line hasn't started yet
       first.onstart = () => { if (current === lastU) SA.voice.speaking = true; };
-      lastU.onend = () => { if (current === lastU) SA.voice.speaking = false; };
+      lastU.onend = () => { if (current === lastU) { SA.voice.speaking = false; lineDone(); } };
       us.forEach(u => {
         u.onerror = e => {
           if (current !== lastU) return;
@@ -488,15 +511,62 @@
             avoidOnline = true;
             pickVoice();
             speakDevice(clean, true);
+            return;
           }
+          if (why !== 'canceled' && why !== 'interrupted') lineDone();
         };
       });
       // iOS sometimes drops a line spoken right after cancel() and sends no events at all;
       // never let "still speaking" outlast the line, or timed tips would stay up forever.
       clearTimeout(speakCap);
-      speakCap = setTimeout(() => { if (current === lastU) SA.voice.speaking = false; }, 3000 + clean.length * 95);
-      us.forEach(u => synth.speak(u));
-    } catch (e) { /* speech unsupported */ }
+      speakCap = setTimeout(() => { if (current === lastU) { SA.voice.speaking = false; lineDone(); } }, 3000 + clean.length * 95);
+      const go = () => { if (current === lastU) us.forEach(u => synth.speak(u)); };
+      if (busy) setTimeout(go, 80); else go();
+    } catch (e) { lineDone(); /* speech unsupported */ }
+  }
+
+  // ---------- Never cut Cosmo off in the middle of a sentence ----------
+  // Lines the game says by itself (a banner, a toast, the next tip of a mission, the next line
+  // after a timer) used to stop the line Cosmo was still saying, so he moved on before finishing
+  // his sentence. Now such a line waits until the current one is finished. Only something the
+  // player just did (a tap or a key: Next, an answer, a button) interrupts at once, because then
+  // the old line is no longer wanted. If several lines wait, only the newest is kept, and a line
+  // that waited too long is dropped (it would no longer match what is on screen).
+  // Timed lines (the song, the workout count) pass { now: true } and always start on time.
+  let lastGesture = -1e9, pending = null, lineOn = false;
+  const nowMs = () => (window.performance && performance.now ? performance.now() : Date.now());
+  ['pointerdown', 'touchstart', 'keydown'].forEach(type =>
+    window.addEventListener(type, () => { lastGesture = nowMs(); }, { capture: true, passive: true }));
+  function lineDone() {
+    if (!lineOn) return;
+    lineOn = false;
+    const next = pending;
+    pending = null;
+    if (next && nowMs() - next.at < 12000) setTimeout(() => { if (!lineOn) startLine(next.text); }, 200);
+  }
+  function startLine(text) {
+    if (!SA.state.voice) return;
+    if (SA.state.voiceName && voice && voice.name !== SA.state.voiceName) pickVoice();
+    const clean = speakable(text);
+    if (!clean) return;
+    stopClips();
+    lineOn = true;
+    const ac = SA.audio.context();
+    if (ac && ac.state !== 'running' && ac.state !== 'closed') quietly(ac.resume());
+    if (rec && ac) {
+      const parts = sentences(clean);
+      const files = parts.map(p => rec.clips[clipKey(p)]);
+      // Only play clips while the audio context is really running; a suspended one would sit
+      // silent, so the device voice reads this line instead and the next one can use clips.
+      if (parts.length && files.every(Boolean) && ac.state === 'running') {
+        try { if (synth) synth.cancel(); } catch (e) { /* ignore */ }
+        current = null;
+        playClips(ac, files, clean, parts);
+        return;
+      }
+      parts.forEach((p, i) => { if (!files[i] && missing.size < 5000) missing.add(p); });
+    }
+    speakDevice(clean);
   }
 
   SA.voice = {
@@ -508,31 +578,19 @@
     choices() { return rankedVoices().slice(0, 6).map(v => v.name); },
     current() { return voice ? voice.name : ''; },
     choose(name) { SA.state.voiceName = name || ''; pickVoice(); },
-    say(text) {
+    // opts.now: start at once even if Cosmo is still talking (lines timed to music or a count).
+    say(text, opts) {
       if (!SA.state.voice) return;
-      if (SA.state.voiceName && voice && voice.name !== SA.state.voiceName) pickVoice();
-      const clean = speakable(text);
-      if (!clean) return;
-      stopClips();
-      const ac = SA.audio.context();
-      if (ac && ac.state !== 'running' && ac.state !== 'closed') quietly(ac.resume());
-      if (rec && ac) {
-        const parts = sentences(clean);
-        const files = parts.map(p => rec.clips[clipKey(p)]);
-        // Only play clips while the audio context is really running; a suspended one would sit
-        // silent, so the device voice reads this line instead and the next one can use clips.
-        if (parts.length && files.every(Boolean) && ac.state === 'running') {
-          try { if (synth) synth.cancel(); } catch (e) { /* ignore */ }
-          current = null;
-          playClips(ac, files, clean);
-          return;
-        }
-        parts.forEach((p, i) => { if (!files[i] && missing.size < 5000) missing.add(p); });
-      }
-      speakDevice(clean);
+      if (!speakable(text)) return;
+      const byPlayer = nowMs() - lastGesture < 1200;
+      if (lineOn && !byPlayer && !(opts && opts.now)) { pending = { text, at: nowMs() }; return; }
+      pending = null;
+      startLine(text);
     },
     stop() {
       SA.voice.speaking = false;
+      pending = null;
+      lineOn = false;
       stopClips();
       current = null;
       try { if (synth) synth.cancel(); } catch (e) { /* ignore */ }

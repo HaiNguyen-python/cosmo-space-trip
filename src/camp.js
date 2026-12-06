@@ -111,7 +111,7 @@
       const c = this.cosmo;
       this.fx.spawn('sparkle', c.x, c.y - 90 * c.s, SA.calm() ? 5 : 10, { color: '#ffe066' });
       this.fx.text(c.x + 70, c.y - 120 * c.s, String(this.reps), '#ffe066');
-      SA.voice.say(COUNT[this.reps - 1]);
+      SA.voice.say(COUNT[this.reps - 1], { now: true });
       if (this.reps >= REPS) {
         this.phase = 'workoutDone';
         this.done[0] = true;

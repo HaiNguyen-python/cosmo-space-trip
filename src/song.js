@@ -181,7 +181,7 @@
       this.spoken = li >= 0 && into > 1 ? li : li - 1;
       this.base = SA.audio.now() - pos * this.eighth();
       this.setPlayIcon();
-      if (pos === 0) SA.voice.say(this.mode === 'cosmo' ? 'One, two, three, four!' : '');
+      if (pos === 0) SA.voice.say(this.mode === 'cosmo' ? 'One, two, three, four!' : '', { now: true });
     }
 
     // ---------- Music ----------
@@ -251,7 +251,7 @@
       const li = this.lineAt(this.pos + 0.5);
       if (li >= 0 && li > this.spoken) {
         this.spoken = li;
-        if (this.mode === 'cosmo') SA.voice.say(LINES[li].text);
+        if (this.mode === 'cosmo') SA.voice.say(LINES[li].text, { now: true });
         if ((li === 0 || LINES[li].verse !== LINES[li - 1].verse) && LINES[li].p !== 'sun' && LINES[li].ph !== null) this.planetPop = 1;
       }
       if (this.pos >= this.S.total + 2) this.finish();

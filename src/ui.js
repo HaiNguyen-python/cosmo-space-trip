@@ -26,7 +26,13 @@
     SA.voice.say(text);
   }
 
+  let lastTap = -1e9;
   function advance() {
+    // A quick double tap (common with young children) used to finish the typing and skip straight
+    // to the next line, cutting Cosmo off mid-sentence. Taps closer than 0.35 s count once.
+    const tapAt = window.performance && performance.now ? performance.now() : Date.now();
+    if (tapAt - lastTap < 350) return;
+    lastTap = tapAt;
     if (typing) { shown = glyphs.length; typing = false; textEl.textContent = line; return; }
     SA.audio.play('click');
     if (queue.length) {
