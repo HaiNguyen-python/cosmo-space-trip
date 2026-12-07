@@ -7,7 +7,7 @@ An iPad-first learning game for **ages 6–9 (English)**. The player flies aroun
 2. **No failure.** No lives, no timers, no game-over. Wrong quiz answers get "try another one!" Missed samples just mean a smaller count.
 3. **Read-aloud everywhere.** Every line Cosmo says is spoken (Web Speech API) and has a 🔊 replay button, for kids who are still learning to read.
 4. **Facts a kid can repeat at dinner.** One short sentence each, checked for accuracy.
-5. **Safe for kids.** No ads, accounts, chat or analytics. Progress stays on the device (Apple Kids Category friendly). One website-only exception: a grown-up can save progress to a HaiEduTech account (`src/account.js`, behind the parental gate). The iOS app build leaves it out.
+5. **Safe for kids.** No ads, accounts, chat or analytics. Progress stays on the device (Apple Kids Category friendly). One website-only exception: a grown-up can save progress to a HaiEduTech account (`src/account.js`, behind the parental gate). The website also keeps anonymous daily play counts (`src/stats.js`, no identifiers). The iOS app build leaves both out.
 
 ## Core loop
 Map → tap planet → rocket flight → Cosmo intro → mini-game (2–4 min) → wrap-up facts → quiz (⭐ for a right answer on the first try) → fact card → map (next planet unlocks)
@@ -461,6 +461,13 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - **Read-aloud:** an online device voice that fails offline is retried once with an on-device voice (and online voices are avoided until the network returns); recorded clips only play while the audio context is running, with a watchdog that falls back to the device voice; music no longer comes back at full volume over Cosmo after a music toggle.
 - **Web:** backup files use the live save if storage can't be read back; a failed restore puts the old save and journal back; the service worker no longer serves the game for unknown addresses online (404 page works), stores voice clips reliably, and names the clip cache after `voice/config.json`, so a new voice replaces old clips. `voice/lines.json` regenerated (2,447 sentences).
 - **Not changed (minor):** Settings can reopen itself after a slow install prompt; the decoded-clip cache is capped by count (80), not by seconds; quiz wrong answers are often silly, so a child can guess by tone (a real-child test is still the best check).
+
+## Play counts and clearer map buttons (2026-12-07)
+- Website only: `src/stats.js` sends anonymous daily counts to HaiEduTech (game opened, Play pressed, each mission or activity
+  started and finished, stars earned) through `public.space_log`. No account, device id, cookie or local storage; the iOS app
+  build drops the file. HaiEduTech admins see the counts and the signed-in players' saves under Admin → Space Trip.
+- Each map button has a short label under it (Album, Base, Play, Journal, Hats, Stage, Grown-ups).
+- Earth: the "needs NIGHT" tag hides while the friend cheers, so it no longer overlaps the "Night!" pop.
 
 ## Known next steps
 - Recorded voice-over to replace the device TTS, for a warmer Cosmo voice.

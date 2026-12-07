@@ -91,6 +91,7 @@
     if (SA.scene && SA.scene.exit) SA.scene.exit();
     SA.scene = scene;
     scene.enter(opts || {});
+    if (SA.stats) SA.stats.scene(scene);   // website only: anonymous play counts (src/stats.js)
   };
 
   // Fade to black, swap scenes, fade back in. Returns false (and does nothing) if another
@@ -116,6 +117,7 @@
     if (SA.scene !== SA[id]) return;   // the player already went back to the map
     const b = SA.BODY[id];
     const quizStars = await SA.ui.quiz(b.quiz);
+    if (SA.stats) SA.stats.finished(id, (missionStars || 3) + (quizStars || 0));
     const unlocked = SA.recordStars(id, missionStars || 3, quizStars);
     if (unlocked.length) SA.state.wardNew = true;
     const isNew = SA.giveCard(id);

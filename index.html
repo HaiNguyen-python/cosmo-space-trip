@@ -44,13 +44,13 @@
   <!-- Map HUD -->
   <div id="hud">
     <div class="chip"><span>⭐</span><b id="starCount">0</b></div>
-    <button id="btnAlbum" class="chip-btn" aria-label="Space album">📒 <b id="albumCount">0/9</b></button>
-    <button id="btnBase" class="round-btn" aria-label="Cosmo's space base">🏠</button>
-    <button id="btnPlayground" class="round-btn" aria-label="Space playground">🪐</button>
-    <button id="btnJournal" class="round-btn" aria-label="Space journal">📔</button>
-    <button id="btnWardrobe" class="round-btn" aria-label="Cosmo's wardrobe">🎩</button>
-    <button id="btnStage" class="round-btn" aria-label="Cosmo's stage: quiz show, Space Camp, songs and jokes">🎤</button>
-    <button id="btnSettings" class="round-btn" aria-label="Settings">⚙️</button>
+    <button id="btnAlbum" data-label="Album" class="chip-btn" aria-label="Space album">📒 <b id="albumCount">0/9</b></button>
+    <button id="btnBase" data-label="Base" class="round-btn" aria-label="Cosmo's space base">🏠</button>
+    <button id="btnPlayground" data-label="Play" class="round-btn" aria-label="Space playground">🪐</button>
+    <button id="btnJournal" data-label="Journal" class="round-btn" aria-label="Space journal">📔</button>
+    <button id="btnWardrobe" data-label="Hats" class="round-btn" aria-label="Cosmo's wardrobe">🎩</button>
+    <button id="btnStage" data-label="Stage" class="round-btn" aria-label="Cosmo's stage: quiz show, Space Camp, songs and jokes">🎤</button>
+    <button id="btnSettings" data-label="Grown-ups" class="round-btn" aria-label="Settings">⚙️</button>
   </div>
 
   <!-- Mission HUD -->
@@ -122,6 +122,7 @@
 <script src="src/web.js"></script>
 <script src="src/account.js"></script>
 <script src="src/presence.js"></script>
+<script src="src/stats.js"></script>
 <script src="src/title.js"></script>
 <script src="src/map.js"></script>
 <script src="src/flight.js"></script>

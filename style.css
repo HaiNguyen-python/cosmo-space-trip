@@ -110,6 +110,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
   gap: 10px;
 }
+/* A short word under each map button, so children (and grown-ups) can tell the buttons apart. */
+#hud [data-label] { position: relative; }
+#hud [data-label]::before {
+  content: attr(data-label); position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  font-size: 11px; font-weight: 800; line-height: 1; color: #eef1ff; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 6px rgba(10,8,40,0.9);
+}
 #gameHud {
   position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left));
   right: max(16px, env(safe-area-inset-right)); justify-content: space-between; pointer-events: none;

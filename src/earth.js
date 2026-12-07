@@ -427,7 +427,8 @@
       SA.emoji(ctx, m.emoji, p.x, p.y - bounce + 1, isTarget ? 36 : 28);
       ctx.globalAlpha = 1;
       SA.emoji(ctx, day ? '☀️' : '🌙', p.x + r * 0.8, p.y - bounce - r * 0.8, 16);
-      if (isTarget) {
+      // The "needs NIGHT" tag goes away once the friend is happy, so it never overlaps the "Night!" cheer.
+      if (isTarget && this.phase !== 'cheer' && !(m.happy > 0)) {
         const hop = Math.abs(Math.sin(t * 4)) * 8;
         const word = TIME_LABEL[m.want] || (m.want === 'day' ? 'DAY' : 'NIGHT');
         const col = m.want === 'sunrise' || m.want === 'sunset' ? '#ffc48a' : m.want === 'day' || m.want === 'noon' ? '#ffe58a' : '#c6d0ff';

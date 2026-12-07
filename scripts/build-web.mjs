@@ -25,14 +25,15 @@ for (const f of ['lines.json', 'config.json', 'extra-lines.txt']) rmSync(join(OU
 if (!SITE) {
   // The iOS app has no accounts and never connects to the internet (Apple's Kids Category):
   // the optional HaiEduTech account of the website is left out of the app completely.
-  // The same goes for "learning right now" (presence.js) and its Realtime client.
-  for (const f of ['account.js', 'presence.js', 'realtime-client.mjs']) rmSync(join(OUT, 'src', f), { force: true });
+  // The same goes for "learning right now" (presence.js) and its Realtime client, and the anonymous
+  // play counts (stats.js).
+  for (const f of ['account.js', 'presence.js', 'stats.js', 'realtime-client.mjs']) rmSync(join(OUT, 'src', f), { force: true });
   // The website's HaiEduTech title-screen badge stays out of the app too. (The web/icon-* files are
   // only the website's browser and home-screen icons; the app's icon comes from resources/.)
   rmSync(join(OUT, 'web', 'haiedutech-logo.png'), { force: true });
   const html = readFileSync(join(OUT, 'index.html'), 'utf8');
   let noScript = html;
-  for (const f of ['account', 'presence']) {
+  for (const f of ['account', 'presence', 'stats']) {
     const next = noScript.replace(new RegExp(`^<script src="src\\/${f}\\.js"><\\/script>\\r?\\n`, 'm'), '');
     if (next === noScript) throw new Error(`index.html: could not remove src/${f}.js from the app build`);
     noScript = next;
@@ -88,7 +89,7 @@ writeFileSync(join(OUT, 'llms.txt'), `# Cosmo's Space Trip
 - Bonus missions: Moon phases, the seasons (Earth's tilt), the asteroid belt, the life of a star, a comet ride, the Space Station, Europa's ocean, a drone flight on Titan, Pluto and the black hole in the middle of the Milky Way.
 - Mission Control quiz show (alone or as a family), Space Camp (a 3-minute daily astronaut routine), the Planet Song and the Moon Song.
 - Toys: Mars Base builder, Rocket Workshop, gravity Playground, Night Sky telescope with 11 real constellations, a Moon Diary for real nights.
-- Made for young children: no failure (no lives, timers or game over), every line read aloud, facts checked against NASA's pages, no ads, no analytics. Settings for grown-ups sit behind a parental gate.
+- Made for young children: no failure (no lives, timers or game over), every line read aloud, facts checked against NASA's pages, no ads, no tracking. Settings for grown-ups sit behind a parental gate.
 - Optional on the website: a grown-up can sign in with the child's HaiEduTech account to keep progress online.
 
 Support: https://${DOMAIN}/support.html
