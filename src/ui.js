@@ -911,8 +911,9 @@
               (SA.presence.showMe() ? 'On' : 'Off') + '</b></button>';
           }
         } else if (acc) {
-          h += '<button class="toggle" data-k="hai-in"><span>🔑 Save progress to a HaiEduTech account<small>' +
-            SA.esc(acc.error() || 'Sign in with the same account as on haiedutech.com, and play on any device') + '</small></span><b>Sign in</b></button>';
+          h += '<button class="toggle" data-k="hai-google"><span>🔑 Save progress with Google<small>' +
+            SA.esc(acc.error() || 'Sign in with a Gmail or Google account, and play on any device') + '</small></span><b>Google</b></button>';
+          h += '<button class="toggle" data-k="hai-in"><span>🔑 Save progress to a HaiEduTech account<small>Sign in with the same email account as on haiedutech.com</small></span><b>Sign in</b></button>';
         }
         return h;
       };
@@ -965,7 +966,7 @@
               else web.install().then(render);
               return;
             }
-            if (SA.account && k === 'hai-in') { SA.audio.play('click'); msg = 'Opening haiedutech.com…'; render(); SA.account.signIn(); return; }
+            if (SA.account && (k === 'hai-in' || k === 'hai-google')) { SA.audio.play('click'); msg = 'Opening haiedutech.com…'; render(); SA.account.signIn(k === 'hai-google' ? 'google' : ''); return; }
             if (SA.presence && k === 'hai-online') { SA.audio.play('click'); SA.presence.setShowMe(!SA.presence.showMe()); render(); return; }
             if (SA.account && k === 'hai-out') {
               SA.audio.play('click');

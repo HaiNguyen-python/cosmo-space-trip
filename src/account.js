@@ -103,11 +103,13 @@
   }
 
   // ---------- The hub (steps 1 and 3) ----------
-  function goToHub(silent) {
+  function goToHub(silent, provider) {
     const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
     session.set(SSO_KEY, JSON.stringify({ state, silent: !!silent }));
     const q = new URLSearchParams({ return: location.origin + location.pathname, state });
     if (silent) q.set('silent', '1');
+    // "Continue with Google": the hub starts Google sign-in straight away (Gmail or any Google account).
+    if (provider === 'google') q.set('provider', 'google');
     location.assign(HUB + '?' + q.toString());
   }
 
@@ -187,7 +189,7 @@
     lastSaved: () => (load() || {}).lastPush || 0,
     saving: () => saving || !!timer,
     error: () => lastError,
-    signIn() { setAutoOff(false); goToHub(false); },
+    signIn(provider) { setAutoOff(false); goToHub(false, provider || ''); },
 
     // For presence.js ("studying now"): the database address and public key, the account id, a fresh
     // access token and the name on the HaiEduTech profile (the player's own row only).
