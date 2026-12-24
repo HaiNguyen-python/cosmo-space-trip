@@ -478,6 +478,7 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - **Ranks** (`src/rank.js`): points = stars x10, cards x10, critters x10, Expert x40, pins x5, words x5 (max 100), trips x10 (max 100). 8 ranks.
 - **Sound:** room reverb, a limiter, FM bells, new reward sounds; every mood has its own returning tune with picked notes, bass and a light beat in the livelier places.
 - **Slow devices:** if frames stay over 32 ms, drawing resolution steps down (`SA.quality`, twice at most).
+- 2.0.1: the map's orbits, trails, glows and asteroid belt are pictures drawn once (`layer()` in map.js), and scenes behind a panel repaint every third frame.
 - The new lines (pins, words) have no recorded clips yet, so the device voice reads them.
 
 ## Known next steps

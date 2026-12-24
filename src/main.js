@@ -24,7 +24,8 @@
     canvas.style.height = ch + 'px';
     canvas.style.left = (vw - cw) / 2 + 'px';
     canvas.style.top = (vh - ch) / 2 + 'px';
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5) * (SA.quality || 1);
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    dpr = Math.max(Math.min(dpr, 0.9), dpr * (SA.quality || 1));   // eased down on slow devices, but text stays readable
     // Big computer screens (a full-screen 4K monitor) would mean a huge canvas to repaint every
     // frame; above about an iPad Pro's pixel count the drawing resolution is eased down instead.
     const MAX_PX = 6.2e6;
@@ -215,11 +216,11 @@
   // Slower devices: if frames keep taking too long, everything is drawn a little less sharp (twice
   // at most) instead of letting the game stutter.
   SA.quality = 1;
-  let slow = 0;
+  let slow = 0, behind = 0;
   function watchSpeed(ms) {
     if (ms > 250 || SA.transitioning) return;   // a hidden tab or a scene opening
     slow = SA.clamp(slow + (ms > 32 ? ms / 1000 : -ms / 1500), 0, 9);
-    if (slow > 4 && SA.quality > 0.55) { slow = 0; SA.quality *= 0.75; resize(); }
+    if (slow > 4 && SA.quality > 0.6) { slow = 0; SA.quality *= 0.75; resize(); }
   }
   function step(now) {
     watchSpeed(now - last);
@@ -232,10 +233,14 @@
     SA.screenFx.update(dt);
     SA.ui.tick(dt);
     SA.audio.tick();
-    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-    ctx.clearRect(0, 0, SA.W, SA.H);
-    SA.scene.draw(ctx);
-    SA.critters.draw(ctx);
+    // Behind an open panel the scene is blurred anyway, so it is only repainted every third frame.
+    behind = SA.ui.panelOpen() ? (behind + 1) % 3 : 0;
+    if (!behind) {
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+      ctx.clearRect(0, 0, SA.W, SA.H);
+      SA.scene.draw(ctx);
+      SA.critters.draw(ctx);
+    }
     // The confetti layer is only redrawn while something is on it (and once more to clear it).
     if (SA.screenFx.list.length || fxDirty) {
       fxCtx.setTransform(fxDpr * scale, 0, 0, fxDpr * scale, 0, 0);

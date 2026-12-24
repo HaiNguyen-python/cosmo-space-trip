@@ -57,6 +57,7 @@
       // Asteroid belt between Mars and Jupiter.
       const mars = this.node('mars'), jup = this.node('jupiter');
       this.belt = { r0: mars.d + 26, r1: jup.d - 22 };
+      this.layers = null;
       this.bakeBackdrop();
       const rnd = SA.seeded(77);
       this.asteroids = [];
@@ -665,7 +666,6 @@
         }
       }
       if (this.bubble) { this.bubble.t += dt; if (this.bubble.t > 6) this.bubble = null; }
-      for (const a of this.asteroids) a.a += a.sp * dt;
 
       // Comet.
       if (this.comet) {
@@ -702,32 +702,16 @@
       const W = SA.W, H = SA.H, t = this.t;
       SA.spaceBg(ctx, '#0a0d2c', '#1d1446', 'violet', 0.68);
       SA.nebula(ctx, t, NEBULA);
-      if (this.bg) ctx.drawImage(this.bg, 0, 0, W, H);
+      const next = SA.MISSIONS.find(id => SA.isUnlocked(id) && !SA.state.done[id]);
+      this.drawOrbits(ctx, next);
       this.stars.draw(ctx, t, t * 1.5 + SA.look.x * 26);
       this.shooting.draw(ctx);
-
-      // Orbits: a fine glowing track, with a bright trail that streams behind each planet as it travels.
-      const next = SA.MISSIONS.find(id => SA.isUnlocked(id) && !SA.state.done[id]);
-      ctx.save();
-      ctx.lineCap = 'round';
-      for (const n of this.nodes) {
-        const gold = n.id === next, col = gold ? '#ffe078' : SA.BODY[n.id].color, a0 = Math.atan2(n.y - this.sun.y, n.x - this.sun.x);
-        ctx.lineWidth = 1.6;
-        ctx.strokeStyle = gold ? 'rgba(255,224,120,0.42)' : 'rgba(170,190,255,0.2)';
-        SA.circle(ctx, this.sun.x, this.sun.y, n.d); ctx.stroke();
-        for (let i = 0; i < 12; i++) {
-          const k = 1 - i / 12, seg = (gold ? 260 : 190) / n.d / 12;
-          ctx.strokeStyle = SA.rgba(col, k * k * (gold ? 0.75 : 0.5));
-          ctx.lineWidth = 1 + k * (gold ? 5 : 3.5);
-          ctx.beginPath(); ctx.arc(this.sun.x, this.sun.y, n.d, a0 + i * seg, a0 + (i + 1.05) * seg); ctx.stroke();
-        }
-        // The way to the next mission sparkles.
-        if (gold) for (let i = 0; i < 3; i++) {
-          const a = a0 + 0.9 - ((t * 0.16 + i / 3) % 1) * 1.8;
-          ctx.fillStyle = 'rgba(255,240,170,0.9)'; SA.starPath(ctx, this.sun.x + Math.cos(a) * n.d, this.sun.y + Math.sin(a) * n.d, 6, 0.3, 4, 0); ctx.fill();
-        }
+      // The way to the next mission sparkles.
+      const nn = next && this.node(next);
+      if (nn) for (let i = 0; i < 3; i++) {
+        const a = Math.atan2(nn.y - this.sun.y, nn.x - this.sun.x) + 0.9 - ((t * 0.16 + i / 3) % 1) * 1.8;
+        ctx.fillStyle = 'rgba(255,240,170,0.9)'; SA.starPath(ctx, this.sun.x + Math.cos(a) * nn.d, this.sun.y + Math.sin(a) * nn.d, 6, 0.3, 4, 0); ctx.fill();
       }
-      ctx.restore();
 
       this.drawBelt(ctx);
       if (this.comet) this.drawComet(ctx, this.comet, t);
@@ -757,22 +741,73 @@
       ctx.fillText('Sizes and distances are not to scale', W - 20, H - 16);
     }
 
-    drawBelt(ctx) {
-      const s = this.sun;
-      // One path per rock colour (4 fills a frame instead of 260): cheaper on older iPads.
-      for (const col of BELT_COLORS) {
-        ctx.beginPath();
-        for (const a of this.asteroids) {
-          if (a.c !== col) continue;
-          const x = s.x + Math.cos(a.a) * a.d, y = s.y + Math.sin(a.a) * a.d;
-          if (y < -10 || y > SA.H + 10) continue;
-          const rx = a.s * 1.2;
-          ctx.moveTo(x + rx * Math.cos(a.d), y + rx * Math.sin(a.d));
-          ctx.ellipse(x, y, rx, a.s, a.d, 0, TAU);
-        }
-        ctx.fillStyle = col;
-        ctx.fill();
+    // Performance: things that hardly move are drawn once into a picture and reused. Redrawing the
+    // orbits, trails, glows and 260 rocks every frame kept a laptop's map near 35 frames a second.
+    layer(name, key, x, y, w, h, paint) {
+      const all = this.layers || (this.layers = {}), ps = SA.clamp(SA.pixelScale || 1, 1, 1.5);
+      const k = key + '|' + ps.toFixed(2) + '|' + Math.round(w) + 'x' + Math.round(h);
+      let l = all[name];
+      if (!l || l.k !== k) {
+        l = all[name] = { k, c: l ? l.c : document.createElement('canvas') };
+        l.c.width = Math.max(2, Math.ceil(w * ps)); l.c.height = Math.max(2, Math.ceil(h * ps));
+        const g = l.c.getContext('2d');
+        g.setTransform(ps, 0, 0, ps, -x * ps, -y * ps);
+        paint(g);
       }
+      return l.c;
+    }
+
+    // The far galaxy, the orbits (a fine track with a bright trail streaming behind each planet) and
+    // every planet's soft glow in its own colour.
+    drawOrbits(ctx, next) {
+      const W = SA.W, H = SA.H, s = this.sun, st = SA.state;
+      const lit = id => !!st.done[id] || SA.isUnlocked(id);
+      const c = this.layer('orbits', next + this.nodes.map(n => +lit(n.id)).join(''), 0, 0, W, H, g => {
+        if (this.bg) g.drawImage(this.bg, 0, 0, W, H);
+        g.lineCap = 'round';
+        for (const n of this.nodes) {
+          const gold = n.id === next, color = SA.BODY[n.id].color, a0 = Math.atan2(n.y - s.y, n.x - s.x);
+          g.lineWidth = 1.6;
+          g.strokeStyle = gold ? 'rgba(255,224,120,0.42)' : 'rgba(170,190,255,0.2)';
+          SA.circle(g, s.x, s.y, n.d); g.stroke();
+          for (let i = 0; i < 12; i++) {
+            const k = 1 - i / 12, seg = (gold ? 260 : 190) / n.d / 12;
+            g.strokeStyle = SA.rgba(gold ? '#ffe078' : color, k * k * (gold ? 0.75 : 0.5));
+            g.lineWidth = 1 + k * (gold ? 5 : 3.5);
+            g.beginPath(); g.arc(s.x, s.y, n.d, a0 + i * seg, a0 + (i + 1.05) * seg); g.stroke();
+          }
+          for (const [col, r0, r1, al] of [[color, 0.8, 2.1, lit(n.id) ? 0.28 : 0.14]].concat(gold ? [['#ffe066', 1, 2.4, 0.3]] : [])) {
+            const gl = g.createRadialGradient(n.x, n.y, n.r * r0, n.x, n.y, n.r * r1);
+            gl.addColorStop(0, SA.rgba(col, al)); gl.addColorStop(1, SA.rgba(col, 0));
+            g.fillStyle = gl; SA.circle(g, n.x, n.y, n.r * r1); g.fill();
+          }
+        }
+      });
+      ctx.drawImage(c, 0, 0, W, H);
+    }
+
+    // The belt is one picture that sways slowly round the Sun.
+    drawBelt(ctx) {
+      const s = this.sun, H = SA.H, m = 70, y0 = -m, h = H + m * 2;
+      const x1 = s.x + this.belt.r1 + 12, x0 = s.x + this.belt.r0 * Math.cos(Math.asin(Math.min(0.95, (H * 0.52 + m) / this.belt.r0))) - 12, w = x1 - x0;
+      const c = this.layer('belt', 'b', x0, y0, w, h, g => {
+        for (const col of BELT_COLORS) {
+          g.beginPath();
+          for (const a of this.asteroids) {
+            if (a.c !== col) continue;
+            const x = s.x + Math.cos(a.a) * a.d, y = s.y + Math.sin(a.a) * a.d, rx = a.s * 1.2;
+            if (y < y0 || y > y0 + h) continue;
+            g.moveTo(x + rx * Math.cos(a.d), y + rx * Math.sin(a.d));
+            g.ellipse(x, y, rx, a.s, a.d, 0, TAU);
+          }
+          g.fillStyle = col;
+          g.fill();
+        }
+      });
+      ctx.save();
+      ctx.translate(s.x, s.y); ctx.rotate(Math.sin(this.t * 0.06) * 0.07); ctx.translate(-s.x, -s.y);
+      ctx.drawImage(c, x0, y0, w, h);
+      ctx.restore();
       const ly = this.sun.y + SA.H * 0.4;
       const mid = (this.belt.r0 + this.belt.r1) / 2;
       const dy = ly - s.y;
@@ -1082,13 +1117,6 @@
         }
       }
 
-      // Every planet glows softly in its own colour.
-      const halo = ctx.createRadialGradient(x, y, n.r * 0.8, x, y, n.r * 2.1);
-      halo.addColorStop(0, SA.rgba(b.color, open || done ? 0.28 : 0.14));
-      halo.addColorStop(1, SA.rgba(b.color, 0));
-      ctx.fillStyle = halo;
-      SA.circle(ctx, x, y, n.r * 2.1);
-      ctx.fill();
       if (open && !done) {
         // Two staggered pulse rings call out the next mission.
         for (const off of [0, 0.5]) {
@@ -1098,12 +1126,6 @@
           SA.circle(ctx, x, y, n.r + 8 + pulse * 26);
           ctx.stroke();
         }
-        const glow = ctx.createRadialGradient(x, y, n.r, x, y, n.r * 2.4);
-        glow.addColorStop(0, 'rgba(255,224,102,0.3)');
-        glow.addColorStop(1, 'rgba(255,224,102,0)');
-        ctx.fillStyle = glow;
-        SA.circle(ctx, x, y, n.r * 2.4);
-        ctx.fill();
       }
       const node = { id: n.id, x, y, r: n.r * sc };
       this.drawMoons(ctx, node, false);
