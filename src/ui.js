@@ -133,6 +133,13 @@
         SA.ui.hideTalk();
         SA.go(SA.journal, {});
       });
+      for (const [btn, scene] of [['btnViewer', 'viewer'], ['btnDash', 'dash']]) $(btn).addEventListener('click', () => {
+        if (mapBusy() || SA.ui.blocking()) return;
+        SA.audio.play('pop');
+        SA.ui.hideTalk();
+        SA.go(SA[scene], {});
+      });
+      $('rankChip').addEventListener('click', () => { if (mapBusy()) return; SA.audio.play('pop'); SA.ui.rankPanel(); });
       $('btnStage').addEventListener('click', () => {
         if (mapBusy() || SA.ui.blocking()) return;
         SA.audio.play('pop');
@@ -243,6 +250,13 @@
       const stars = String(SA.totalStars()), cards = SA.cardCount() + '/' + SA.BODIES.length;
       if ($('starCount').textContent !== stars) { $('starCount').textContent = stars; bump($('starCount').parentNode); }
       if ($('albumCount').textContent !== cards) { $('albumCount').textContent = cards; bump($('btnAlbum')); }
+      const rk = SA.rank(), sig = rk.i + '|' + rk.p;
+      if ($('rankChip').dataset.sig !== sig) {
+        $('rankChip').dataset.sig = sig;
+        $('rankArt').innerHTML = SA.rankBadge(rk.i, 46);
+        $('rankName').textContent = rk.r.name;
+        $('rankFill').style.width = Math.round(rk.k * 100) + '%';
+      }
       $('btnWardrobe').classList.toggle('has-new', !!SA.state.wardNew);
       $('btnBase').classList.toggle('has-new', !!SA.state.baseNew);
     },
@@ -614,7 +628,7 @@
         (exDone ? '🎓 <b>' + SA.esc(b.name) + ' Expert!</b>' : '🎓 Expert mission: <b>' + SA.esc(ex.name) + '</b>') + '</div>';
       // Extra toys a place opens (Mars: the Mars Base builder).
       const toys = (SA.PLACE_TOYS && SA.PLACE_TOYS[id] && done) ? SA.PLACE_TOYS[id] : [];
-      const nBtns = (open ? 1 : 0) + (SA.state.cards[id] ? 1 : 0) + bonusIds.length + (ex ? 1 : 0) + toys.length + 1;
+      const nBtns = (open ? 1 : 0) + (SA.state.cards[id] ? 1 : 0) + bonusIds.length + (ex ? 1 : 0) + toys.length + 1 + (SA.SPOTS[id] ? 1 : 0);
       openPanel(
         '<div class="pc" style="--c:' + b.color + '">' +
           '<div class="pc-art"></div>' +
@@ -629,6 +643,7 @@
         '<div class="panel-actions pc-actions">' +
           (open ? '<button class="btn primary fly' + (done ? '' : ' go') + '">🚀 Fly there!</button>' : '') +
           (ex ? '<button class="btn expert-btn">🎓 Expert</button>' : '') +
+          (SA.SPOTS[id] ? '<button class="btn ghost view3d">🔍 Look in 3D</button>' : '') +
           (SA.state.cards[id] ? '<button class="btn ghost cardbtn">📇 Fact card</button>' : '') +
           bonusIds.map(k => '<button class="btn ghost bonus" data-id="' + k + '">' + SA.esc(SA.MISSION_NAMES[k]) + (bonusIds.length > 1 ? '' : ' (bonus)') + '</button>').join('') +
           toys.map((tk, i) => '<button class="btn ghost toy" data-i="' + i + '">' + SA.esc(tk.label) + '</button>').join('') +
@@ -648,9 +663,26 @@
       const exBtn = panel.querySelector('.expert-btn');
       if (exBtn) exBtn.onclick = () => { closePanel(); actions.fly(id, { expert: true }); };
       panel.querySelectorAll('.toy').forEach(bt => { bt.onclick = () => { closePanel(); toys[+bt.dataset.i].go(); }; });
+      const v3 = panel.querySelector('.view3d');
+      if (v3) v3.onclick = () => { SA.audio.play('pop'); closePanel(); SA.ui.hideTalk(); SA.go(SA.viewer, { id }); };
       const cardBtn = panel.querySelector('.cardbtn');
       if (cardBtn) cardBtn.onclick = () => { SA.audio.play('pop'); SA.ui.card(id).then(() => SA.ui.planetCard(id, actions)); };
       panel.querySelectorAll('.bonus').forEach(bt => { bt.onclick = () => { SA.audio.play('pop'); SA.ui.planetCard(bt.dataset.id, actions); }; });
+      panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };
+    },
+
+    // ---------- Explorer rank ----------
+    rankPanel() {
+      const rk = SA.rank(), s = SA.state;
+      const row = (e, name, n, pts) => '<li><i>' + e + '</i><span>' + name + '</span><b>' + n + '</b><small>+' + pts + ' each</small></li>';
+      openPanel('<div class="panel-kicker">🎖️ Explorer rank</div>' +
+        '<div class="rank-now">' + SA.rankBadge(rk.i, 116) + '<div><h2>' + rk.r.name + '</h2><div class="rank-bar big"><i style="width:' + Math.round(rk.k * 100) + '%"></i></div><p>' +
+        (rk.next ? '<b>' + (rk.next.at - rk.p) + '</b> more points to become a <b>' + rk.next.name + '</b>!' : 'You reached the very top! 🏆') + '</p></div></div>' +
+        '<div class="rank-row">' + SA.RANKS.map((r, i) => '<span class="' + (i <= rk.i ? 'on' : '') + '">' + SA.rankBadge(i, 44) + '</span>').join('') + '</div>' +
+        '<ul class="rank-how">' + row('⭐', 'Mission stars', SA.totalStars(), 10) + row('📇', 'Fact cards', SA.cardCount(), 10) + row('🐾', 'Critters', SA.critters.count(), 10) +
+        row('🎓', 'Expert badges', SA.expertCount(), 40) + row('📍', '3D discoveries', Object.keys(s.spots).length, 5) + row('🔤', 'Star Dash words', Object.keys(s.dash.words).length, 5) + '</ul>' +
+        '<div class="panel-actions"><button class="btn primary ok">Keep exploring!</button></div>', 'rank-panel');
+      SA.voice.say('You are a ' + rk.r.name + '! ' + (rk.next ? (rk.next.at - rk.p) + ' more points to become a ' + rk.next.name + '!' : 'You reached the very top!'));
       panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };
     },
 

@@ -261,7 +261,7 @@
       const W = SA.W, H = SA.H, t = this.t;
       if (this.phase === 'moon' || this.phase === 'done') { this.drawMoonVisit(ctx, t); this.drawFade(ctx); return; }
 
-      SA.spaceBg(ctx, '#070a24', '#1c1540');
+      SA.spaceBg(ctx, '#070a24', '#1c1540', 'violet', 0.5);
       this.stars.draw(ctx, t, this.camX * 0.04);
       this.drawSaturnBelow(ctx, t);
 
@@ -406,7 +406,7 @@
 
     drawMoonVisit(ctx, t) {
       const W = SA.W, H = SA.H;
-      SA.spaceBg(ctx, '#05071d', '#1a1238');
+      SA.spaceBg(ctx, '#05071d', '#1a1238', 'rose', 0.7);
       this.stars.draw(ctx, t, 0);
       // Saturn and its rings in the background sky.
       SA.drawBody(ctx, 'saturn', W * 0.16, H * 0.24, H * 0.11, { t, lx: 0.6, ly: -0.2 });

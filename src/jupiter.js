@@ -190,7 +190,7 @@
       ctx.save();
       ctx.translate(Math.sin(t * 60) * sh, Math.cos(t * 47) * sh);
 
-      SA.spaceBg(ctx, '#05071d', '#1a1238');
+      SA.spaceBg(ctx, '#05071d', '#1a1238', 'ember', 0.75);
       this.stars.draw(ctx, t, camX * 0.05);
       // The Sun looks tiny this far away.
       const sg = ctx.createRadialGradient(W * 0.07, H * 0.1, 0, W * 0.07, H * 0.1, 40);
@@ -236,19 +236,20 @@
       ctx.fillStyle = glow;
       SA.circle(ctx, p.cx, p.cy, p.R * 1.04); ctx.fill();
 
+      const globe = !!SA.drawGlobe && SA.drawGlobe(ctx, 'jupiter', p.cx, p.cy, p.R, { t, lon: 1.2 + (camX / p.R) * 0.9 + t * 0.004, pitch: -0.62, roll: 0, lx: -0.25, ly: -1, lz: 0.5 });
       ctx.save();
       SA.circle(ctx, p.cx, p.cy, p.R);
       ctx.clip();
       // Cloud bands run parallel to the horizon.
       const bh = 24;
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 16 && !globe; i++) {
         ctx.fillStyle = BANDS[i % BANDS.length];
         SA.circle(ctx, p.cx, p.cy, p.R - i * bh);
         ctx.fill();
       }
       // Swirls drifting along the bands as we fly.
       const span = W + 400;
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 26 && !globe; i++) {
         const band = (i % 8) + 0.5;
         const sx = ((((i * 397 - camX * 1.0) % span) + span) % span) - 200;
         const y = this.horizonY(sx) + band * bh;

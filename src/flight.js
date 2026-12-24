@@ -79,6 +79,7 @@
       bg.addColorStop(1, '#04051a');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
+      if (SA.sky3) { ctx.save(); const z = 1 + (t / DUR) * 0.35; ctx.translate(v.x, v.y); ctx.scale(z, z); ctx.translate(-v.x, -v.y); SA.sky3(ctx, 'ocean', t, 0.75); ctx.restore(); }
 
       // Warp streaks.
       const speed = this.speed();

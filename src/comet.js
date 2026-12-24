@@ -318,7 +318,7 @@
 
     drawOrbit(ctx) {
       const W = SA.W, H = SA.H, t = this.t, s = this.sun;
-      SA.spaceBg(ctx, '#050720', '#160f3a');
+      SA.spaceBg(ctx, '#050720', '#160f3a', 'ocean', 0.75);
       this.stars.draw(ctx, t, 0);
 
       // Earth's path and Earth, small and far inside the comet's long oval.

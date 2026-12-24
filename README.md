@@ -13,6 +13,9 @@ Built for iPad first (it works on iPhone too), in landscape, English only. No ad
 - **8 planet missions**, each with a picture quiz and a fact card, plus a harder **Expert** version of each for older kids.
 - **Bonus missions:** Moon phases, why we have seasons (Earth's tilt), the asteroid belt, the life of a star, a comet ride, the Space Station, Europa's ocean, a drone flight on Titan, Pluto and a trip to the black hole in the middle of the Milky Way.
 - **Cosmo's Stage:** the *Mission Control* quiz show (alone, or as a family in two teams), **Space Camp** (a 3-minute daily astronaut routine), and two sing-alongs, the *Planet Song* and the *Moon Song*.
+- **Star Dash:** steer the rocket, scoop up stars and catch letters to spell 18 space words (a bump only ends the combo).
+- **Planet Explorer 3D:** turn 12 worlds with a finger, see their night side and tap 40 pins to learn what is there.
+- **Explorer ranks:** everything a child does fills one bar, from Space Cadet to Cosmic Legend.
 - **Toys:** a Mars Base builder, a Rocket Workshop, a gravity Playground, the Night Sky telescope (11 real constellations), a Space Journal with a real "Tonight's Moon" page, a greenhouse, and a **Moon Diary** that collects the 8 Moon shapes as the child sees them on real nights (no streaks: every shape comes back next month).
 - **Cosmo's world:** a Space Base to decorate with stickers, 16 shy critters to find, a wardrobe of hats and rocket paints, and postcards from Cosmo's family.
 - **For grown-ups** (behind a parental gate): sound, music and read-aloud switches, *Little Explorer* mode (gentler missions), *Calm effects* (less flashing and shaking; on by default when the device's Reduce Motion setting is on), Northern or Southern Hemisphere sky tips, and a "What your child learned" page.
@@ -40,6 +43,7 @@ The game is also published as a website at **<https://space.haiedutech.com>**: o
 |---|---|
 | `index.html`, `style.css` | The page, the HUD and the panels |
 | `src/` | The game: one classic script per scene or system, all on the `window.SA` namespace (`main.js` boots it) |
+| `art/`, `tools/planets.html`, `scripts/make-art.py` | Planet surface maps and space backdrops, and how they are drawn (coastlines: Natural Earth, public domain) |
 | `docs/DESIGN.md` | The design brief and a log of every development round. **Start here.** |
 | `docs/IOS_RELEASE.md` | Step-by-step guide to building and publishing the iOS app |
 | `docs/APP_STORE_LISTING.md` | App Store text, ready to paste |

@@ -232,7 +232,7 @@
 
     draw(ctx) {
       const t = this.t, cx = this.cx, cy = this.cy, R = this.R;
-      SA.spaceBg(ctx, '#070a24', '#141039');
+      SA.spaceBg(ctx, '#070a24', '#141039', 'ocean', 0.6);
       this.stars.draw(ctx, t, 0);
 
       // Sunlight streaming in from the left.
@@ -290,9 +290,13 @@
       ctx.fillStyle = glow;
       SA.circle(ctx, cx, cy, R * 1.12); ctx.fill();
 
+      // The real Earth in 3D, seen from high above the North Pole (gl.js); drawn land is the fallback.
+      const globe = !!SA.drawGlobe && SA.drawGlobe(ctx, 'earth', cx, cy, R, { t, lon: this.rot, pitch: Math.PI / 2, roll: 0, lx: -1, ly: 0, lz: 0.12 });
+
       ctx.save();
       SA.circle(ctx, cx, cy, R);
       ctx.clip();
+      if (!globe) {
       const sea = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
       sea.addColorStop(0, '#4aa3f0');
       sea.addColorStop(1, '#1f5fb8');
@@ -349,6 +353,7 @@
       night.addColorStop(1, 'rgba(6,10,40,0.68)');
       ctx.fillStyle = night;
       ctx.fillRect(cx - 28, cy - R, R + 28, R * 2);
+      }
       // Sunrise / sunset glow along the line between day and night.
       const dusk = ctx.createLinearGradient(cx - 34, 0, cx + 34, 0);
       dusk.addColorStop(0, 'rgba(255,150,70,0)');
@@ -358,7 +363,7 @@
       ctx.fillRect(cx - 34, cy - R, 68, R * 2);
       // City lights glow only at night.
       ctx.fillStyle = '#ffd86b';
-      for (const c of this.cities) {
+      for (const c of globe ? [] : this.cities) {
         const a = c.a + this.rot;
         const x = cx + Math.cos(a) * R * c.d, y = cy + Math.sin(a) * R * c.d;
         const dark = SA.clamp((x - cx) / 40, 0, 1);
@@ -369,9 +374,7 @@
       ctx.globalAlpha = 1;
       ctx.restore();
 
-      ctx.strokeStyle = 'rgba(200,230,255,0.6)';
-      ctx.lineWidth = 3;
-      SA.circle(ctx, cx, cy, R); ctx.stroke();
+      if (!globe) { ctx.strokeStyle = 'rgba(200,230,255,0.6)'; ctx.lineWidth = 3; SA.circle(ctx, cx, cy, R); ctx.stroke(); }
       SA.emoji(ctx, '📍', cx, cy - 6, 20);
     }
 

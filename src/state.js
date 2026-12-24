@@ -54,6 +54,9 @@
     camp: { days: 0, last: '', seen: false }, // Cosmo's Space Camp: days of camp done (not a streak) and the last day
     news10: false,   // ...and about the Moon Diary and the Seasons mission
     moonSeen: {},    // Moon Diary: Moon shape 0-7 -> the day it was first seen on a real night (see sky-today.js)
+    spots: {},       // Planet Explorer 3D: pins found ('earth0': 1)
+    dash: { best: 0, trips: 0, words: {} }, // Star Dash: most stars in one trip, trips flown, words spelled
+    rankSeen: null,  // the last explorer rank that was celebrated (rank.js)
     muted: false,
     music: true,
     voice: true,
@@ -119,6 +122,11 @@
     // Space Camp: how many different days of camp were finished (never a streak) and the last one.
     const cp = obj(s.camp) ? s.camp : {};
     s.camp = { days: SA.clamp(Math.floor(+cp.days) || 0, 0, 9999), last: typeof cp.last === 'string' ? cp.last : '', seen: !!cp.seen };
+    if (!obj(s.spots)) s.spots = {};
+    for (const k of Object.keys(s.spots)) { const m = /^([a-z]+)(\d)$/.exec(k); if (!m || !SA.SPOTS[m[1]] || !SA.SPOTS[m[1]][+m[2]]) delete s.spots[k]; }
+    const ds = obj(s.dash) ? s.dash : {};
+    s.dash = { best: SA.clamp(Math.floor(+ds.best) || 0, 0, 99999), trips: SA.clamp(Math.floor(+ds.trips) || 0, 0, 99999), words: obj(ds.words) ? ds.words : {} };
+    if (typeof s.rankSeen !== 'number') s.rankSeen = null;
     s.familyShows = SA.clamp(Math.floor(+s.familyShows) || 0, 0, 9999);
     s.showTeams = !!s.showTeams;
     s.moonSongDone = !!s.moonSongDone;

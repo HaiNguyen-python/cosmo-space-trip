@@ -469,6 +469,17 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - Each map button has a short label under it (Album, Base, Play, Journal, Hats, Stage, Grown-ups).
 - Earth: the "needs NIGHT" tag hides while the friend cheers, so it no longer overlaps the "Night!" pop.
 
+## Living space round, version 2.0 (2026-12-24)
+- **3D planets:** `src/gl.js` wraps the maps in `art/` round real spheres with one small WebGL2 shader (sunlight, night side, clouds, city lights, haze, ring shadows) and draws a boiling Sun. `SA.drawBody` uses it, so every scene, card and map node changed at once. Without WebGL2, or until a map has loaded, the older drawn planets show. Earth uses real coastlines, seen from above the North Pole in the Day and Night mission.
+- **Painted skies:** five backdrops (violet, ocean, rose, ember, jade) replace the one purple gradient; `SA.spaceBg(ctx, top, bottom, sky, alpha)`. They lean a little towards the mouse.
+- **Map:** bigger planets that lift under the mouse, glowing orbit trails, tiles with drawn icons, the explorer rank badge.
+- **Star Dash** (`src/dash.js`): 4 words a trip out of 18; magnet, bubble shield and rainbow boost; no way to lose.
+- **Planet Explorer 3D** (`src/viewer.js`): 12 worlds, 40 pins (`SA.SPOTS`), night side, zoom. Also opens from planet cards ("Look in 3D").
+- **Ranks** (`src/rank.js`): points = stars x10, cards x10, critters x10, Expert x40, pins x5, words x5 (max 100), trips x10 (max 100). 8 ranks.
+- **Sound:** room reverb, a limiter, FM bells, new reward sounds; every mood has its own returning tune with picked notes, bass and a light beat in the livelier places.
+- **Slow devices:** if frames stay over 32 ms, drawing resolution steps down (`SA.quality`, twice at most).
+- The new lines (pins, words) have no recorded clips yet, so the device voice reads them.
+
 ## Known next steps
 - Recorded voice-over to replace the device TTS, for a warmer Cosmo voice.
 - The grown-up page is not read aloud (it's for adults); it could get a "share as text" option later, but only behind the gate and without any network use.

@@ -317,7 +317,7 @@
     // ---------- Drawing ----------
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t, c = this.chapter;
-      SA.spaceBg(ctx, '#05061a', '#1a0f3a');
+      SA.spaceBg(ctx, '#05061a', '#1a0f3a', 'ember', 0.6);
       this.stars.draw(ctx, t, 0);
       if (c <= 1) this.drawCloud(ctx, t);
       if (c === 1 || (c === 0 && this.phase === 'cheer')) this.drawProtostar(ctx, t);

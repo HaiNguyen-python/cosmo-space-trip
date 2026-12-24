@@ -272,7 +272,7 @@
 
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
-      SA.spaceBg(ctx, '#140b36', '#3a1550');
+      SA.spaceBg(ctx, '#140b36', '#3a1550', 'rose', 0.8);
       SA.nebula(ctx, t, [{ x: 0.2, y: 0.3, r: 360, c: 'rgba(220,90,190,0.2)' }, { x: 0.8, y: 0.7, r: 320, c: 'rgba(60,140,230,0.16)' }]);
       this.stars.draw(ctx, t, 0);
       SA.drawZoop(ctx, this.zoop.x, this.zoop.y, this.zoop.r, { t });

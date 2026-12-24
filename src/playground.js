@@ -386,7 +386,7 @@
     // ---------- Drawing ----------
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
-      SA.spaceBg(ctx, '#05071d', '#1a1040');
+      SA.spaceBg(ctx, '#05071d', '#1a1040', 'jade', 0.75);
       SA.nebula(ctx, t, [{ x: 0.2, y: 0.25, r: 380, c: 'rgba(120,80,220,0.16)' }, { x: 0.8, y: 0.7, r: 340, c: 'rgba(40,140,220,0.12)' }]);
       this.stars.draw(ctx, t, 0);
       ctx.save();

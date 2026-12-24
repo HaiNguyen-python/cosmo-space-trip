@@ -24,7 +24,7 @@
     canvas.style.height = ch + 'px';
     canvas.style.left = (vw - cw) / 2 + 'px';
     canvas.style.top = (vh - ch) / 2 + 'px';
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5) * (SA.quality || 1);
     // Big computer screens (a full-screen 4K monitor) would mean a huge canvas to repaint every
     // frame; above about an iPad Pro's pixel count the drawing resolution is eased down instead.
     const MAX_PX = 6.2e6;
@@ -65,6 +65,8 @@
   canvas.addEventListener('pointermove', e => {
     if (activeId !== null && e.pointerId !== activeId) return;
     const p = toLocal(e);
+    if (e.pointerType === 'mouse') { SA.look.tx = SA.clamp((p.x / SA.W) * 2 - 1, -1, 1); SA.look.ty = SA.clamp((p.y / SA.H) * 2 - 1, -1, 1); }
+    canvas.style.cursor = SA.scene && SA.scene.hover && SA.scene.hover(p.x, p.y) ? 'pointer' : '';
     if (SA.scene && SA.scene.onMove) SA.scene.onMove(p.x, p.y);
   });
   const up = e => {
@@ -75,7 +77,7 @@
   };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
-  document.addEventListener('pointerdown', () => SA.audio.init(), true);
+  document.addEventListener('pointerdown', e => { SA.audio.init(); if (e.target.closest && e.target.closest('button')) SA.audio.play('tap'); }, true);
   // Keyboard: space jumps / continues, for testing on a computer.
   window.addEventListener('keydown', e => {
     if (e.code !== 'Space' || !SA.scene) return;
@@ -181,6 +183,8 @@
     SA.marsbase = new SA.MarsBaseScene();
     SA.camp = new SA.CampScene();
     SA.base = new SA.BaseScene();
+    SA.viewer = new SA.ViewerScene();
+    SA.dash = new SA.DashScene();
     resize();
     SA.setScene(SA.title);
     if (SA.account) SA.account.afterLoad();
@@ -208,9 +212,21 @@
       if (frameErrors++ < 3) console.error('frame error', e);
     }
   }
+  // Slower devices: if frames keep taking too long, everything is drawn a little less sharp (twice
+  // at most) instead of letting the game stutter.
+  SA.quality = 1;
+  let slow = 0;
+  function watchSpeed(ms) {
+    if (ms > 250 || SA.transitioning) return;   // a hidden tab or a scene opening
+    slow = SA.clamp(slow + (ms > 32 ? ms / 1000 : -ms / 1500), 0, 9);
+    if (slow > 4 && SA.quality > 0.55) { slow = 0; SA.quality *= 0.75; resize(); }
+  }
   function step(now) {
+    watchSpeed(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    const lk = Math.min(1, dt * 2.5), calm = SA.calm();
+    SA.look.x += ((calm ? 0 : SA.look.tx) - SA.look.x) * lk; SA.look.y += ((calm ? 0 : SA.look.ty) - SA.look.y) * lk;
     SA.scene.update(dt);
     SA.critters.update(dt);
     SA.screenFx.update(dt);

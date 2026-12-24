@@ -30,7 +30,7 @@
       document.getElementById('btnPlay').textContent = SA.state.introSeen ? '🚀 Continue' : '🚀 Play';
       prog.hidden = !SA.state.introSeen;
       prog.textContent = '🪐 ' + visited + ' / ' + SA.MISSIONS.length + ' planets   ⭐ ' + SA.totalStars() + ' / ' + SA.maxStars() +
-        (SA.state.tourDone ? '   🏆 Grand Tour!' : '');
+        '   🎖️ ' + SA.rank().r.name + (SA.state.tourDone ? '   🏆 Grand Tour!' : '');
     }
 
     // Tapping Cosmo makes a happy sparkle.
@@ -67,7 +67,7 @@
 
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
-      SA.spaceBg(ctx, '#090c28', '#22124a');
+      SA.spaceBg(ctx, '#090c28', '#22124a', 'violet', 1);
       SA.nebula(ctx, t, NEBULA);
       this.stars.draw(ctx, t, t * 6);
       this.shooting.draw(ctx);
@@ -75,14 +75,14 @@
       // Saturn with its big moon Titan circling.
       const sx = W * 0.86, sy = H * 0.24;
       const ta = t * 0.5;
-      const tx = sx + Math.cos(ta) * 170, ty = sy + Math.sin(ta) * 50;
+      const tx = sx + Math.cos(ta) * 215, ty = sy + Math.sin(ta) * 60;
       const titan = () => { ctx.fillStyle = '#e7b45a'; SA.circle(ctx, tx, ty, 9); ctx.fill(); };
       if (Math.sin(ta) < 0) titan();
-      SA.drawBody(ctx, 'saturn', sx, sy, 70, { t, lx: -0.7, ly: 0.2 });
+      SA.drawBody(ctx, 'saturn', sx, sy, 88, { t, lx: -0.7, ly: 0.2 });
       if (Math.sin(ta) >= 0) titan();
-      SA.drawBody(ctx, 'mars', W * 0.08, H * 0.16, 26, { t, lx: 0.6, ly: 0.4 });
-      SA.drawBody(ctx, 'neptune', W * 0.62, H * 0.1, 14, { t, lx: -0.6, ly: 0.4 });
-      SA.drawBody(ctx, 'earth', W * 0.5, H + 330, 420, { t: t * 0.3, lx: 0, ly: -1, dark: 0.5 });
+      SA.drawBody(ctx, 'mars', W * 0.13, H * 0.2, 40, { t, lx: 0.6, ly: 0.4 });
+      SA.drawBody(ctx, 'neptune', W * 0.62, H * 0.1, 20, { t, lx: -0.6, ly: 0.4 });
+      SA.drawBody(ctx, 'earth', W * 0.5, H + H * 0.62, H * 0.86, { t: t * 0.35, lx: -0.35, ly: -1, lz: 0.55, dark: 0.5 });
 
       this.fx.draw(ctx);
       SA.drawRocket(ctx, this.pos.x, this.pos.y, 0.8, this.ang, { t, flame: 0.7 });

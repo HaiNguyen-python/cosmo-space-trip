@@ -694,7 +694,7 @@
       ctx.fillRect(-10, -10, W + 20, H + 20);
       this.stars.draw(ctx, t, t * 120);
       const R = W * 1.6;
-      SA.drawBody(ctx, 'earth', W * 0.5, H * 0.78 + R, R, { t: t * 40, lx: -0.2, ly: -1 });
+      SA.drawBody(ctx, 'earth', W * 0.5, H * 0.78 + R, R, { t: t * 0.6, lx: -0.2, ly: -1 });
       const x = W * 0.5, y = H * 0.42;
       ctx.strokeStyle = 'rgba(255,255,255,0.25)';
       ctx.lineWidth = 2;

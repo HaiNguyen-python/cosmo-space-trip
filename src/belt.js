@@ -313,7 +313,7 @@
     // ---------- Drawing ----------
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t, k = this.k;
-      SA.spaceBg(ctx, '#07091f', '#1a1238');
+      SA.spaceBg(ctx, '#07091f', '#1a1238', 'ember', 0.75);
       // The far-off Sun glows from the left, Jupiter waits on the right.
       const sun = ctx.createRadialGradient(-W * 0.05, H * 0.5, 10, -W * 0.05, H * 0.5, W * 0.55);
       sun.addColorStop(0, 'rgba(255,220,140,0.35)');

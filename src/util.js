@@ -201,14 +201,20 @@ window.SA = window.SA || {};
   };
 
   // ---------- Space backdrop ----------
-  SA.spaceBg = function (ctx, top, bottom) {
+  // sky: one of the painted backdrops in art/ (see gl.js); the plain gradient shows until it has loaded.
+  let skyOn = false;
+  SA.spaceBg = function (ctx, top, bottom, sky, alpha) {
     const g = ctx.createLinearGradient(0, 0, 0, SA.H);
     g.addColorStop(0, top || '#0b0f2e');
     g.addColorStop(1, bottom || '#1c1347');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, SA.W, SA.H);
+    skyOn = !!sky && !!SA.sky3 && SA.sky3(ctx, sky, performance.now() / 1000, alpha == null ? 0.85 : alpha, SA.look.x, SA.look.y);
   };
+  // Where the mouse is (-1 to 1 from the middle), eased: backdrops lean a little towards it.
+  SA.look = { x: 0, y: 0, tx: 0, ty: 0 };
   SA.nebula = function (ctx, t, blobs) {
+    if (skyOn) { skyOn = false; return; }   // the painted sky has its own nebulas
     for (const b of blobs) {
       const x = b.x * SA.W + Math.sin(t * 0.05 + b.x * 9) * 20;
       const y = b.y * SA.H + Math.cos(t * 0.04 + b.y * 7) * 14;

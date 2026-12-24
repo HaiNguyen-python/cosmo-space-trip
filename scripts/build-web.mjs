@@ -12,7 +12,7 @@ import { join, relative, sep } from 'node:path';
 const SITE = process.argv.includes('--site');
 const OUT = SITE ? 'site' : 'www';
 const DOMAIN = 'space.haiedutech.com';
-const GAME = ['index.html', 'style.css', 'manifest.webmanifest', 'src', 'web', 'voice'];
+const GAME = ['index.html', 'style.css', 'manifest.webmanifest', 'src', 'web', 'art', 'voice'];
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);

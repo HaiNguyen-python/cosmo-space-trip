@@ -910,3 +910,96 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .sn-panel .sn-list { list-style: none; margin: 10px 0; padding: 0; max-height: 42vh; overflow-y: auto; text-align: left; }
 .sn-panel .sn-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 18px; }
 .sn-panel .sn-list li span { opacity: 0.85; white-space: nowrap; }
+
+/* ==================== Cockpit look (December 2026) ====================
+   Glass buttons with a lit edge over the 3D planets, tiles with drawn icons on the map,
+   the explorer rank badge, and a soft vignette that pulls the eye to the middle. */
+#vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(3,3,20,0.5) 100%); }
+
+.chip, .chip-btn, .round-btn {
+  background: linear-gradient(180deg, rgba(92,88,196,0.92), rgba(38,32,112,0.94)); color: #fff;
+  border: 2px solid rgba(186,196,255,0.6);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.32), inset 0 -8px 14px rgba(10,6,50,0.35), 0 4px 0 #17124f, 0 8px 18px rgba(0,0,0,0.35);
+  text-shadow: 0 2px 0 rgba(12,8,50,0.55);
+}
+.chip { background: linear-gradient(180deg, rgba(34,32,96,0.82), rgba(16,14,62,0.86)); }
+.chip-btn:active, .round-btn:active { box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 1px 0 #17124f; }
+@media (hover: hover) {
+  .chip-btn:hover, .round-btn:hover, .tile:not(div):hover, .btn:hover, .stage-tile:hover, .option:hover { filter: brightness(1.1); }
+  .tile:not(div):hover { transform: translateY(-3px) scale(1.05); }
+}
+.sky-btn.on, .toy-btn.on, #btnStickers.on { color: #3a2400; text-shadow: none; border-color: #fff; }
+
+/* Map tiles */
+#hud { gap: 8px; }
+.tile {
+  position: relative; width: 66px; height: 66px; padding: 4px 0 16px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(96,92,206,0.9), rgba(40,33,118,0.94)); border: 2px solid rgba(190,200,255,0.55);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -10px 16px rgba(10,6,50,0.35), 0 4px 0 #17124f, 0 10px 20px rgba(0,0,0,0.35);
+  transition: transform 0.12s cubic-bezier(.3,1.6,.5,1), filter 0.15s;
+}
+button.tile:active { transform: translateY(3px) scale(0.95); box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 1px 0 #17124f; }
+.tile .ic { width: 38px; height: 38px; filter: drop-shadow(0 2px 2px rgba(8,4,40,0.45)); }
+.tile.gold { background: linear-gradient(180deg, rgba(44,38,112,0.85), rgba(18,15,66,0.9)); border-color: rgba(255,216,77,0.75); }
+.tile.hot { background: linear-gradient(180deg, #ff7fb0, #a02bb8); border-color: #ffd1ec; box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -10px 16px rgba(60,0,80,0.3), 0 4px 0 #5c1272, 0 0 22px rgba(255,110,190,0.45); }
+#btnViewer.hot { background: linear-gradient(180deg, #4fd0f5, #2356cf); border-color: #cdf3ff; box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -10px 16px rgba(0,20,90,0.3), 0 4px 0 #14307f, 0 0 22px rgba(80,190,255,0.45); }
+.tile.dim { filter: saturate(0.75) brightness(0.92); }
+#hud .tile[data-label]::before { top: auto; bottom: 5px; font-size: 11px; text-shadow: 0 1px 2px rgba(10,6,50,0.8); }
+.tile .count {
+  position: absolute; top: -7px; right: -6px; min-width: 26px; padding: 3px 7px; border-radius: 999px; text-align: center;
+  background: linear-gradient(180deg, #fff09a, #ffc021); color: #4a2d00; font: 800 13px/1.1 var(--title); font-variant-numeric: tabular-nums; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Explorer rank */
+#rankChip { display: none; position: absolute; z-index: 4; top: max(10px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); align-items: center; gap: 6px; padding: 0; color: #fff; text-align: left; }
+#stage[data-scene="map"] #rankChip { display: flex; }
+#rankArt svg { display: block; width: 58px; height: 58px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.45)); }
+.rank-txt { display: flex; flex-direction: column; gap: 5px; padding: 8px 14px 9px 26px; margin-left: -26px; z-index: -1; position: relative; border-radius: 0 16px 16px 0; background: linear-gradient(180deg, rgba(44,38,112,0.88), rgba(18,15,66,0.9)); border: 2px solid rgba(186,196,255,0.45); border-left: 0; }
+#rankName { font: 800 15px/1 var(--title); white-space: nowrap; }
+.rank-bar { display: block; height: 9px; min-width: 104px; border-radius: 9px; background: rgba(255,255,255,0.16); overflow: hidden; }
+.rank-bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #6ff0c0, #ffd84d); transition: width 0.8s ease-out; }
+.rank-now { display: flex; align-items: center; gap: 18px; }
+.rank-now > div { flex: 1; } .rank-now h2 { margin: 0 0 8px; font: 800 32px/1.1 var(--title); color: var(--ink); } .rank-now p { margin: 8px 0 0; font-weight: 700; font-size: 17px; }
+.rank-now svg, .rank-row svg { filter: drop-shadow(0 3px 4px rgba(40,20,100,0.3)); }
+.rank-bar.big { height: 18px; background: #e4def8; }
+.rank-row { display: flex; justify-content: space-between; margin: 14px 0; padding: 10px 12px; border-radius: 18px; background: #efeaff; }
+.rank-row span:not(.on) { filter: grayscale(1); opacity: 0.35; }
+.rank-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rank-how li { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 14px; background: #fff; font-weight: 800; font-size: 16px; }
+.rank-how i { font-style: normal; font-size: 20px; } .rank-how span { flex: 1; } .rank-how small { color: #6b7190; font-size: 12px; }
+.web #stage[data-scene="map"] .sn-pill { top: calc(max(10px, env(safe-area-inset-top)) + 68px); }
+
+/* Title */
+.logo {
+  color: transparent; background: linear-gradient(180deg, #ffffff 25%, #cfe4ff 55%, #a88bff 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none;
+  filter: drop-shadow(0 3px 0 #6b4be0) drop-shadow(0 4px 0 #3e2794) drop-shadow(0 12px 22px rgba(0,0,0,0.55));
+}
+.logo span { color: transparent; background: linear-gradient(180deg, #fff7c2, #ffd84d 50%, #ff9d2e); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
+.logo .spark { -webkit-text-fill-color: #fff6c2; }
+.title-progress { padding: 8px 18px; border-radius: 999px; background: rgba(14,12,58,0.62); border: 1.5px solid rgba(186,196,255,0.4); }
+#btnPlay { overflow: hidden; }
+#btnPlay::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 26%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.75), transparent); animation: playShine 3.2s ease-in-out infinite; }
+@keyframes playShine { 0%, 55% { left: -40%; } 85%, 100% { left: 120%; } }
+.calm #btnPlay::after { display: none; }
+
+/* Speech bubble and big banner */
+.bubble { background: linear-gradient(180deg, #ffffff 0%, #f1efff 100%); box-shadow: 0 0 0 3px rgba(125,105,240,0.55), 0 6px 0 3px #2b2178, 0 16px 34px rgba(0,0,0,0.45), 0 0 30px rgba(125,150,255,0.25); }
+.bubble::before { border-right-color: #f3f1ff; }
+#banner { background: linear-gradient(90deg, rgba(40,20,110,0), rgba(52,26,150,0.92) 22%, rgba(28,70,190,0.92) 78%, rgba(40,20,110,0)); }
+#toyPick:empty { display: none; }
+
+@media (max-width: 1000px), (max-height: 500px) {
+  .tile { width: 50px; height: 50px; border-radius: 15px; padding: 2px 0 11px; }
+  .tile .ic { width: 28px; height: 28px; }
+  #hud { gap: 5px; }
+  #hud .tile[data-label]::before { font-size: 8.5px; bottom: 3px; }
+  .tile .count { font-size: 10.500px; top: -6px; right: -4px; padding: 2px 5px; min-width: 20px; border-width: 1.500px; }
+  #rankArt svg { width: 44px; height: 44px; } #rankName { font-size: 12px; } .rank-bar { min-width: 74px; height: 7px; } .rank-txt { padding: 6px 10px 6px 24px; }
+  .web #stage[data-scene="map"] .sn-pill { top: calc(max(10px, env(safe-area-inset-top)) + 54px); }
+}
+@media (max-width: 720px) { .rank-txt { display: none; } }
+@media (max-height: 500px) {
+  .rank-now svg { width: 70px; height: 70px; } .rank-now h2 { font-size: 22px; } .rank-row { margin: 8px 0; padding: 5px 10px; } .rank-row svg { width: 28px; height: 28px; }
+  .rank-how { grid-template-columns: repeat(3, 1fr); } .rank-how li { font-size: 12px; padding: 5px 8px; } .rank-how small { display: none; }
+}

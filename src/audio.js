@@ -1,7 +1,7 @@
 // Synthesized sound effects (no audio files) and Cosmo's read-aloud voice.
 (function (SA) {
   const quietly = p => { if (p && p.catch) p.catch(() => {}); };
-  let ac = null, master = null, noiseBuf = null, muted = false;
+  let ac = null, master = null, noiseBuf = null, muted = false, room = null;
 
   function tone(freq, dur, type, vol, freqEnd, delay) {
     const t = ac.currentTime + (delay || 0);
@@ -12,9 +12,34 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master);
+    o.connect(g); out(g);
     o.start(t); o.stop(t + dur + 0.03);
   }
+
+  // Every effect goes to the speakers, plus a little into the "space hall" (reverb).
+  function out(g, send) {
+    g.connect(master);
+    if (!room) return;
+    const s = ac.createGain();
+    s.gain.value = send == null ? 0.22 : send;
+    g.connect(s); s.connect(room);
+  }
+
+  // A glassy bell (two-operator FM): the sparkle in rewards, letters and the music's tunes.
+  function bell(f, dur, vol, delay, bright, dest) {
+    const t = Math.max(ac.currentTime, dest ? delay : ac.currentTime + (delay || 0));
+    const o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain();
+    o.frequency.value = f; m.frequency.value = f * 3.01;
+    mg.gain.setValueAtTime(f * (bright == null ? 1.1 : bright), t);
+    mg.gain.exponentialRampToValueAtTime(f * 0.02 + 0.01, t + dur * 0.55);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    m.connect(mg); mg.connect(o.frequency); o.connect(g);
+    if (dest) g.connect(dest); else out(g, 0.4);
+    o.start(t); m.start(t); o.stop(t + dur + 0.05); m.stop(t + dur + 0.05);
+  }
+  const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093];
 
   function noise(dur, vol, freq, delay, type, freqEnd) {
     const t = ac.currentTime + (delay || 0);
@@ -28,24 +53,24 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol || 0.2, t + Math.min(0.05, dur / 3));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(f); f.connect(g); g.connect(master);
+    src.connect(f); f.connect(g); out(g);
     src.start(t, Math.random()); src.stop(t + dur + 0.03);
   }
 
   const SFX = {
-    click() { tone(660, 0.05, 'triangle', 0.08); },
-    pop() { tone(700, 0.08, 'sine', 0.14, 1400); },
-    blip() { tone(880, 0.06, 'sine', 0.08, 1320); },
-    launch() { noise(1.4, 0.3, 200, 0, 'bandpass', 2400); tone(110, 1.2, 'sawtooth', 0.05, 330); },
-    whoosh() { noise(0.7, 0.18, 300, 0, 'bandpass', 2200); },
-    ding() { tone(1320, 0.25, 'sine', 0.13); tone(1760, 0.32, 'sine', 0.09, null, 0.08); },
-    collect() { [988, 1319, 1760].forEach((f, i) => tone(f, 0.18, 'triangle', 0.1, null, i * 0.06)); },
+    click() { tone(520, 0.05, 'triangle', 0.09, 780); noise(0.025, 0.05, 3500, 0, 'highpass'); },
+    pop() { tone(420, 0.09, 'sine', 0.17, 1250); tone(1250, 0.05, 'triangle', 0.05, 1800, 0.05); },
+    blip() { bell(1046, 0.16, 0.06, 0, 0.5); },
+    launch() { noise(1.7, 0.34, 140, 0, 'bandpass', 2600); noise(1.5, 0.22, 90, 0, 'lowpass', 500); tone(70, 1.4, 'sawtooth', 0.06, 420); tone(140, 1.3, 'triangle', 0.07, 840, 0.05); [0, 1, 2, 3].forEach(i => bell(784 * Math.pow(1.26, i), 0.5, 0.03, 0.7 + i * 0.09)); },
+    whoosh() { noise(0.75, 0.2, 260, 0, 'bandpass', 2600); noise(0.5, 0.06, 5000, 0.12, 'highpass'); tone(180, 0.5, 'sine', 0.05, 520); },
+    ding() { bell(1318, 0.7, 0.12); bell(1760, 0.9, 0.09, 0.09); },
+    collect() { [988, 1319, 1760].forEach((f, i) => bell(f, 0.5, 0.09, i * 0.055, 0.8)); },
     jump() { tone(220, 0.45, 'sine', 0.18, 660); },
     land() { noise(0.18, 0.12, 400); },
     bump() { tone(140, 0.2, 'square', 0.1, 70); noise(0.12, 0.14, 600); },
     wrong() { tone(330, 0.16, 'triangle', 0.12, 260); tone(260, 0.2, 'triangle', 0.1, 220, 0.14); },
-    cheer() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.22, 'triangle', 0.12, null, i * 0.08)); },
-    card() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.45, 'sine', 0.1, null, i * 0.1)); noise(0.8, 0.04, 6000, 0.1, 'highpass'); },
+    cheer() { [523, 659, 784, 1047, 1319].forEach((f, i) => { bell(f, 0.8, 0.1, i * 0.075); tone(f / 2, 0.2, 'triangle', 0.07, null, i * 0.075); }); [523, 659, 784].forEach(f => tone(f, 0.9, 'triangle', 0.05, null, 0.42)); },
+    card() { [784, 988, 1175, 1568, 1976].forEach((f, i) => bell(f, 1.1, 0.08, i * 0.09)); noise(1.1, 0.04, 6000, 0.1, 'highpass'); },
     crow() { tone(600, 0.15, 'sawtooth', 0.08, 900); tone(900, 0.5, 'sawtooth', 0.07, 700, 0.16); },
     hoot() { tone(420, 0.25, 'sine', 0.18, 380); tone(400, 0.4, 'sine', 0.16, 340, 0.35); },
     lullaby() { [659, 587, 523].forEach((f, i) => tone(f, 0.4, 'sine', 0.1, null, i * 0.3)); },
@@ -71,14 +96,23 @@
     buzz() { tone(196, 0.28, 'square', 0.07, 185); tone(294, 0.28, 'square', 0.05, 280); },
     tick() { tone(1900, 0.03, 'square', 0.04); },
     drumroll() { for (let i = 0; i < 16; i++) noise(0.06, 0.05 + i * 0.006, 1800, i * 0.07, 'bandpass'); },
-    tada() { [523, 659, 784].forEach((f, i) => tone(f, 0.16, 'triangle', 0.12, null, i * 0.11)); tone(1047, 0.7, 'triangle', 0.14, null, 0.36); tone(784, 0.7, 'sine', 0.08, null, 0.36); },
+    tada() { [523, 659, 784].forEach((f, i) => { tone(f, 0.16, 'sawtooth', 0.045, null, i * 0.11); bell(f * 2, 0.5, 0.06, i * 0.11); }); [523, 659, 784, 1047].forEach(f => { tone(f, 1.1, 'triangle', 0.07, null, 0.36); bell(f * 2, 1.4, 0.05, 0.36); }); noise(1.2, 0.05, 5000, 0.36, 'highpass'); },
     applause() { for (let i = 0; i < 26; i++) noise(0.05, 0.04 + Math.random() * 0.05, 1500 + Math.random() * 2500, Math.random() * 1.4, 'bandpass'); },
+    // Buttons: a soft tick as the finger lands; the mouse brushing a planet.
+    tap() { tone(900, 0.025, 'triangle', 0.045, 620); },
+    hover() { bell(1568, 0.12, 0.018, 0, 0.3); },
+    // Planet Explorer 3D pins, ranks and Star Dash.
+    found() { [784, 1175, 1568, 2349].forEach((f, i) => bell(f, 0.9, 0.08, i * 0.07)); tone(392, 0.4, 'triangle', 0.08, 784); },
+    levelup() { [392, 523, 659, 784, 1047, 1319, 1568].forEach((f, i) => { bell(f, 0.9, 0.08, i * 0.085); tone(f, 0.15, 'sawtooth', 0.03, null, i * 0.085); }); [523, 659, 784, 1047].forEach(f => tone(f, 1.6, 'triangle', 0.06, null, 0.62)); noise(1.6, 0.06, 4000, 0.6, 'highpass'); },
+    power() { [0, 1, 2, 3, 4, 5].forEach(i => tone(330 * Math.pow(1.19, i), 0.1, 'square', 0.035, 330 * Math.pow(1.19, i + 1), i * 0.05)); bell(1760, 0.8, 0.07, 0.3); },
+    warpup() { noise(1.1, 0.25, 300, 0, 'bandpass', 5000); tone(160, 0.9, 'sawtooth', 0.07, 1280); [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => bell(PENTA[i], 0.4, 0.045, 0.1 + i * 0.05)); },
+    word() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { bell(f, 0.7, 0.1, i * 0.09); tone(f / 2, 0.13, 'triangle', 0.08, null, i * 0.09); }); },
     // Building the Mars Base: a clunk as a part locks into place.
     clunk() { tone(160, 0.18, 'square', 0.08, 90); noise(0.12, 0.15, 900, 0.02, 'lowpass'); tone(620, 0.08, 'triangle', 0.05, null, 0.1); },
   };
 
   // ---------- Generated background music ----------
-  // Soft pad chords, a low bass note and sparkly plucks through an echo, scheduled ahead of time.
+  // Soft pad chords, picked notes, a bell tune, and a light beat in the livelier places, scheduled ahead of time.
   // Notes are MIDI numbers. Each mood loops a 4-chord progression, 2 bars per chord.
   const MOODS = {
     space: { bpm: 66, plucks: 0.3, chords: [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 55, 62]], scale: [72, 74, 76, 79, 81, 84, 86, 88] },
@@ -108,6 +142,8 @@
     camp: { bpm: 108, plucks: 0.55, chords: [[43, 50, 59, 62], [48, 55, 64, 67], [45, 52, 60, 64], [50, 57, 62, 66]], scale: [67, 71, 74, 76, 79, 83, 86] },
     marsbase: { bpm: 84, plucks: 0.42, chords: [[45, 52, 57, 64], [41, 48, 57, 60], [43, 50, 55, 62], [40, 47, 55, 59]], scale: [69, 72, 74, 76, 79, 81] },
     tour: { bpm: 120, plucks: 0.8, chords: [[48, 55, 60, 64], [53, 60, 65, 69], [55, 62, 67, 71], [48, 55, 64, 67]], scale: [72, 76, 79, 84, 88, 91] },
+    viewer: { bpm: 74, plucks: 0.42, chords: [[41, 48, 57, 64], [43, 50, 59, 66], [45, 52, 60, 67], [48, 55, 64, 71]], scale: [72, 74, 76, 79, 81, 83, 84, 88] },
+    dash: { bpm: 126, plucks: 0.62, chords: [[45, 52, 57, 60], [41, 48, 57, 60], [48, 55, 60, 64], [43, 50, 59, 62]], scale: [69, 72, 74, 76, 79, 81, 84, 86] },
     warp: { bpm: 132, plucks: 0.9, chords: [[48, 55, 60, 64], [50, 57, 62, 65], [52, 59, 64, 67], [53, 60, 65, 69]], scale: [72, 76, 79, 84, 88, 91] },
   };
   const midi = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -129,6 +165,9 @@
     echo.connect(fb); fb.connect(echo);
     echo.connect(wet); wet.connect(vol);
     vol.connect(master);
+    const hall = ac.createGain();
+    hall.gain.value = 0.3;
+    vol.connect(hall); hall.connect(room);
   }
 
   function padNote(m, t, dur, vol) {
@@ -151,33 +190,86 @@
     }
   }
 
-  function pluck(m, t, vol, type) {
+  // The tune of each mood: eight bars worked out once from the mood's own notes, so every place has a
+  // melody of its own that comes back (A A' B A'), instead of random notes.
+  const tunes = {};
+  function tuneOf(name) {
+    if (tunes[name]) return tunes[name];
+    const M = MOODS[name], sc = M.scale, rnd = SA.seeded(name.split('').reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0);
+    const phrase = start => {
+      const p = []; let n = start;
+      for (let i = 0; i < 32; i++) {
+        const strong = i % 8 === 0, beat = i % 2 === 0;
+        if (strong || (beat && rnd() < 0.2 + M.plucks * 0.55) || (!beat && rnd() < M.plucks * 0.22)) {
+          n = SA.clamp(n + (rnd() < 0.72 ? (rnd() < 0.5 ? -1 : 1) : (rnd() < 0.5 ? -2 : 2)), 0, sc.length - 1);
+          p.push([i, n]);
+        }
+      }
+      return p;
+    };
+    const a = phrase(Math.floor(sc.length / 2)), b = phrase(sc.length - 2);
+    const a2 = a.map(([k, n], i) => (i > a.length - 3 ? [k, Math.max(0, n - 1)] : [k, n]));
+    return (tunes[name] = [a, a2, b, a2]);
+  }
+  // Moods with a beat, and how strong it is; the rest float.
+  const GROOVE = { mars: 0.6, workshop: 0.8, neptune: 0.8, warp: 1, tour: 1, dash: 1, show: 0.9, camp: 0.8, play: 0.45, mercury: 0.45, belt: 0.4, saturn: 0.35, comet: 0.35, garden: 0.35, base: 0.3, marsbase: 0.35 };
+
+  function thump(t, v) {
     const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type || 'sine';
-    o.frequency.value = midi(m);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
-    o.connect(g); g.connect(musicBus);
-    o.start(t); o.stop(t + 1);
+    o.frequency.setValueAtTime(125, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 0.26);
+  }
+  function shaker(t, v, f, len) {
+    const n = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf; h.type = 'highpass'; h.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    n.connect(h); h.connect(g); g.connect(musicBus); n.start(t, Math.random()); n.stop(t + len + 0.02);
+  }
+  function bass(m, t, dur, v) {
+    const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.value = midi(m);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(620, t); f.frequency.exponentialRampToValueAtTime(180, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f); f.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.03);
+  }
+  // Soft picked chord notes running up and down under the tune, wandering from ear to ear.
+  function arp(m, t, v, pan) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = midi(m);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+    o.connect(g);
+    if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(musicBus); } else g.connect(musicBus);
+    o.start(t); o.stop(t + 0.45);
   }
 
   function scheduleMusic() {
     if (!ac || !mood || !musicOn) return;
-    const M = MOODS[mood];
-    const eighth = 60 / M.bpm / 2;
+    const M = MOODS[mood], eighth = 60 / M.bpm / 2, gr = GROOVE[mood] || 0, tune = tuneOf(mood);
     if (nextTime < ac.currentTime) nextTime = ac.currentTime + 0.05;
     while (nextTime < ac.currentTime + 0.3) {
-      const chord = M.chords[Math.floor(stepN / 16) % M.chords.length];
-      if (stepN % 16 === 0) {
-        chord.forEach(n => padNote(n, nextTime, eighth * 16, 0.022));
-        padNote(chord[0] - 12, nextTime, eighth * 16, 0.03);
+      const t = nextTime, bar16 = stepN % 16, loop = Math.floor(stepN / 128), chord = M.chords[Math.floor(stepN / 16) % M.chords.length];
+      // The parts come in one after another: pad, then picked notes, then beat and tune; every
+      // third time round the beat rests, so a long visit never sounds like a short loop.
+      const full = stepN >= 32, rest = loop % 3 === 2 && stepN % 128 < 32;
+      if (bar16 === 0) {
+        chord.forEach(n => padNote(n, t, eighth * 16, 0.021));
+        padNote(chord[0] - 12, t, eighth * 16, 0.03);
       }
-      if (stepN % 2 === 0 || mood === 'mars' || mood === 'warp') {
-        if (Math.random() < M.plucks) {
-          const pool = Math.random() < 0.5 ? M.scale : chord.map(n => n + 24);
-          pluck(SA.pick(pool), nextTime, mood === 'mars' ? 0.05 : 0.045, mood === 'mars' ? 'triangle' : 'sine');
-        }
+      if (stepN >= 16) {
+        const up = [0, 1, 2, 3, 2, 1, 3, 2][stepN % 8];
+        if (gr > 0.25 || stepN % 2 === 0) arp(chord[up] + 12, t, (gr > 0.25 ? 0.017 : 0.014) * (stepN % 4 === 0 ? 1.3 : 1), Math.sin(stepN * 0.4) * 0.6);
+      }
+      if (full && gr && !rest) {
+        if (bar16 % 8 === 0 || (gr > 0.7 && (bar16 === 6 || bar16 === 11))) thump(t, 0.13 * gr);
+        if (bar16 % 8 === 4) shaker(t, 0.05 * gr, 1800, 0.11);
+        shaker(t, (stepN % 2 ? 0.024 : 0.012) * gr, 7000, 0.05);
+        if ([0, 3, 6, 8, 11, 14].indexOf(bar16) >= 0) bass(chord[0] - (chord[0] > 45 ? 12 : 0), t, eighth * 1.6, 0.075 * gr);
+      }
+      if (full) {
+        const ph = tune[Math.floor(stepN / 32) % 4], hit = ph.find(q => q[0] === stepN % 32);
+        if (hit) bell(midi(M.scale[hit[1]]), 1.5, 0.036 + (hit[0] % 8 === 0 ? 0.012 : 0), t, 0.55, musicBus);
+        if (Math.random() < 0.02) bell(midi(SA.pick(M.scale) + 12), 1.8, 0.012, t, 0.3, musicBus);   // a far-off twinkle
       }
       nextTime += eighth;
       stepN++;
@@ -192,10 +284,22 @@
         ac = new (window.AudioContext || window.webkitAudioContext)();
         master = ac.createGain();
         master.gain.value = muted ? 0 : 0.6;
-        master.connect(ac.destination);
+        // A gentle limiter keeps big moments (fanfare, music and voice together) from crackling.
+        const lim = ac.createDynamicsCompressor();
+        lim.threshold.value = -14; lim.knee.value = 14; lim.ratio.value = 5; lim.attack.value = 0.004; lim.release.value = 0.2;
+        master.connect(lim); lim.connect(ac.destination);
         noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
         const data = noiseBuf.getChannelData(0);
         for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        // The "space hall": two seconds of fading, slightly dark noise used as the echo of a big room.
+        const len = Math.floor(ac.sampleRate * 2.1), ir = ac.createBuffer(2, len, ac.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ir.getChannelData(ch); let lp = 0;
+          for (let i = 0; i < len; i++) { const u = i / len; lp += ((Math.random() * 2 - 1) - lp) * (0.75 - u * 0.6); d[i] = lp * Math.pow(1 - u, 2.6); }
+        }
+        room = ac.createGain(); room.gain.value = 0.9;
+        const conv = ac.createConvolver(); conv.buffer = ir;
+        room.connect(conv); conv.connect(master);
         buildMusicBus();
         timer = setInterval(scheduleMusic, 80);
       } catch (e) { ac = null; }
@@ -210,6 +314,9 @@
       if (!ac || muted || !SFX[name]) return;
       try { SFX[name](); } catch (e) { /* ignore audio errors */ }
     },
+    // Star Dash: stars climb the scale as the combo grows; letters play the next note of a chord.
+    coin(n) { if (SA.native) SA.native.hapticFor('blip'); if (ac && !muted) try { bell(PENTA[Math.min(PENTA.length - 1, (n - 1) % 16)], 0.35, 0.07, 0, 0.7); } catch (e) { /* ignore */ } },
+    letter(n) { if (SA.native) SA.native.hapticFor('ding'); if (ac && !muted) try { const f = PENTA[Math.min(PENTA.length - 1, n)]; bell(f, 0.9, 0.12); bell(f * 1.5, 0.9, 0.06, 0.06); tone(f / 2, 0.2, 'triangle', 0.09); } catch (e) { /* ignore */ } },
     // Switch the background music mood ('space' | 'earth' | 'mars' | 'warp' | null).
     music(name) {
       if (name === mood) return;

@@ -250,7 +250,7 @@
     // ---------- Drawing ----------
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
-      SA.spaceBg(ctx, '#040a1c', '#0d1a3a');
+      SA.spaceBg(ctx, '#040a1c', '#0d1a3a', 'jade', 0.75);
       this.stars.draw(ctx, t, 0);
       const pl = this.planet;
 

@@ -704,7 +704,7 @@
     // ---------- Drawing ----------
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t, k = this.k;
-      SA.spaceBg(ctx, '#0a0b2e', '#2a1656');
+      SA.spaceBg(ctx, '#0a0b2e', '#2a1656', 'rose', 0.8);
       SA.nebula(ctx, t, [
         { x: 0.25, y: 0.2, r: 380, c: 'rgba(120,70,200,0.25)' },
         { x: 0.8, y: 0.35, r: 340, c: 'rgba(40,140,220,0.18)' },

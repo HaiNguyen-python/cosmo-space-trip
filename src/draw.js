@@ -713,6 +713,7 @@
       ctx.beginPath(); ctx.moveTo(x - ax * L, y - ay * L); ctx.lineTo(x + ax * L, y + ay * L); ctx.stroke();
       return;
     }
+    if (SA.drawGlobe && SA.drawGlobe(ctx, id, x, y, r, o)) return;   // a real 3D ball (gl.js); the rest is the fallback
     const big = r > 18;   // fine detail only where it can be seen
     if (AIR[id]) atmosphere(ctx, x, y, r, AIR[id][0], AIR[id][1], AIR[id][2]);
     if (id === 'saturn') saturnRings(ctx, x, y, r, 'back');
@@ -909,6 +910,7 @@
 
   // halo: how far the outer glow reaches (x r); smaller for the little card canvases.
   function drawSun(ctx, x, y, r, t, haloK) {
+    if (SA.drawSunGL && SA.drawSunGL(ctx, x, y, r, t, haloK)) return;
     const hk = haloK || 2.1;
     const halo = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * hk);
     halo.addColorStop(0, 'rgba(255,200,80,0.55)');

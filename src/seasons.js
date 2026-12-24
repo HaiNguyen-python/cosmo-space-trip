@@ -170,7 +170,7 @@
     // ---------- Drawing ----------
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
-      SA.spaceBg(ctx, '#05071d', '#141039');
+      SA.spaceBg(ctx, '#05071d', '#141039', 'ocean', 0.6);
       this.stars.draw(ctx, t, 0);
       const sun = this.sun;
 

@@ -51,7 +51,7 @@
         const d = x0 + (i * (x1 - x0)) / 7 - this.sun.x;
         const v = OFFSETS[id] * k;
         const prev = this.nodes && this.nodes.find(n => n.id === id);
-        return { id, d, x: this.sun.x + Math.sqrt(d * d - v * v), y: this.sun.y + v, r: SA.BODY[id].mapR, pop: prev ? prev.pop : 0,
+        return { id, d, x: this.sun.x + Math.sqrt(d * d - v * v), y: this.sun.y + v, r: SA.BODY[id].mapR * (id === 'jupiter' || id === 'saturn' ? 1.2 : id === 'mercury' || id === 'mars' ? 1.4 : 1.3) * Math.min(1, k * 1.02), pop: prev ? prev.pop : 0,
           spinT: prev ? prev.spinT : 0, spinV: prev ? prev.spinV : 0, react: prev ? prev.react : null, poke: prev ? prev.poke : 0 };
       });
       // Asteroid belt between Mars and Jupiter.
@@ -69,8 +69,7 @@
       }
     }
 
-    // The sky behind everything is drawn once per layout: deep gradient, a soft Milky Way band
-    // full of faint dust stars, and a tiny far-away spiral galaxy.
+    // A tiny far-away spiral galaxy, drawn once per layout (the sky itself is a painted backdrop, see gl.js).
     bakeBackdrop() {
       const W = SA.W, H = SA.H;
       // Baked a little sharper than 1:1 so the dust stars stay crisp on Retina screens.
@@ -79,34 +78,9 @@
       c.width = Math.round(W * k); c.height = Math.round(H * k);
       const g = c.getContext('2d');
       g.setTransform(k, 0, 0, k, 0, 0);
-      const sky = g.createLinearGradient(0, 0, W * 0.3, H);
-      sky.addColorStop(0, '#080b28');
-      sky.addColorStop(0.55, '#140f3c');
-      sky.addColorStop(1, '#22134a');
-      g.fillStyle = sky;
-      g.fillRect(0, 0, W, H);
-      const rnd = SA.seeded(404);
-      // Milky Way: a diagonal band of soft glows.
-      const bx0 = W * 0.2, by0 = H * 1.05, bx1 = W * 1.05, by1 = -H * 0.1;
-      for (let i = 0; i < 46; i++) {
-        const u = rnd(), off = (rnd() - 0.5) * H * 0.22;
-        const x = SA.lerp(bx0, bx1, u) + off * 0.6, y = SA.lerp(by0, by1, u) + off;
-        const r = 60 + rnd() * 120;
-        const gl = g.createRadialGradient(x, y, 0, x, y, r);
-        const tint = rnd();
-        gl.addColorStop(0, tint > 0.7 ? 'rgba(255,190,230,0.07)' : tint > 0.35 ? 'rgba(170,190,255,0.08)' : 'rgba(220,210,255,0.07)');
-        gl.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = gl;
-        g.fillRect(x - r, y - r, r * 2, r * 2);
-      }
-      for (let i = 0; i < 700; i++) {
-        const u = rnd(), off = (rnd() + rnd() + rnd() - 1.5) * H * 0.2;
-        const x = SA.lerp(bx0, bx1, u) + off * 0.6, y = SA.lerp(by0, by1, u) + off;
-        g.fillStyle = 'rgba(230,235,255,' + (0.15 + rnd() * 0.35) + ')';
-        g.fillRect(x, y, rnd() < 0.85 ? 1 : 1.6, rnd() < 0.85 ? 1 : 1.6);
-      }
+      g.clearRect(0, 0, W, H);
       // A little spiral galaxy far away (the way into the Galaxy Trip, once it opens).
-      const gx = W * 0.85, gy = H * 0.19;
+      const { x: gx, y: gy } = this.galaxyPos();
       g.save();
       g.translate(gx, gy);
       g.rotate(-0.5);
@@ -247,6 +221,8 @@
         else SA.ui.hint(SA.state.introSeen ? hi + ' Tap a planet to visit it!' : 'Tap a planet to visit it! 🪐', 5);
       }
       this.idleT = 0;
+      this.over = null;
+      this.rankT = 1.2;
       this.rocketWiggle = 0;
     }
 
@@ -327,7 +303,7 @@
 
     // Where the bonus missions sit on the map: Ceres in the asteroid belt, and the Sun's edge.
     ceresPos() {
-      const mid = (this.belt.r0 + this.belt.r1) / 2, dy = -SA.H * 0.3;
+      const mid = (this.belt.r0 + this.belt.r1) / 2, dy = -SA.H * (SA.H < 700 ? 0.23 : 0.3);   // lower on phones, clear of the buttons
       return { x: this.sun.x + Math.sqrt(Math.max(0, mid * mid - dy * dy)), y: this.sun.y + dy };
     }
     sunSpot() { return { x: this.sun.x + this.sun.r * 0.78, y: this.sun.y }; }
@@ -391,6 +367,14 @@
     moonPos(n, m, i) {
       const a = this.t * m.sp + i * 2.1;
       return { x: n.x + Math.cos(a) * n.r * m.o, y: n.y + Math.sin(a) * n.r * m.o * 0.38, front: Math.sin(a) > 0 };
+    }
+
+    // A mouse over a planet lifts it a little (computers only).
+    hover(x, y) {
+      const n = this.flight ? null : this.nodes.find(q => Math.hypot(x - q.x, y - q.y) < Math.max(q.r + 12, 34));
+      if (n && this.over !== n.id) SA.audio.play('hover');
+      this.over = n ? n.id : null;
+      return !!n;
     }
 
     onDown(x, y) {
@@ -645,6 +629,8 @@
           SA.ui.hint(this.lastIdle, 5);
         }
       }
+      // A new explorer rank is celebrated once the map is quiet.
+      if (this.rankT > 0 && !this.flight && !SA.ui.blocking() && !SA.transitioning && SA.state.introSeen) { this.rankT -= dt; if (this.rankT <= 0) { SA.checkRank(); SA.ui.updateHud(); } }
       this.plutoPop = Math.max(0, (this.plutoPop || 0) - dt * 1.5);
       // Fireworks for the Grand Tour.
       if (this.fireworkT > 0) {
@@ -663,6 +649,8 @@
       }
       for (const n of this.nodes) {
         n.pop = Math.max(0, n.pop - dt * 2.5);
+        n.lift = SA.lerp(n.lift || 0, this.over === n.id ? 1 : 0, Math.min(1, dt * 10));
+        if (n.lift < 0.01) n.lift = 0;
         // Spinning planets slow down gently.
         n.spinT += n.spinV * dt;
         n.spinV *= Math.pow(0.35, dt);
@@ -712,26 +700,32 @@
 
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
-      if (this.bg) ctx.drawImage(this.bg, 0, 0, W, H);
-      else SA.spaceBg(ctx, '#0a0d2c', '#1d1446');
+      SA.spaceBg(ctx, '#0a0d2c', '#1d1446', 'violet', 0.68);
       SA.nebula(ctx, t, NEBULA);
-      this.stars.draw(ctx, t, 0);
+      if (this.bg) ctx.drawImage(this.bg, 0, 0, W, H);
+      this.stars.draw(ctx, t, t * 1.5 + SA.look.x * 26);
       this.shooting.draw(ctx);
 
-      // Orbits: a faint glowing track with marching dashes; the next mission's orbit is golden.
+      // Orbits: a fine glowing track, with a bright trail that streams behind each planet as it travels.
       const next = SA.MISSIONS.find(id => SA.isUnlocked(id) && !SA.state.done[id]);
       ctx.save();
+      ctx.lineCap = 'round';
       for (const n of this.nodes) {
-        ctx.setLineDash([]);
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = n.id === next ? 'rgba(255,214,90,0.08)' : 'rgba(140,160,255,0.05)';
-        SA.circle(ctx, this.sun.x, this.sun.y, n.d);
-        ctx.stroke();
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 10]);
-        ctx.lineDashOffset = -t * (n.id === next ? 14 : 6);
-        ctx.strokeStyle = n.id === next ? 'rgba(255,224,120,0.45)' : 'rgba(160,180,255,0.2)';
-        ctx.stroke();
+        const gold = n.id === next, col = gold ? '#ffe078' : SA.BODY[n.id].color, a0 = Math.atan2(n.y - this.sun.y, n.x - this.sun.x);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = gold ? 'rgba(255,224,120,0.42)' : 'rgba(170,190,255,0.2)';
+        SA.circle(ctx, this.sun.x, this.sun.y, n.d); ctx.stroke();
+        for (let i = 0; i < 12; i++) {
+          const k = 1 - i / 12, seg = (gold ? 260 : 190) / n.d / 12;
+          ctx.strokeStyle = SA.rgba(col, k * k * (gold ? 0.75 : 0.5));
+          ctx.lineWidth = 1 + k * (gold ? 5 : 3.5);
+          ctx.beginPath(); ctx.arc(this.sun.x, this.sun.y, n.d, a0 + i * seg, a0 + (i + 1.05) * seg); ctx.stroke();
+        }
+        // The way to the next mission sparkles.
+        if (gold) for (let i = 0; i < 3; i++) {
+          const a = a0 + 0.9 - ((t * 0.16 + i / 3) % 1) * 1.8;
+          ctx.fillStyle = 'rgba(255,240,170,0.9)'; SA.starPath(ctx, this.sun.x + Math.cos(a) * n.d, this.sun.y + Math.sin(a) * n.d, 6, 0.3, 4, 0); ctx.fill();
+        }
       }
       ctx.restore();
 
@@ -1066,7 +1060,7 @@
       const done = SA.state.done[n.id];
       const open = b.playable && SA.isUnlocked(n.id);
       let x = n.x, y = n.y + Math.sin(t * 1.3 + n.d) * 3;
-      const sc = 1 + Math.sin(n.pop * Math.PI) * 0.3;
+      const sc = 1 + Math.sin(n.pop * Math.PI) * 0.3 + (n.lift || 0) * 0.14;
       // A swiped planet's trick: Mercury zooms a lap, Jupiter jiggles, Saturn bobs, Uranus rolls.
       let rot = 0, sx = 1, sy = 1;
       const rc = n.react;
