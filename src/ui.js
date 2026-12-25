@@ -19,33 +19,65 @@
   // so the buttons look the same on every phone, tablet and computer. Cosmo's own sentences
   // keep their emoji.
   const ICONS = {
-    '🗺': 'map', '🏠': 'base', '🔊': 'hear', '🚀': 'rocket', '🔭': 'telescope', '🔧': 'wrench', '🌱': 'sprout', '🐾': 'paw', '✨': 'stickers',
+    '🗺': 'map', '🏠': 'base', '🔊': 'hear', '🗣': 'hear', '🚀': 'rocket', '🔭': 'telescope', '🔧': 'wrench', '🌱': 'sprout', '🐾': 'paw', '✨': 'stickers',
     '💃': 'music', '🎵': 'music', '🎶': 'music', '🔍': 'zoom', '🔎': 'zoom', '🌙': 'moon', '☀': 'sun', '📍': 'pin', '🧠': 'quiz', '🎓': 'grad', '🏆': 'trophy',
     '📷': 'camera', '📸': 'camera', '💌': 'letter', '🔒': 'lock', '💡': 'bulb', '⭐': 'star', '🌟': 'star', '🌌': 'galaxy', '🎩': 'hat', '🎨': 'palette',
-    '📓': 'journal', '📔': 'journal', '📒': 'journal', '📖': 'album', '🎤': 'mic', '⚙': 'gear', '🪐': 'orbits', '🌍': 'globe', '🌎': 'globe', '🌏': 'globe',
+    '📓': 'journal', '📔': 'journal', '📒': 'journal', '📖': 'album', '🎤': 'mic', '🎙': 'mic', '⚙': 'gear', '🪐': 'orbits', '🌍': 'globe', '🌎': 'globe', '🌏': 'globe',
+    '🎖': 'medal', '🏅': 'medal', '🥇': 'medal', '📇': 'card', '🎴': 'card', '🔤': 'abc', '🔠': 'abc', '🪨': 'rock', '☄': 'comet', '🍂': 'leaf', '🍁': 'leaf',
+    '🛰': 'satellite', '🚁': 'drone', '📺': 'tv', '🏕': 'tent', '⛺': 'tent', '😂': 'laugh', '🤣': 'laugh', '🧸': 'teddy', '🔑': 'key', '📡': 'dish', '🏗': 'crane',
+    '🌊': 'wave', '🧊': 'ice', '😌': 'calm', '💾': 'save', '📂': 'folder', '📁': 'folder', '🗑': 'trash', '✅': 'check', '🌅': 'sunrise', '🚙': 'rover', '🎯': 'target',
+    '💨': 'wind', '💎': 'gem', '🍽': 'plate', '🌑': 'newmoon', '🧽': 'sponge', '🔬': 'microscope', '🌪': 'tornado', '✏': 'pencil', '🔄': 'refresh', '🌕': 'fullmoon',
+    '🤩': 'starface', '🧭': 'compass', '🐻': 'bear', '🏹': 'bow', '👸': 'crown', '👑': 'crown', '🦢': 'swan', '🦁': 'lion', '🦂': 'scorpion', '🐂': 'bull', '🐴': 'pegasus',
+    '⛵': 'boat', '🔥': 'flame',
   };
-  const ICON_RX = new RegExp('(' + Object.keys(ICONS).join('|') + ')\\uFE0F?', 'u');
-  const ICON_AT = 'button, .chip, .panel-kicker, .ribbon, h3, #titleProgress, .tray-head b, .rank-how i';
+  // Plain signs (full screen, plus, the music buttons) are drawn as crisp shapes in the text's
+  // own colour, because some devices show them as little coloured emoji squares. The ones marked
+  // solo are only swapped when they stand alone in a button ("Next ▶" keeps its arrow).
+  const SIGNS = {
+    '⛶': { d: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', line: 1 }, '➕': { d: 'M12 4.500v15M4.500 12h15', line: 1 }, '✖': { d: 'M6 6l12 12M18 6L6 18', line: 1 },
+    '⏮': { d: 'M5 5h3v14H5zM20 5v14L9.500 12z' }, '⏭': { d: 'M16 5h3v14h-3zM4 5v14l10.500-7z' }, '⏸': { d: 'M6 5h4.200v14H6zM13.800 5H18v14h-4.200z' }, '⏹': { d: 'M6 6h12v12H6z' },
+    '▶': { d: 'M7 4.500v15l12.500-7.500z', solo: 1 }, '◀': { d: 'M17 4.500v15L4.500 12z', solo: 1 },
+  };
+  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ICON_RX = new RegExp('(' + Object.keys(ICONS).concat(Object.keys(SIGNS)).map(esc).join('|') + ')\\uFE0F?', 'u');
+  const ICON_AT = 'button, .chip, .panel-kicker, .ribbon, h3, #titleProgress, .tray-head b, .rank-how i, .pc-mission, .pc-new, .pc-lock, .pc-critter, .pc-expert, .daily-burst';
   const ICON_NOT = '#talkText, canvas, .no-ic, .option span';
   function iconize(root) {
     if (!root || !root.ownerDocument || !ICON_RX.test(root.textContent || '')) return;
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), todo = [];
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const p = n.parentElement;
-      if (p && ICON_RX.test(n.nodeValue) && p.closest(ICON_AT) && !p.closest(ICON_NOT)) todo.push(n);
+      if (p && ICON_RX.test(n.nodeValue) && p.closest(ICON_AT) && !p.closest(ICON_NOT) && quizOk(p)) todo.push(n);
     }
     for (const n of todo) {
-      const frag = document.createDocumentFragment(), p0 = n.parentElement;
-      let rest = n.nodeValue, m;
+      const frag = document.createDocumentFragment(), p0 = n.parentElement, alone = n.nodeValue.trim().replace(/\uFE0F/g, '');
+      let rest = n.nodeValue, m, made = 0;
       while ((m = ICON_RX.exec(rest))) {
+        const sign = SIGNS[m[1]];
+        if (sign && sign.solo && alone !== m[1]) {   // an arrow inside words stays as it is
+          frag.appendChild(document.createTextNode(rest.slice(0, m.index + m[0].length)));
+          rest = rest.slice(m.index + m[0].length);
+          continue;
+        }
         if (m.index) frag.appendChild(document.createTextNode(rest.slice(0, m.index)));
-        const im = document.createElement('img');
-        // Sparkles mean "stars" everywhere except on the sticker button and its tray.
-        const name = m[1] === '✨' && !p0.closest('#btnStickers, .tray-head') ? 'star' : ICONS[m[1]];
-        im.className = 'ei'; im.alt = ''; im.draggable = false; im.src = 'art/ic-' + name + '.webp';
-        frag.appendChild(im);
+        if (sign) {
+          const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), pa = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('class', 'ei gi'); sv.setAttribute('aria-hidden', 'true');
+          pa.setAttribute('d', sign.d);
+          if (sign.line) { pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor'); pa.setAttribute('stroke-width', '3'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round'); }
+          else pa.setAttribute('fill', 'currentColor');
+          sv.appendChild(pa); frag.appendChild(sv);
+        } else {
+          const im = document.createElement('img');
+          // Sparkles mean "stars" everywhere except on the sticker button and its tray.
+          const name = m[1] === '✨' && !p0.closest('#btnStickers, .tray-head') ? 'star' : ICONS[m[1]];
+          im.className = 'ei'; im.alt = ''; im.draggable = false; im.src = 'art/ic-' + name + '.webp';
+          frag.appendChild(im);
+        }
+        made++;
         rest = rest.slice(m.index + m[0].length).replace(/^ /, '');
       }
+      if (!made) continue;
       if (rest) frag.appendChild(document.createTextNode(rest));
       const p = n.parentNode;
       if (frag.childNodes.length > 1) {
@@ -56,8 +88,20 @@
         p.replaceChild(w, n);
       } else p.replaceChild(frag, n);
       // A button that holds nothing but its picture shows it bigger.
-      if (p.childNodes.length === 1 && p.firstChild.className === 'ei') p.firstChild.classList.add('solo');
+      const only = p.childNodes.length === 1 && p.firstChild;
+      if (only && only.classList && only.classList.contains('ei')) only.classList.add('solo');
     }
+  }
+  // The little pictures on a quiz's answers are swapped only if every answer has one of the
+  // game's own pictures; otherwise all of them stay emoji, so one question never mixes two looks.
+  function quizOk(p) {
+    const box = p.closest('.options');
+    if (!box) return true;
+    return [...box.querySelectorAll('.option > i')].every(i => {
+      if (i.querySelector('.ei')) return true;
+      const t = i.textContent.trim().replace(/\uFE0F/g, '');
+      return !!ICONS[t];
+    });
   }
   function watchIcons() {
     for (const name of new Set(Object.values(ICONS))) { const im = new Image(); im.src = 'art/ic-' + name + '.webp'; }
@@ -736,7 +780,7 @@
       openPanel('<div class="panel-kicker">🎖️ Explorer rank</div>' +
         '<div class="rank-now">' + SA.rankBadge(rk.i, 116) + '<div><h2>' + rk.r.name + '</h2><div class="rank-bar big"><i style="width:' + Math.round(rk.k * 100) + '%"></i></div><p>' +
         (rk.next ? '<b>' + (rk.next.at - rk.p) + '</b> more points to become a <b>' + rk.next.name + '</b>!' : 'You reached the very top! 🏆') + '</p></div></div>' +
-        '<div class="rank-row">' + SA.RANKS.map((r, i) => '<span class="' + (i <= rk.i ? 'on' : '') + '">' + SA.rankBadge(i, 44) + '</span>').join('') + '</div>' +
+        '<div class="rank-row">' + SA.RANKS.map((r, i) => '<span class="' + (i <= rk.i ? 'on' : '') + '">' + SA.rankBadge(i, 54) + '</span>').join('') + '</div>' +
         '<ul class="rank-how">' + row('⭐', 'Mission stars', SA.totalStars(), 10) + row('📇', 'Fact cards', SA.cardCount(), 10) + row('🐾', 'Critters', SA.critters.count(), 10) +
         row('🎓', 'Expert badges', SA.expertCount(), 40) + row('📍', '3D discoveries', Object.keys(s.spots).length, 5) + row('🌌', 'Universe discoveries', Object.keys(s.cosmos.p).length + Object.keys(s.cosmos.v).length, 5) +
         row('🔤', 'Star Dash words', Object.keys(s.dash.words).length, 5) + '</ul>' +

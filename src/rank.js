@@ -20,14 +20,10 @@
     const next = RANKS[i + 1];
     return { i, p, r: RANKS[i], next, k: next ? (p - RANKS[i].at) / (next.at - RANKS[i].at) : 1 };
   };
-  // The badge: a shield with one chevron per rank (a star from the sixth rank on).
+  // The badge: a glossy shield in the rank's colour with one chevron per rank (a star from the
+  // sixth rank on). The eight pictures are made by scripts/cut-icons.py.
   SA.rankBadge = function (i, px) {
-    const r = RANKS[i], id = 'rk' + i + '-' + px, n = i < 5 ? i + 1 : i - 4;
-    let marks = '';
-    for (let k = 0; k < n && i < 5; k++) marks += '<path d="M20 ' + (42 - k * 7 + (n - 1) * 3.2) + 'l12 -7 12 7" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    if (i >= 5) marks = '<path d="M32 15l4.6 9.6 10.4 1.4-7.6 7.3 1.9 10.4L32 38.6l-9.3 5.1 1.9-10.4-7.6-7.3 10.4-1.4z" fill="#fff"/>' + (i > 5 ? '<path d="M18 50h28" stroke="#fff" stroke-width="3.4" stroke-linecap="round"' + (i === 6 ? ' stroke-dasharray="6 8"' : '') + '/>' : '');
-    return '<svg viewBox="0 0 64 64" width="' + px + '" height="' + px + '" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + r.c + '"/><stop offset="1" stop-color="' + r.d + '"/></linearGradient></defs>' +
-      '<path d="M32 3l24 8v20c0 15-10 25-24 30C18 56 8 46 8 31V11z" fill="url(#' + id + ')" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 8l19 6.300v9C40 20 24 20 13 23.300v-9z" fill="#fff" opacity=".28"/>' + marks + '</svg>';
+    return '<img class="rk" src="art/rank-' + i + '.webp" width="' + px + '" height="' + px + '" alt="" draggable="false">';
   };
   // Tells the child about a new rank, once, when the map is quiet.
   SA.checkRank = function () {

@@ -498,6 +498,13 @@ Goal: find anything that works badly, fix it, and make the science better for le
   3. Putting a tip away (`hideTalk`, scene exits, panels opened by the game) used to stop the voice; now the sentence being said is finished (`SA.voice.hush()`).
   Pressing Next still moves on at once: that is the player asking. Recorded clips were checked: nothing audible is trimmed off their ends.
 
+## Version 2.2.1 (2026-12-25): the rest of the icons, rank badges
+- Hai found the Explorer rank panel still looked "a bit AI": emoji for the medal, fact cards and Star Dash words, and flat drawn shields next to the new 3D icons.
+- **48 more picture icons** (three more Flow sheets: `magenta2`, `magenta3`, `green2`), 80 in all. A crawl of every scene and panel now finds no emoji left in buttons, chips, headings or lists that the game has a picture for; what is left is in the grown-ups pages (a warning sign, a few headings) and in Cosmo's sentences, on purpose.
+- **Rank badges** are pictures now (`art/rank-0.webp` to `rank-7.webp`): the blank 3D shield from the sheet, its face tinted in the rank's colour and the chevrons or star embossed on it by `scripts/cut-icons.py`, so the counts are exact. `SA.rankBadge` returns an `<img>`.
+- **Plain signs** (full screen, plus, close, the song's previous, pause and next, lone arrows) are drawn as small shapes in the text colour (`SIGNS` in ui.js): some devices showed them as coloured emoji squares.
+- **Quiz answers:** the little pictures are swapped only when every answer of that question has one of the game's pictures, so one question never mixes two looks.
+
 ## Known next steps
 - Recorded voice-over to replace the device TTS, for a warmer Cosmo voice.
 - The grown-up page is not read aloud (it's for adults); it could get a "share as text" option later, but only behind the gate and without any network use.
