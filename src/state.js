@@ -53,9 +53,11 @@
     familyShows: 0,  // family (two-team) quiz shows played
     camp: { days: 0, last: '', seen: false }, // Cosmo's Space Camp: days of camp done (not a streak) and the last day
     news10: false,   // ...and about the Moon Diary and the Seasons mission
+    news11: false,   // ...and about the Universe Trip
     moonSeen: {},    // Moon Diary: Moon shape 0-7 -> the day it was first seen on a real night (see sky-today.js)
     spots: {},       // Planet Explorer 3D: pins found ('earth0': 1)
     dash: { best: 0, trips: 0, words: {} }, // Star Dash: most stars in one trip, trips flown, words spelled
+    cosmos: { v: {}, p: {}, sorted: 0 }, // Universe Trip: steps seen (0-6), pins found ('3-1': 1), size games won
     rankSeen: null,  // the last explorer rank that was celebrated (rank.js)
     muted: false,
     music: true,
@@ -124,6 +126,10 @@
     s.camp = { days: SA.clamp(Math.floor(+cp.days) || 0, 0, 9999), last: typeof cp.last === 'string' ? cp.last : '', seen: !!cp.seen };
     if (!obj(s.spots)) s.spots = {};
     for (const k of Object.keys(s.spots)) { const m = /^([a-z]+)(\d)$/.exec(k); if (!m || !SA.SPOTS[m[1]] || !SA.SPOTS[m[1]][+m[2]]) delete s.spots[k]; }
+    const cz = obj(s.cosmos) ? s.cosmos : {};
+    s.cosmos = { v: obj(cz.v) ? cz.v : {}, p: obj(cz.p) ? cz.p : {}, sorted: SA.clamp(Math.floor(+cz.sorted) || 0, 0, 9999) };
+    for (const k of Object.keys(s.cosmos.v)) if (!/^[0-6]$/.test(k)) delete s.cosmos.v[k];
+    for (const k of Object.keys(s.cosmos.p)) if (!/^[0-6]-[0-3]$/.test(k)) delete s.cosmos.p[k];
     const ds = obj(s.dash) ? s.dash : {};
     s.dash = { best: SA.clamp(Math.floor(+ds.best) || 0, 0, 99999), trips: SA.clamp(Math.floor(+ds.trips) || 0, 0, 99999), words: obj(ds.words) ? ds.words : {} };
     if (typeof s.rankSeen !== 'number') s.rankSeen = null;

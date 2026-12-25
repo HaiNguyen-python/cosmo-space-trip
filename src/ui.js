@@ -13,6 +13,64 @@
   const graphemes = s => (segmenter ? Array.from(segmenter.segment(s), g => g.segment) : Array.from(s));
   let glyphs = [];
 
+  // ---------- Picture icons ----------
+  // Buttons, chips and panel headings are written with an emoji ("🗺️ Map"). Where the game has
+  // its own picture for it (art/ic-*.webp, same toy look as Cosmo) that picture is shown instead,
+  // so the buttons look the same on every phone, tablet and computer. Cosmo's own sentences
+  // keep their emoji.
+  const ICONS = {
+    '🗺': 'map', '🏠': 'base', '🔊': 'hear', '🚀': 'rocket', '🔭': 'telescope', '🔧': 'wrench', '🌱': 'sprout', '🐾': 'paw', '✨': 'stickers',
+    '💃': 'music', '🎵': 'music', '🎶': 'music', '🔍': 'zoom', '🔎': 'zoom', '🌙': 'moon', '☀': 'sun', '📍': 'pin', '🧠': 'quiz', '🎓': 'grad', '🏆': 'trophy',
+    '📷': 'camera', '📸': 'camera', '💌': 'letter', '🔒': 'lock', '💡': 'bulb', '⭐': 'star', '🌟': 'star', '🌌': 'galaxy', '🎩': 'hat', '🎨': 'palette',
+    '📓': 'journal', '📔': 'journal', '📒': 'journal', '📖': 'album', '🎤': 'mic', '⚙': 'gear', '🪐': 'orbits', '🌍': 'globe', '🌎': 'globe', '🌏': 'globe',
+  };
+  const ICON_RX = new RegExp('(' + Object.keys(ICONS).join('|') + ')\\uFE0F?', 'u');
+  const ICON_AT = 'button, .chip, .panel-kicker, .ribbon, h3, #titleProgress, .tray-head b, .rank-how i';
+  const ICON_NOT = '#talkText, canvas, .no-ic, .option span';
+  function iconize(root) {
+    if (!root || !root.ownerDocument || !ICON_RX.test(root.textContent || '')) return;
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), todo = [];
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const p = n.parentElement;
+      if (p && ICON_RX.test(n.nodeValue) && p.closest(ICON_AT) && !p.closest(ICON_NOT)) todo.push(n);
+    }
+    for (const n of todo) {
+      const frag = document.createDocumentFragment(), p0 = n.parentElement;
+      let rest = n.nodeValue, m;
+      while ((m = ICON_RX.exec(rest))) {
+        if (m.index) frag.appendChild(document.createTextNode(rest.slice(0, m.index)));
+        const im = document.createElement('img');
+        // Sparkles mean "stars" everywhere except on the sticker button and its tray.
+        const name = m[1] === '✨' && !p0.closest('#btnStickers, .tray-head') ? 'star' : ICONS[m[1]];
+        im.className = 'ei'; im.alt = ''; im.draggable = false; im.src = 'art/ic-' + name + '.webp';
+        frag.appendChild(im);
+        rest = rest.slice(m.index + m[0].length).replace(/^ /, '');
+      }
+      if (rest) frag.appendChild(document.createTextNode(rest));
+      const p = n.parentNode;
+      if (frag.childNodes.length > 1) {
+        // Picture and words stay together as one piece (many buttons and headings are flex rows).
+        const w = document.createElement('span');
+        w.className = 'et';
+        w.appendChild(frag);
+        p.replaceChild(w, n);
+      } else p.replaceChild(frag, n);
+      // A button that holds nothing but its picture shows it bigger.
+      if (p.childNodes.length === 1 && p.firstChild.className === 'ei') p.firstChild.classList.add('solo');
+    }
+  }
+  function watchIcons() {
+    for (const name of new Set(Object.values(ICONS))) { const im = new Image(); im.src = 'art/ic-' + name + '.webp'; }
+    iconize(stage);
+    new MutationObserver(list => {
+      for (const m of list) {
+        const el = m.type === 'characterData' ? m.target.parentElement : m.target;
+        if (!el || el.id === 'talkText' || (el.closest && el.closest('#talkText'))) continue;
+        iconize(el);
+      }
+    }).observe(stage, { childList: true, subtree: true, characterData: true });
+  }
+
   function showLine(text) {
     line = text == null ? '' : String(text);
     glyphs = graphemes(line);
@@ -44,11 +102,12 @@
     closeTalk();
   }
 
-  function closeTalk() {
+  // gently = true lets Cosmo finish the sentence he is saying (a tip put away by the game).
+  function closeTalk(gently) {
     talkEl.hidden = true;
     waitMode = false;
     hintLeft = 0;
-    SA.voice.stop();
+    if (gently) SA.voice.hush(); else SA.voice.stop();
     const r = resolveTalk;
     resolveTalk = null;
     if (r) r();
@@ -82,7 +141,7 @@
     overlay.classList.toggle('reward', !!reward);
     overlay.hidden = false;
     panelOpen = true;
-    SA.voice.stop();
+    SA.voice.cut();
   }
   function closePanel() {
     wardCanvas = null;
@@ -90,7 +149,7 @@
     overlay.hidden = true;
     panel.innerHTML = '';
     panelOpen = false;
-    SA.voice.stop();
+    SA.voice.cut();
   }
 
   SA.ui = {
@@ -133,7 +192,7 @@
         SA.ui.hideTalk();
         SA.go(SA.journal, {});
       });
-      for (const [btn, scene] of [['btnViewer', 'viewer'], ['btnDash', 'dash']]) $(btn).addEventListener('click', () => {
+      for (const [btn, scene] of [['btnViewer', 'viewer'], ['btnDash', 'dash'], ['btnCosmos', 'cosmos']]) $(btn).addEventListener('click', () => {
         if (mapBusy() || SA.ui.blocking()) return;
         SA.audio.play('pop');
         SA.ui.hideTalk();
@@ -166,6 +225,7 @@
       });
       SA.ui.updateHud();
       SA.ui.applyCalm();
+      watchIcons();
     },
 
     // The "Calm effects" setting also tones down CSS animations (sweeps, rays, iris wipe).
@@ -199,7 +259,7 @@
       hintLeft = secs || 0;
       showLine(text);
     },
-    hideTalk() { if (!waitMode) closeTalk(); },
+    hideTalk() { if (!waitMode) closeTalk(true); },
 
     // Short notice at the top. It is read aloud too (spoken can say it more clearly, e.g. "12 stars").
     toast(text, spoken) {
@@ -678,7 +738,8 @@
         (rk.next ? '<b>' + (rk.next.at - rk.p) + '</b> more points to become a <b>' + rk.next.name + '</b>!' : 'You reached the very top! 🏆') + '</p></div></div>' +
         '<div class="rank-row">' + SA.RANKS.map((r, i) => '<span class="' + (i <= rk.i ? 'on' : '') + '">' + SA.rankBadge(i, 44) + '</span>').join('') + '</div>' +
         '<ul class="rank-how">' + row('⭐', 'Mission stars', SA.totalStars(), 10) + row('📇', 'Fact cards', SA.cardCount(), 10) + row('🐾', 'Critters', SA.critters.count(), 10) +
-        row('🎓', 'Expert badges', SA.expertCount(), 40) + row('📍', '3D discoveries', Object.keys(s.spots).length, 5) + row('🔤', 'Star Dash words', Object.keys(s.dash.words).length, 5) + '</ul>' +
+        row('🎓', 'Expert badges', SA.expertCount(), 40) + row('📍', '3D discoveries', Object.keys(s.spots).length, 5) + row('🌌', 'Universe discoveries', Object.keys(s.cosmos.p).length + Object.keys(s.cosmos.v).length, 5) +
+        row('🔤', 'Star Dash words', Object.keys(s.dash.words).length, 5) + '</ul>' +
         '<div class="panel-actions"><button class="btn primary ok">Keep exploring!</button></div>', 'rank-panel');
       SA.voice.say('You are a ' + rk.r.name + '! ' + (rk.next ? (rk.next.at - rk.p) + ' more points to become a ' + rk.next.name + '!' : 'You reached the very top!'));
       panel.querySelector('.ok').onclick = () => { SA.audio.play('click'); closePanel(); };

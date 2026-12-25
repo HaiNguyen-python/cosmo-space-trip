@@ -186,6 +186,7 @@
     SA.base = new SA.BaseScene();
     SA.viewer = new SA.ViewerScene();
     SA.dash = new SA.DashScene();
+    SA.cosmos = new SA.CosmosScene();
     resize();
     SA.setScene(SA.title);
     if (SA.account) SA.account.afterLoad();

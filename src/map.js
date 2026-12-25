@@ -233,10 +233,10 @@
     // told once; someone who missed several hears one combined version, not a long stack.
     newsLines() {
       const st = SA.state, lines = [];
-      const base = !st.news2, sky = !st.news3, toys = !st.news4, v6 = !st.news6, v7 = !st.news7, v8 = !st.news8, v9 = !st.news9, v10 = !st.news10;
+      const base = !st.news2, sky = !st.news3, toys = !st.news4, v6 = !st.news6, v7 = !st.news7, v8 = !st.news8, v9 = !st.news9, v10 = !st.news10, v11 = !st.news11;
       const open = id => SA.isUnlocked(id) && !st.done[id];
       const and = list => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
-      if (base + sky + toys + v6 + v7 + v8 + v9 + v10 > 1) lines.push('Welcome back, explorer! Lots of new things arrived while you were away! 🎉');
+      if (base + sky + toys + v6 + v7 + v8 + v9 + v10 + v11 > 1) lines.push('Welcome back, explorer! Lots of new things arrived while you were away! 🎉');
       if (base) {
         lines.push('I built a Space Base! 🏠 Tap the 🏠 button to visit me at home and decorate it! And shy space critters hide in every mission now. Tap one when it peeks in! 🐾');
       }
@@ -283,6 +283,8 @@
       if (v10 && open('seasons')) fresh.push('seasons');
       // This round: the Moon Diary (in Today's Space Fact and the album). Short, and only once.
       if (v10 && st.done.earth) lines.push('New! A Moon Diary 🌙 Every day, tonight\'s real Moon shape goes into it. Find it in Today\'s Space Fact or your 📒 album. Can you collect all 8 shapes?');
+      // This round: the Universe Trip (the galaxy button at the top of the map).
+      if (v11) lines.push('You can take a Universe Trip now! 🌌 Tap the Universe button and zoom out from Earth, past the stars and the Milky Way, all the way to the whole Universe!');
       const name = k => SA.MISSION_NAMES[k].replace(/^\S+ /, '');
       if (fresh.length === 1 && fresh[0] === 'iss' && !lines.length) {
         // The only news: the space station now opens after Saturn, and this player is past Saturn.
@@ -292,12 +294,12 @@
       } else if (fresh.length) {
         lines.push('Bonus missions are waiting for you: ' + and(fresh.map(name)) + '! Look for the glowing spots on the map. ✨');
       }
-      if (base + sky + toys + v6 + v7 + v8 + v9 + v10 === 1 && lines.length) lines[0] = 'Guess what? ' + lines[0];
+      if (base + sky + toys + v6 + v7 + v8 + v9 + v10 + v11 === 1 && lines.length) lines[0] = 'Guess what? ' + lines[0];
       return lines;
     }
     markNews() {
       const st = SA.state;
-      st.news2 = st.news3 = st.news4 = st.news5 = st.news6 = st.news7 = st.news8 = st.news9 = st.news10 = true;
+      st.news2 = st.news3 = st.news4 = st.news5 = st.news6 = st.news7 = st.news8 = st.news9 = st.news10 = st.news11 = true;
       if (st.rocketBuild && !st.rocketShape) st.rocketShape = 'mine';   // told about it just now
       SA.save();
     }

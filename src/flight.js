@@ -20,6 +20,8 @@
       this.to = opts.to;
       this.expert = !!opts.expert && !!(SA.EXPERT && SA.EXPERT[opts.to]);
       this.t = 0;
+      this.p = 0;      // how far the trip is (seconds); it waits while Cosmo is still talking
+      this.held = 0;
       this.left = false;
       this.hinted = false;
       SA.ui.setScene('flight');
@@ -42,6 +44,9 @@
 
     update(dt) {
       this.t += dt;
+      // Cosmo finishes his fact before we land (a long one used to be cut off in the middle):
+      // the rocket keeps cruising until he is done, for 8 seconds at the very most.
+      if (this.p >= DUR * 0.7 && this.held < 8 && SA.voice.busy()) this.held += dt; else this.p += dt;
       const speed = this.speed();
       for (const s of this.streaks) {
         s.d += s.sp * dt * speed * (0.15 + s.d);
@@ -56,12 +61,12 @@
         this.hinted = true;
         SA.ui.hint((this.expert ? SA.EXPERT[this.to].flight : SA.FLIGHT_FACTS[this.to]) || 'Here we go! 🚀', 0);
       }
-      if (this.t >= DUR) this.arrive();
+      if (this.p >= DUR) this.arrive();
     }
 
     // Slow start, warp in the middle, brake at the end.
     speed() {
-      const k = this.t / DUR;
+      const k = this.p / DUR;
       return 0.4 + SA.easeInOut(Math.min(1, k * 3)) * 3 - SA.easeInOut(Math.max(0, (k - 0.75) * 4)) * 2.2;
     }
 
@@ -79,7 +84,7 @@
       bg.addColorStop(1, '#04051a');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
-      if (SA.sky3) { ctx.save(); const z = 1 + (t / DUR) * 0.35; ctx.translate(v.x, v.y); ctx.scale(z, z); ctx.translate(-v.x, -v.y); SA.sky3(ctx, 'ocean', t, 0.75); ctx.restore(); }
+      if (SA.sky3) { ctx.save(); const z = 1 + (this.p / DUR) * 0.35; ctx.translate(v.x, v.y); ctx.scale(z, z); ctx.translate(-v.x, -v.y); SA.sky3(ctx, 'ocean', t, 0.75); ctx.restore(); }
 
       // Warp streaks.
       const speed = this.speed();
@@ -111,7 +116,7 @@
       }
 
       // Destination growing in the distance, glowing in its own colour.
-      const k = SA.clamp(this.t / DUR, 0, 1);
+      const k = SA.clamp(this.p / DUR, 0, 1);
       const pr = 4 + Math.pow(k, 2.4) * H * 0.34;
       const col = (SA.BODY[this.to] && SA.BODY[this.to].color) || '#ffffff';
       const halo = ctx.createRadialGradient(v.x, v.y, pr * 0.5, v.x, v.y, pr * 2.6 + 30);

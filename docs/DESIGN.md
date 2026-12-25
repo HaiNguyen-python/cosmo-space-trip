@@ -488,6 +488,16 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - **Close-up:** `SA.drawCosmoFace` fills the speech bubble's picture and the hat buttons; rocket windows and cockpits show his face (`bust`).
 - New app icons, launch screen and social preview (`scripts/make-icons.py`).
 
+## Version 2.2 (2026-12-25): Universe Trip, picture icons, voice never cut off
+- **Universe Trip** (`src/cosmos.js`, the Universe button on the map, open from the start). Seven steps, each `R` = 9 times bigger than the one before: Earth, Solar System, Star Neighbours, Milky Way, Local Group, Laniakea, The Universe. `frames()` places the two pictures that are in view while zooming; the step before always shrinks into its "You are here" spot (`home`). 22 pins, one fact each; a light line per step ("Light needs about 100,000 years to cross our galaxy"). After all seven: a sorting game (five pictures, smallest to biggest) and a three-question quiz. Saved in `state.cosmos` ({ v: steps seen, p: pins, sorted }). Counts for the explorer rank. Zoom: the two buttons, the ladder on the right, mouse wheel, arrow keys.
+  - Facts were kept simple and safe: 8 billion people; Moon about 3 days by rocket; ISS 90 minutes; a million Earths fit in the Sun; Alpha Centauri just over 4 light-years; TRAPPIST-1 has seven planets; Milky Way more than 100 billion stars and 100,000 light-years across; Andromeda 2.5 million light-years; Local Group more than 50 galaxies; Virgo Cluster more than 1,000; Laniakea about 100,000 galaxies and 500 million light-years; the Universe about 13.8 billion years old.
+- **Picture icons** (`art/ic-*.webp`, 32 icons, made with Google Flow in Cosmo's toy look, cut out by `scripts/cut-icons.py`). The map tiles use them directly. Everywhere else `iconize()` in ui.js swaps a known emoji in buttons, chips, panel headings and the rank list for its picture (a MutationObserver keeps doing so for text set later), so the code can still write "🗺️ Map". Cosmo's own sentences keep their emoji. Emoji with no picture stay as they are.
+- **Voice** (audio.js): three ways a line used to be cut off are gone.
+  1. The flight to a planet lasted 4.2 s whatever Cosmo was saying; now the rocket cruises until his fact is finished (8 s extra at most).
+  2. A tap in the game (a jump, a pin) used to stop the line at once when the game said something new. Now only a tap on a button or panel does that; a line brought by play waits until the sentence is finished ("soft" stop).
+  3. Putting a tip away (`hideTalk`, scene exits, panels opened by the game) used to stop the voice; now the sentence being said is finished (`SA.voice.hush()`).
+  Pressing Next still moves on at once: that is the player asking. Recorded clips were checked: nothing audible is trimmed off their ends.
+
 ## Known next steps
 - Recorded voice-over to replace the device TTS, for a warmer Cosmo voice.
 - The grown-up page is not read aloud (it's for adults); it could get a "share as text" option later, but only behind the gate and without any network use.

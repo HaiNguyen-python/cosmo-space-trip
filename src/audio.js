@@ -560,6 +560,7 @@
           src.start(0, part.start, part.dur);
         });
         if (recToken !== token) return;
+        if (soft) break;   // asked to stop: the sentence is finished, the rest is not said
         // A short breath between sentences, a little longer after a question or an exclamation.
         if (i < list.length - 1) await new Promise(r => setTimeout(r, /[?!]["')\]]*$/.test(parts[i]) ? 320 : 240));
       }
@@ -608,6 +609,14 @@
       first.onstart = () => { if (current === lastU) SA.voice.speaking = true; };
       lastU.onend = () => { if (current === lastU) { SA.voice.speaking = false; lineDone(); } };
       us.forEach(u => {
+        // Asked to stop: this sentence is finished, the ones still waiting are dropped.
+        if (u !== lastU) u.onend = () => {
+          if (current !== lastU || !soft) return;
+          current = null;
+          try { synth.cancel(); } catch (e) { /* ignore */ }
+          SA.voice.speaking = false;
+          lineDone();
+        };
         u.onerror = e => {
           if (current !== lastU) return;
           SA.voice.speaking = false;
@@ -640,10 +649,20 @@
   // the old line is no longer wanted. If several lines wait, only the newest is kept, and a line
   // that waited too long is dropped (it would no longer match what is on screen).
   // Timed lines (the song, the workout count) pass { now: true } and always start on time.
-  let lastGesture = -1e9, pending = null, lineOn = false;
+  //
+  // Two kinds of taps are told apart. A tap on a button or a panel (Next, Read to me, an answer,
+  // a planet's card) asks for something new, so the old line stops at once. A tap in the game
+  // itself (a jump, a pin, a drag) is just play: a line it brings waits until the sentence being
+  // said is finished ("soft" stop), so Cosmo is never cut off in the middle of a word. The same
+  // soft stop is used when a tip is put away or the scene changes by itself.
+  let lastGesture = -1e9, lastUi = -1e9, pending = null, lineOn = false, lineAt = 0, soft = false;
   const nowMs = () => (window.performance && performance.now ? performance.now() : Date.now());
   ['pointerdown', 'touchstart', 'keydown'].forEach(type =>
-    window.addEventListener(type, () => { lastGesture = nowMs(); }, { capture: true, passive: true }));
+    window.addEventListener(type, e => {
+      lastGesture = nowMs();
+      const el = e.target;
+      if (el && el.closest && el.closest('button, a, input, select, label, #panel, #cosmoTalk')) lastUi = lastGesture;
+    }, { capture: true, passive: true }));
   function lineDone() {
     if (!lineOn) return;
     lineOn = false;
@@ -658,6 +677,8 @@
     if (!clean) return;
     stopClips();
     lineOn = true;
+    lineAt = nowMs();
+    soft = false;
     const ac = SA.audio.context();
     if (ac && ac.state !== 'running' && ac.state !== 'closed') quietly(ac.resume());
     if (rec && ac) {
@@ -689,15 +710,31 @@
     say(text, opts) {
       if (!SA.state.voice) return;
       if (!speakable(text)) return;
-      const byPlayer = nowMs() - lastGesture < 1200;
-      if (lineOn && !byPlayer && !(opts && opts.now)) { pending = { text, at: nowMs() }; return; }
+      const at = nowMs(), asked = at - lastUi < 1200;
+      if (lineOn && !asked && !(opts && opts.now)) {
+        pending = { text, at };
+        if (at - lastGesture < 1200) soft = true;   // brought by play: after this sentence
+        return;
+      }
       pending = null;
+      lastUi = -1e9;   // one tap asks for one line: what follows by itself waits its turn
       startLine(text);
     },
+    // True while a line is being said (or is just about to start).
+    busy: () => lineOn && (SA.voice.speaking || nowMs() - lineAt < 1500),
+    // Stop gently: the sentence being said is finished, the rest of the line and any waiting
+    // line are dropped. Used when a tip is put away or a scene ends by itself.
+    hush() {
+      pending = null;
+      if (lineOn) soft = true;
+    },
+    // A panel opening or closing: at once if the player tapped for it, gently if the game did it.
+    cut() { if (nowMs() - lastGesture < 1200) SA.voice.stop(); else SA.voice.hush(); },
     stop() {
       SA.voice.speaking = false;
       pending = null;
       lineOn = false;
+      soft = false;
       stopClips();
       current = null;
       try { if (synth) synth.cancel(); } catch (e) { /* ignore */ }

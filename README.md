@@ -15,6 +15,7 @@ Built for iPad first (it works on iPhone too), in landscape, English only. No ad
 - **Cosmo's Stage:** the *Mission Control* quiz show (alone, or as a family in two teams), **Space Camp** (a 3-minute daily astronaut routine), and two sing-alongs, the *Planet Song* and the *Moon Song*.
 - **Star Dash:** steer the rocket, scoop up stars and catch letters to spell 18 space words (a bump only ends the combo).
 - **Planet Explorer 3D:** turn 12 worlds with a finger, see their night side and tap 40 pins to learn what is there.
+- **Universe Trip:** zoom out from Earth in seven steps (Solar System, star neighbours, Milky Way, Local Group, Laniakea, the whole Universe). Every step shows "You are here", has pins with one fact each and a line about how long light needs. Then a sorting game (smallest to biggest) and a short quiz.
 - **Explorer ranks:** everything a child does fills one bar, from Space Cadet to Cosmic Legend.
 - **Toys:** a Mars Base builder, a Rocket Workshop, a gravity Playground, the Night Sky telescope (11 real constellations), a Space Journal with a real "Tonight's Moon" page, a greenhouse, and a **Moon Diary** that collects the 8 Moon shapes as the child sees them on real nights (no streaks: every shape comes back next month).
 - **Cosmo's world:** a Space Base to decorate with stickers, 16 shy critters to find, a wardrobe of hats and rocket paints, and postcards from Cosmo's family.

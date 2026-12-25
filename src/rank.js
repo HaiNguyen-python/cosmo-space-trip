@@ -10,7 +10,8 @@
   SA.points = function () {
     const s = SA.state;
     return SA.totalStars() * 10 + SA.cardCount() * 10 + SA.critters.count() * 10 + SA.expertCount() * 40 +
-      Object.keys(s.spots).length * 5 + Math.min(100, Object.keys(s.dash.words).length * 5) + Math.min(100, s.dash.trips * 10);
+      Object.keys(s.spots).length * 5 + Object.keys(s.cosmos.p).length * 5 + Object.keys(s.cosmos.v).length * 5 + (s.cosmos.sorted ? 25 : 0) +
+      Math.min(100, Object.keys(s.dash.words).length * 5) + Math.min(100, s.dash.trips * 10);
   };
   SA.rank = function () {
     const p = SA.points();
