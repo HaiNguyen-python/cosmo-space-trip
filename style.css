@@ -1003,3 +1003,7 @@ button.tile:active { transform: translateY(3px) scale(0.95); box-shadow: inset 0
   .rank-now svg { width: 70px; height: 70px; } .rank-now h2 { font-size: 22px; } .rank-row { margin: 8px 0; padding: 5px 10px; } .rank-row svg { width: 28px; height: 28px; }
   .rank-how { grid-template-columns: repeat(3, 1fr); } .rank-how li { font-size: 12px; padding: 5px 8px; } .rank-how small { display: none; }
 }
+
+/* Cosmo's face looks out beside his speech bubble. */
+#cosmoAvatar { width: 128px; height: 128px; margin-right: -4px; margin-left: -6px; }
+@media (max-height: 500px) { #cosmoAvatar { width: 92px; height: 92px; } }

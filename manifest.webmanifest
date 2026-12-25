@@ -1,7 +1,7 @@
 {
   "name": "Cosmo's Space Trip",
   "short_name": "Cosmo",
-  "description": "Explore the Solar System with Cosmo the friendly alien. A space learning game for kids aged 6 to 9.",
+  "description": "Explore the Solar System with Cosmo the young astronaut. A space learning game for kids aged 6 to 9.",
   "id": "/",
   "start_url": "./",
   "scope": "./",

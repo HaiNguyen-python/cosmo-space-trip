@@ -659,7 +659,7 @@
   // Musings when the map has been quiet for a while (never more than one at a time).
   SA.COSMO_IDLE = [
     'I wonder if Saturn\'s rings are crunchy... 🤔',
-    'Do you think there are aliens on other planets? I\'m one, so... yes! 👽',
+    'Do you think there are aliens on other planets? Nobody has found any yet, but scientists keep looking! 👽',
     'My antenna is tingling. I think a comet is coming! ☄️',
     'If I lived on Jupiter, my birthday would come only once every 12 years! 🎂',
     'I miss my critter friends. Want to visit my space base? Tap the 🏠 button!',

@@ -1,4 +1,5 @@
-// Postcards from home: a gentle story thread about Cosmo's family on Planet Zoop (a pretend planet,
+// Postcards from home: a gentle story thread about Cosmo's family, astronauts like him, who live on
+// Planet Zoop (a pretend planet,
 // far, far away). As the child explores, five space postcards arrive at the radar dish of Cosmo's
 // Space Base. Each one is a short cutscene: a message capsule zooms in, a hologram of a family
 // member says hello, and the child picks a fact card for Cosmo to tell them about in his reply
@@ -13,9 +14,9 @@
 
   // The family, in Cosmo's shape and their own colours.
   const FAMILY = {
-    dot: { name: 'Dot', s: 0.78, o: { hat: 'none', bow: '#8f5bff', skin: { hi: '#ffe0f0', mid: '#ff9fd0', lo: '#e06aa8', line: '#b8467e', limbHi: '#ff9fd0', limbLo: '#e06aa8', belly: 'rgba(255,240,248,0.75)', rim: 'rgba(255,220,240,0.55)', stalk: '#b8467e', freckle: 'rgba(184,70,126,0.35)' } } },
-    grandma: { name: 'Grandma Zola', s: 1, o: { hat: 'beanie', glasses: true, skin: { hi: '#efe6ff', mid: '#b9a2f0', lo: '#8a70d0', line: '#6b4fb0', limbHi: '#b9a2f0', limbLo: '#8a70d0', belly: 'rgba(245,240,255,0.75)', rim: 'rgba(235,225,255,0.55)', stalk: '#6b4fb0', freckle: 'rgba(107,79,176,0.35)' } } },
-    papa: { name: 'Papa Ziggy', s: 1.08, o: { hat: 'none', tache: '#2f5f9a', skin: { hi: '#d8ecff', mid: '#7fb8f0', lo: '#4f88d0', line: '#2f5f9a', limbHi: '#7fb8f0', limbLo: '#4f88d0', belly: 'rgba(235,245,255,0.75)', rim: 'rgba(220,235,255,0.55)', stalk: '#2f5f9a', freckle: 'rgba(47,95,154,0.35)' } } },
+    dot: { name: 'Dot', s: 0.78, o: { who: 'dot', hat: 'none', bow: '#8f5bff', skin: { hi: '#ffe0f0', mid: '#ff9fd0', lo: '#e06aa8', line: '#b8467e', limbHi: '#ff9fd0', limbLo: '#e06aa8', belly: 'rgba(255,240,248,0.75)', rim: 'rgba(255,220,240,0.55)', stalk: '#b8467e', freckle: 'rgba(184,70,126,0.35)' } } },
+    grandma: { name: 'Grandma Zola', s: 1, o: { who: 'grandma', hat: 'beanie', glasses: true, skin: { hi: '#efe6ff', mid: '#b9a2f0', lo: '#8a70d0', line: '#6b4fb0', limbHi: '#b9a2f0', limbLo: '#8a70d0', belly: 'rgba(245,240,255,0.75)', rim: 'rgba(235,225,255,0.55)', stalk: '#6b4fb0', freckle: 'rgba(107,79,176,0.35)' } } },
+    papa: { name: 'Papa Ziggy', s: 1.08, o: { who: 'papa', hat: 'none', tache: '#2f5f9a', skin: { hi: '#d8ecff', mid: '#7fb8f0', lo: '#4f88d0', line: '#2f5f9a', limbHi: '#7fb8f0', limbLo: '#4f88d0', belly: 'rgba(235,245,255,0.75)', rim: 'rgba(220,235,255,0.55)', stalk: '#2f5f9a', freckle: 'rgba(47,95,154,0.35)' } } },
   };
   const WUZZLE = { id: 'wuzzle', name: 'Wuzzle', color: '#ffb86b', eyes: 2, feature: 'ears' };
 

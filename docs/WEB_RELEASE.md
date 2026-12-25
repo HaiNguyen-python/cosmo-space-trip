@@ -61,7 +61,7 @@ claiming the subdomain on GitHub.
 ### 4. Link it from HaiEduTech
 Add a button or card on haiedutech.com pointing to `https://space.haiedutech.com/`. Suggested text:
 > 🚀 **Cosmo's Space Trip**: a free space game for kids aged 6 to 9. Fly to all 8 planets with Cosmo
-> the alien, earn stars and collect fact cards. No ads, no sign-up.
+> the astronaut, earn stars and collect fact cards. No ads, no sign-up.
 
 Links shared on social media show `web/og.jpg` (1200×630) as the preview picture.
 

@@ -1,4 +1,4 @@
-// Character and world drawing: Cosmo the alien, the rocket, and every body of the Solar System.
+// Character and world drawing: Cosmo the young astronaut, the rocket, and every body of the Solar System.
 (function (SA) {
   const TAU = Math.PI * 2;
 
@@ -29,8 +29,8 @@
 
   // Hats from Cosmo's Wardrobe, drawn in Cosmo's own coordinates (body top is y = -38).
   // Pointy hats carry Cosmo's star on their tip instead of the antenna.
-  const HAT_TOP = { none: -80, party: -96, helmet: -80, cap: -76, crown: -80, wizard: -120, halo: -80, beanie: -82, grad: -72 };
-  SA.hatTop = hat => HAT_TOP[hat] || -80;
+  const HAT_TOP = { none: -124, party: -148, helmet: -132, cap: -130, crown: -122, wizard: -146, halo: -124, trophy: -124, beanie: -146, grad: -120 };
+  SA.hatTop = hat => HAT_TOP[hat] || -124;
 
   function ringHalf(ctx, front) {
     ctx.save();
@@ -217,8 +217,139 @@
   // Cosmo's family (story.js) share his shape in their own colours: o.skin.
   const COSMO_SKIN = { hi: '#b6f7de', mid: '#62d6ad', lo: '#36a982', line: '#2b8569', limbHi: '#5ad3aa', limbLo: '#3aa883', belly: 'rgba(225,255,243,0.75)', rim: 'rgba(200,255,240,0.55)', stalk: '#2f8d72' };
   SA.COSMO_SKIN = COSMO_SKIN;
+  // ---------- Cosmo in 3D art ----------
+  // Cosmo is a young astronaut in a white and blue suit. Pictures made with Google Flow and cut out
+  // by scripts/cut-cosmo.py. All of his poses line up to the pixel, so switching between them reads
+  // as blinking, talking, waving and cheering. The older drawn figure further down is only used if
+  // the pictures cannot be loaded.
+  const PICS = {};
+  function pic(name) {
+    let p = PICS[name];
+    if (!p) {
+      p = PICS[name] = { ok: false, bad: false, lv: [] };
+      const im = new Image();
+      im.onerror = () => { p.bad = true; };
+      im.onload = () => {
+        // Smaller copies, each half the size: a tiny Cosmo stays smooth instead of shimmering.
+        p.w = im.naturalWidth; p.h = im.naturalHeight; p.lv = [im];
+        let a = im;
+        for (let w = p.w, h = p.h; w > 90; ) {
+          w = Math.ceil(w / 2); h = Math.ceil(h / 2);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, w, h);
+          p.lv.push(c); a = c;
+        }
+        p.ok = true;
+      };
+      im.src = 'art/' + name + '.webp';
+    }
+    return p;
+  }
+  function put(ctx, p, x, y, w, h) {
+    const M = ctx.getTransform(), want = w * Math.hypot(M.a, M.b);
+    let i = 0;
+    while (i + 1 < p.lv.length && p.lv[i + 1].width >= want) i++;
+    ctx.drawImage(p.lv[i], x, y, w, h);
+  }
+  ['idle', 'blink', 'talk', 'wave', 'joy', 'wow'].forEach(n => pic('cosmo-' + n));
+  setTimeout(() => ['dot', 'grandma', 'papa'].map(n => 'cosmo-' + n).concat(['party', 'cap', 'crown', 'wizard', 'trophy', 'beanie', 'grad'].map(n => 'hat-' + n)).forEach(pic), 1500);
+
+  // In the pictures (520 x 680): middle of the head, top of the hair, chin, soles, the centre of the
+  // head (for close-ups) and the star on his chest.
+  const CP = { w: 520, h: 680, cx: 238, top: 19, chin: 274, feet: 664, mid: 152, star: [241.6, 345.6], k: 0.242 };
+  // Hats on the picture: width, middle, and where their lower edge sits (picture pixels).
+  const HAT_AT = {
+    party: [150, 238, 84], cap: [262, 238, 140], crown: [222, 238, 112],
+    wizard: [344, 244, 140], trophy: [332, 238, 138], beanie: [264, 238, 150], grad: [300, 248, 106],
+  };
+  // The space helmet is a glass bubble drawn round his head, resting on the suit's neck ring.
+  const BUBBLE = { y: 138, rx: 192, ry: 168 };
+  // Returns false only if the pictures could not be loaded (then the simple drawn figure shows).
+  // While they are still loading nothing is drawn, so there is no flash of another look.
+  function cosmoArt(ctx, x, y, s, o) {
+    const t = o.t || 0, fam = o.who, base = pic('cosmo-idle'), fp = fam ? pic('cosmo-' + fam) : null;
+    if (SA.drawnCosmo || base.bad || (fp && fp.bad)) return false;
+    if (!base.ok || (fp && !fp.ok)) return true;
+    const hat = fam ? 'none' : o.hat || (SA.state && SA.state.hat) || 'none';
+    const joy = o.mood === 'joy', calm = SA.calm && SA.calm();
+    const bob = o.noBob ? 0 : Math.sin(t * 2.2) * 4;
+    let sq = o.squash || 0;
+    if (!o.noBob) sq += -Math.cos(t * 2.2) * 0.022;
+    sq = SA.clamp(sq, -0.25, 0.25);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    // In a rocket window or a cockpit only the head and shoulders show, big enough to see his face.
+    const bust = !fam && (s < 0.3 || o.bust);
+    ctx.translate(x, y + bob * s);
+    ctx.scale(s, s);
+    if (!bust) { ctx.translate(0, 44); ctx.scale(1 + sq, 1 - sq); }
+    if (fam) {
+      const h = fam === 'dot' ? 132 : fam === 'grandma' ? 152 : 166, w = h * fp.w / fp.h;
+      ctx.rotate(Math.sin(t * (joy ? 9 : 1.7)) * (joy ? 0.05 : 0.015));
+      put(ctx, fp, -w * (fam === 'papa' ? 0.56 : 0.5), -h + (joy && !calm ? -Math.abs(Math.sin(t * 7)) * 8 : 0), w, h);
+      ctx.restore();
+      return true;
+    }
+    // Which picture: mood first, then a wave, then talking (the mouth opens and closes) and blinks.
+    const bt = t % 3.8, cyc = Math.floor(t / 3.8), blink = bt < 0.13 || (cyc % 3 === 1 && bt > 0.26 && bt < 0.38);
+    const mouth = o.talk && Math.sin(t * 15) + Math.sin(t * 9.3) * 0.6 > -0.15;
+    let n = joy ? 'joy' : o.mood === 'wow' ? 'wow' : o.wave ? 'wave' : mouth ? 'talk' : o.sleep || blink ? 'blink' : 'idle';
+    if (!pic('cosmo-' + n).ok) n = 'idle';
+    const k = o.bust ? 0.42 : bust ? 0.34 : CP.k;
+    if (!bust) ctx.rotate(joy && !calm ? Math.sin(t * 9) * 0.045 : o.wave ? Math.sin(t * 5) * 0.03 : Math.sin(t * 1.3) * 0.012);
+    ctx.scale(k, k);
+    ctx.translate(-CP.cx, bust ? -CP.mid - (o.bust ? 0 : 30) : -CP.feet);   // small windows centre on the face
+    if (bust) { ctx.beginPath(); ctx.rect(-80, -260, CP.w + 160, 260 + BUST_CUT); ctx.clip(); }
+    const H = HAT_AT[hat] ? pic('hat-' + hat) : null, at = H && H.ok ? HAT_AT[hat] : null;
+    if (hat === 'halo') halo(ctx, false);
+    put(ctx, pic('cosmo-' + n), 0, 0, CP.w, CP.h);
+    // The star on his chest glows softly, and now and then a little flare crosses it.
+    const sx = CP.star[0], sy = CP.star[1], tw = 0.6 + 0.4 * Math.sin(t * 3.1), g = ctx.createRadialGradient(sx, sy, 4, sx, sy, 64);
+    g.addColorStop(0, 'rgba(255,240,170,' + 0.24 * tw + ')'); g.addColorStop(0.45, 'rgba(255,205,90,' + 0.1 * tw + ')'); g.addColorStop(1, 'rgba(255,190,80,0)');
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = g; ctx.fillRect(sx - 64, sy - 64, 128, 128);
+    const f = Math.pow(Math.max(0, Math.sin(t * 1.9)), 6);
+    if (f > 0.02 && n !== 'wow') { ctx.fillStyle = 'rgba(255,255,235,' + 0.8 * f + ')'; SA.starPath(ctx, sx, sy, 58 * f, 0.07, 4, 0); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over';
+    if (at) { const w = at[0], h = w * H.h / H.w; put(ctx, H, at[1] - w / 2, at[2] - h, w, h); }
+    if (hat === 'helmet') {
+      const gx = CP.cx, gy = BUBBLE.y, rx = BUBBLE.rx, ry = BUBBLE.ry, gl = ctx.createRadialGradient(gx - 40, gy - 50, 40, gx, gy, rx);
+      gl.addColorStop(0, 'rgba(190,235,255,0.03)'); gl.addColorStop(0.8, 'rgba(150,215,255,0.1)'); gl.addColorStop(1, 'rgba(190,240,255,0.5)');
+      ctx.fillStyle = gl; SA.ellipse(ctx, gx, gy, rx, ry); ctx.fill();
+      ctx.strokeStyle = 'rgba(225,248,255,0.9)'; ctx.lineWidth = 5; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineCap = 'round'; ctx.lineWidth = 13;
+      ctx.beginPath(); ctx.ellipse(gx, gy, rx * 0.86, ry * 0.85, 0, Math.PI * 1.1, Math.PI * 1.34); ctx.stroke();
+      ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(gx, gy, rx * 0.86, ry * 0.85, 0, Math.PI * 1.39, Math.PI * 1.44); ctx.stroke();
+    }
+    if (hat === 'halo') halo(ctx, true);
+    ctx.restore();
+    return true;
+  }
+  // Close-ups stop at the chest, just under his star.
+  const BUST_CUT = 392;
+  // Cosmo's face close up, filling a square of px (the speech bubble): fits any hat, fades out below.
+  SA.drawCosmoFace = function (ctx, px, o) {
+    const hat = (o && o.hat) || SA.state.hat, H = PICS['hat-' + hat], at = HAT_AT[hat];
+    const top = hat === 'helmet' ? BUBBLE.y - BUBBLE.ry - 6 : at && H && H.ok ? Math.min(CP.top, at[2] - at[0] * H.h / H.w) - 8 : CP.top - 12;
+    const s = Math.min(1.3, (px - 4) / ((BUST_CUT - top) * 0.42));
+    SA.drawCosmo(ctx, px / 2 + 4 * s, px - (BUST_CUT - CP.mid) * 0.42 * s, s, Object.assign({ bust: true, noBob: true }, o));
+    if (SA.drawnCosmo || !pic('cosmo-idle').ok) return;
+    const g = ctx.createLinearGradient(0, px - 30, 0, px);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, px - 30, px, 30); ctx.restore();
+  };
+  function halo(ctx, front) {
+    ctx.save(); ctx.translate(CP.cx, 112); ctx.rotate(-0.2);
+    for (const [w, c, r] of [[20, '#d9b676', 250], [9, '#fbeecb', 250], [5, 'rgba(255,240,200,0.6)', 276]]) {
+      ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.2, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   SA.drawCosmo = function (ctx, x, y, s, o) {
     o = o || {};
+    if (cosmoArt(ctx, x, y, s, o)) return;
     const t = o.t || 0;
     const K = o.skin || COSMO_SKIN;
     const hat = o.hat || (SA.state && SA.state.hat) || 'none';

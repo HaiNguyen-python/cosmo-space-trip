@@ -9,7 +9,7 @@
     ['MARS', '🔴', 'Mars is the red planet.', 'mars'], ['EARTH', '🌍', 'Earth is our home.', 'earth'], ['COMET', '☄️', 'A comet is a ball of ice and dust with a long tail.', 'uranus'],
     ['ORBIT', '🔄', 'An orbit is a path around something in space.', 'saturn'], ['ROCKET', '🚀', 'A rocket carries people into space.', 'earth'], ['PLANET', '🪐', 'A planet goes around a star.', 'jupiter'],
     ['VENUS', '🟡', 'Venus is the hottest planet.', 'venus'], ['SATURN', '🪐', 'Saturn has big, bright rings.', 'saturn'], ['CRATER', '🌑', 'A crater is a hole made by a space rock.', 'moon'],
-    ['GALAXY', '🌌', 'A galaxy is a giant family of stars.', 'pluto'], ['ALIEN', '👽', 'An alien comes from another world, like me!', 'titan'], ['SPACE', '✨', 'Space is the big, dark place between the stars.', 'uranus'],
+    ['GALAXY', '🌌', 'A galaxy is a giant family of stars.', 'pluto'], ['ALIEN', '👽', 'An alien is a living thing from another world. Nobody has found one yet!', 'titan'], ['SPACE', '✨', 'Space is the big, dark place between the stars.', 'uranus'],
     ['JUPITER', '🟠', 'Jupiter is the biggest planet.', 'jupiter'], ['GRAVITY', '🧲', 'Gravity pulls things together.', 'neptune'], ['ASTRONAUT', '👩‍🚀', 'An astronaut travels in space.', 'mars'],
   ];
   SA.DASH_WORDS = WORDS.length;

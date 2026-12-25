@@ -146,7 +146,7 @@
         SA.ui.say(lines);
       } else if (opts.fromTitle && !SA.state.introSeen) {
         SA.ui.say([
-          'Hi! I\'m Cosmo! 👋 I\'m a little alien from far, far away.',
+          'Hi! I\'m Cosmo! 👋 I\'m a young astronaut from Planet Zoop, far, far away.',
           'This is our Solar System. The Sun is in the middle, and eight planets travel around it.',
           'Let\'s explore it together! Tap the Earth to start our trip. 🌍',
         ]).then(() => { SA.state.introSeen = true; this.markNews(); });

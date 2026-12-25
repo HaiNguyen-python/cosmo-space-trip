@@ -481,6 +481,13 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - 2.0.1: the map's orbits, trails, glows and asteroid belt are pictures drawn once (`layer()` in map.js), and scenes behind a panel repaint every third frame.
 - The new lines (pins, words) have no recorded clips yet, so the device voice reads them.
 
+## New Cosmo, version 2.1 (2026-12-25)
+- **Cosmo is a young human astronaut now** (Hai did not want an alien): black hair with a blue streak, white and blue space suit, orange scarf, a golden star on his chest. 3D art made with Google Flow (Nano Banana 2.1). Six poses that line up to the pixel (idle, blink, talk, wave, joy, wow), so `SA.drawCosmo` switches between them; the chest star's glow is drawn by the game. The old drawn figure only shows if the pictures cannot load.
+- **Story:** Cosmo is "a young astronaut from Planet Zoop"; his family (Dot, Grandma Zola, Papa Ziggy) are people in space suits too. Lines that called him an alien were reworded (intro, one idle line, the Star Dash word ALIEN, page descriptions). Reworded lines have no recorded clip yet, so the device voice reads them.
+- **Hats** in the same style, placed by `HAT_AT` (draw.js). The Saturn ring and the space helmet's glass bubble are drawn.
+- **Close-up:** `SA.drawCosmoFace` fills the speech bubble's picture and the hat buttons; rocket windows and cockpits show his face (`bust`).
+- New app icons, launch screen and social preview (`scripts/make-icons.py`).
+
 ## Known next steps
 - Recorded voice-over to replace the device TTS, for a warmer Cosmo voice.
 - The grown-up page is not read aloud (it's for adults); it could get a "share as text" option later, but only behind the gate and without any network use.

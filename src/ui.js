@@ -283,18 +283,16 @@
         if (toastTimer <= 0) toastEl.classList.remove('show');
       }
       if (!talkEl.hidden) {
-        // Shrink Cosmo a little when a tall hat needs room.
-        const s = Math.min(1.55, 200 / (44 - SA.hatTop(SA.state.hat)));
         avCtx.setTransform(1, 0, 0, 1, 0, 0);
         avCtx.clearRect(0, 0, 220, 220);
         const talking = typing || SA.voice.speaking;
-        SA.drawCosmo(avCtx, 110, 212 - 44 * s, s, { t, talk: talking, mood: talking ? null : moodFor(line) });
+        SA.drawCosmoFace(avCtx, 220, { t, talk: talking, mood: talking ? null : moodFor(line) });
       }
       if (wardCanvas && panelOpen) {
         const c = wardCanvas.getContext('2d');
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.clearRect(0, 0, wardCanvas.width, wardCanvas.height);
-        SA.drawCosmo(c, 140, 160, 1.15, { t, wave: true });
+        SA.drawCosmo(c, 140, 176, 1.02, { t, wave: true });
         SA.drawRocket(c, 330, 125, 1.05, 0.35 + Math.sin(t * 1.5) * 0.05, { t, flame: 0.5 });
       }
     },
@@ -576,7 +574,7 @@
       panel.querySelectorAll('.ward-item').forEach(btn => {
         const it = items.find(i => i.id === btn.dataset.id);
         const c = btn.querySelector('canvas').getContext('2d');
-        if (tab === 'hats') SA.drawCosmo(c, 70, 102, 0.78, { t: 1, noBob: true, hat: it.id });
+        if (tab === 'hats') SA.drawCosmoFace(c, 140, { t: 1, hat: it.id });
         else if (tab === 'shape') SA.drawRocket(c, 70, 74, 0.78, 0.5, { t: 1, shape: it.id === 'mine' && SA.state.rocketBuild ? SA.state.rocketBuild : 'classic' });
         else SA.drawRocket(c, 70, 72, 0.82, 0.5, { t: 1, paint: it.id });
         btn.onclick = () => {

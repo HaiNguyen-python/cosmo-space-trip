@@ -1,6 +1,6 @@
 # Cosmo's Space Trip
 
-**A hands-on Solar System game for kids aged 6–9.** Fly with Cosmo, a friendly little alien, to all eight planets. Every planet is a short mission that *is* its main science fact: you learn that Earth's spin makes day and night by spinning Earth yourself, and that Mars has weak gravity by floating a rover over boulders.
+**A hands-on Solar System game for kids aged 6–9.** Fly with Cosmo, a young astronaut, to all eight planets. Every planet is a short mission that *is* its main science fact: you learn that Earth's spin makes day and night by spinning Earth yourself, and that Mars has weak gravity by floating a rover over boulders.
 
 Built for iPad first (it works on iPhone too), in landscape, English only. No ads, no accounts, no data collection, and it works fully offline, so it fits Apple's Kids Category.
 
@@ -44,6 +44,7 @@ The game is also published as a website at **<https://space.haiedutech.com>**: o
 | `index.html`, `style.css` | The page, the HUD and the panels |
 | `src/` | The game: one classic script per scene or system, all on the `window.SA` namespace (`main.js` boots it) |
 | `art/`, `tools/planets.html`, `scripts/make-art.py` | Planet surface maps and space backdrops, and how they are drawn (coastlines: Natural Earth, public domain) |
+| `art/cosmo-*`, `art/hat-*`, `scripts/cut-cosmo.py`, `scripts/make-icons.py` | Cosmo, his family and hats (made with Google Flow), how they are cut out, and the icons made from them |
 | `docs/DESIGN.md` | The design brief and a log of every development round. **Start here.** |
 | `docs/IOS_RELEASE.md` | Step-by-step guide to building and publishing the iOS app |
 | `docs/APP_STORE_LISTING.md` | App Store text, ready to paste |

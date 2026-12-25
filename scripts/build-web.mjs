@@ -64,7 +64,7 @@ const ld = {
   '@type': 'VideoGame',
   name: "Cosmo's Space Trip",
   url: `https://${DOMAIN}/`,
-  description: 'A hands-on Solar System game for kids aged 6 to 9. Fly with Cosmo, a friendly alien, to all eight planets: every planet is a short mission that is its main science fact. Bonus missions on Moon phases, seasons, comets, the Space Station and more; 11 real constellations; read-aloud everywhere; no ads.',
+  description: 'A hands-on Solar System game for kids aged 6 to 9. Fly with Cosmo, a young astronaut, to all eight planets: every planet is a short mission that is its main science fact. Bonus missions on Moon phases, seasons, comets, the Space Station and more; 11 real constellations; read-aloud everywhere; no ads.',
   image: `https://${DOMAIN}/web/og.jpg`,
   genre: ['Educational', 'Science'],
   about: ['Solar System', 'Astronomy', 'Planets', 'Moon phases'],

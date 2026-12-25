@@ -20,7 +20,7 @@ Ready to paste into App Store Connect. The character limits are Apple's.
 Blast off with Cosmo! Star in a space quiz show, build a base on Mars, sing the Planet Song, take on Expert missions and dive under Europa's ice. No ads, ever.
 
 ## Description (4000)
-Join Cosmo, a friendly little alien, on a trip across our Solar System!
+Join Cosmo, a young astronaut, on a trip across our Solar System!
 
 Cosmo's Space Trip helps children aged 6 to 9 learn about space by doing, not just reading. Every planet is a hands-on mission that shows a real science idea:
 
