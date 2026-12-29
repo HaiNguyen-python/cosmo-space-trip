@@ -117,7 +117,7 @@ const cacheName = `cosmo-${version}-${hash.digest('hex').slice(0, 10)}`;
 // Their cache is named after the voice settings, so re-recording with another voice or model
 // makes returning players fetch the new clips instead of keeping the old ones.
 let voiceCfg = '';
-try { voiceCfg = readFileSync('voice/config.json', 'utf8'); } catch (e) { /* no settings file */ }
+try { voiceCfg = readFileSync('voice/config.json', 'utf8') + readFileSync('voice/index.json', 'utf8'); } catch (e) { /* no settings file */ }
 const voiceCache = 'cosmovoice-' + createHash('sha256').update(voiceCfg).digest('hex').slice(0, 8);
 const precache = ['./', ...files.filter(f => f !== 'index.html' && !f.startsWith('voice/clips/'))];
 

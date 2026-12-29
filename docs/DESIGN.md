@@ -524,3 +524,9 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - Rocket Workshop: a staging part (drop the empty tank). Space Playground: a "planet and its moon" mode.
 - The rarer stickers, souvenirs and the Night Sky pictures still use the system colour-emoji font (cached).
 - Measure frame times on a real older iPad (an A10 or A12 device) via Safari's Web Inspector. The browser tests here only compare drawing work.
+
+## Version 2.3.0 (2026-12-29): a slower, warmer voice
+- All 4,066 recorded sentences were slowed from about 225 to about 140 words a minute, a little lower in pitch and with
+  longer breaths, so children learning English can follow. Song lines still fit their bars.
+- The device voice (used when a sentence has no clip) speaks at about 80% speed with longer pauses between sentences.
+- `voice/config.json` holds the settings for a new recording in Guy's friendly style (docs/VOICE.md).

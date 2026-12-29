@@ -36,11 +36,13 @@ let index = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) 
 const sameVoice = index && index.voice_id === signature.voice_id && index.model_id === signature.model_id;
 if (!index || !sameVoice) {
   if (index && !sameVoice && Object.keys(index.clips || {}).length) console.log('Voice settings changed in voice/config.json: every line will be recorded again.');
-  index = { ...signature, clips: {} };
+  // The clips made before stay in use until each one is recorded again, so stopping half way never
+  // leaves a line without a voice. `redo` lists the lines already recorded with the new settings.
+  index = { ...signature, clips: (index && index.clips) || {}, redo: {} };
 }
 if (!existsSync('voice/clips')) mkdirSync('voice/clips', { recursive: true });
 
-const todo = lines.filter(l => !index.clips[l.key] && (!ONLY || l.text.toLowerCase().includes(ONLY)));
+const todo = lines.filter(l => (!index.clips[l.key] || (index.redo && !index.redo[l.key])) && (!ONLY || l.text.toLowerCase().includes(ONLY)));
 const chars = todo.reduce((n, l) => n + l.text.length, 0);
 console.log(`${lines.length} sentences; ${lines.length - todo.length} recorded; ${todo.length} to record (${chars} characters` +
   (PROVIDER === 'azure' ? ', counted against the Azure free tier of 500,000 characters a month).' : `, about ${chars} credits).`));
@@ -59,7 +61,9 @@ async function synth(text) {
   let r;
   if (PROVIDER === 'azure') {
     let inner = `<prosody pitch="${AZ.pitch || '+0%'}" rate="${AZ.rate || '+0%'}">${xml(text)}</prosody>`;
-    if (AZ.style) inner = `<mstts:express-as style="${AZ.style}">${inner}</mstts:express-as>`;
+    if (AZ.style) inner = `<mstts:express-as style="${AZ.style}"${AZ.style_degree ? ` styledegree="${AZ.style_degree}"` : ''}>${inner}</mstts:express-as>`;
+    // A clear breath at every comma: young learners need the time to follow.
+    if (AZ.comma_pause) inner = `<mstts:silence type="Comma-exact" value="${AZ.comma_pause}"/>${inner}`;
     const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="${AZ.lang || 'en-US'}"><voice name="${AZ.voice}">${inner}</voice></speak>`;
     r = await fetch(`https://${REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: 'POST',
@@ -96,6 +100,7 @@ async function record(l) {
       const file = 'clips/' + l.key + '.mp3';
       writeFileSync('voice/' + file, r.audio);
       index.clips[l.key] = file;
+      if (index.redo) index.redo[l.key] = 1;
       made++;
       if (made % 25 === 0) { save(); console.log(`  ${made}/${queue.length} recorded`); }
       return;
@@ -127,5 +132,6 @@ save();
 // Clips of lines that no longer exist in the game are removed from the index (files are kept).
 const live = new Set(lines.map(l => l.key));
 for (const k of Object.keys(index.clips)) if (!live.has(k)) delete index.clips[k];
+if (index.redo && lines.every(l => index.redo[l.key])) delete index.redo;
 save();
 console.log(`Done: ${made} recorded, ${failed} failed, ${spent} characters sent. ${Object.keys(index.clips).length}/${lines.length} lines now have Cosmo's recorded voice.`);

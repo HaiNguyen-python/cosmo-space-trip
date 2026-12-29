@@ -1,6 +1,6 @@
 {
   "name": "cosmo-space-trip",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "private": true,
   "description": "Cosmo's Space Trip: a Solar System learning game for kids aged 6-9.",
   "type": "module",

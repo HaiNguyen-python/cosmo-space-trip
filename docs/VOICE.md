@@ -18,8 +18,12 @@ service, so the iOS app stays fine for the Kids Category and the website keeps w
 
 ## The voice in use: Azure (free tier)
 Cosmo is recorded with **Microsoft Azure Speech**, chosen by ear from five samples in December 2026:
-- **Voice:** `en-US-GuyNeural` in the `cheerful` style, pitch `+25%` and speed `+6%`: a bright, friendly
-  cartoon-boy Cosmo. All of it is in the `"azure"` block of `voice/config.json`.
+- **Voice:** `en-US-GuyNeural`. The first recording (`cheerful`, pitch `+25%`, speed `+6%`) measured about 225 words a
+  minute, too fast for children who are learning English. In version 2.3 every clip was slowed down to about 140 words
+  a minute with longer breaths and a slightly lower pitch.
+- **Next recording (optional):** `voice/config.json` now asks for the `friendly` style, pitch `+14%`, speed `-26%` and a
+  200 ms breath at every comma. Run `record-cosmo-voice.bat` one folder up to record it. It takes some hours on the free
+  tier, can be stopped and started again, and the slowed clips stay in use until each line has been recorded again.
 - **Sound file:** `audio-24khz-48kbitrate-mono-mp3`.
 - **Cost:** none. The Azure resource `cosmo-voice` (resource group `haiedutech`, region France Central) is on
   the **Free (F0)** tier: about 500,000 neural-voice characters a month, and the whole game is about 94,000.

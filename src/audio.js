@@ -541,7 +541,7 @@
     recToken = token;
     SA.voice.speaking = true;
     clearTimeout(speakCap);
-    speakCap = setTimeout(() => { if (recToken === token) { SA.voice.speaking = false; lineDone(); } }, 6000 + clean.length * 110);
+    speakCap = setTimeout(() => { if (recToken === token) { SA.voice.speaking = false; lineDone(); } }, 7000 + clean.length * 190);
     try {
       if (!voiceGain) { voiceGain = ac.createGain(); voiceGain.gain.value = 1; voiceGain.connect(ac.destination); }
       const list = await Promise.all(files.map(f => clipBuffer(ac, f)));
@@ -562,7 +562,7 @@
         if (recToken !== token) return;
         if (soft) break;   // asked to stop: the sentence is finished, the rest is not said
         // A short breath between sentences, a little longer after a question or an exclamation.
-        if (i < list.length - 1) await new Promise(r => setTimeout(r, /[?!]["')\]]*$/.test(parts[i]) ? 320 : 240));
+        if (i < list.length - 1) await new Promise(r => setTimeout(r, /[?!]["')\]]*$/.test(parts[i]) ? 620 : 520));
       }
     } catch (e) {
       // A clip could not be played: read the line with the device voice instead.
@@ -579,10 +579,12 @@
   // The device voice reads a line one sentence at a time: it pauses more naturally between
   // sentences, and Chrome's online voices stop by themselves after about 15 seconds of one long
   // utterance (long fact cards used to be cut off).
+  // The players are young children learning English: every voice reads slowly (about 130 words a
+  // minute) with a clear pause between sentences.
   const TUNE = {
-    child: { rate: 1.0, pitch: 1.0 },      // already a child's voice
-    natural: { rate: 0.98, pitch: 1.12 },  // a little brighter and younger, still human
-    plain: { rate: 0.92, pitch: 1.2 },     // older voices: slower and higher sounds friendlier
+    child: { rate: 0.8, pitch: 1.0 },      // already a child's voice
+    natural: { rate: 0.78, pitch: 1.06 },  // a little brighter and younger, still human
+    plain: { rate: 0.76, pitch: 1.12 },    // older voices: slower and higher sounds friendlier
   };
   function speakDevice(clean, retried) {
     if (!synth) { SA.voice.speaking = false; lineDone(); return; }
@@ -635,7 +637,7 @@
       // iOS sometimes drops a line spoken right after cancel() and sends no events at all;
       // never let "still speaking" outlast the line, or timed tips would stay up forever.
       clearTimeout(speakCap);
-      speakCap = setTimeout(() => { if (current === lastU) { SA.voice.speaking = false; lineDone(); } }, 3000 + clean.length * 95);
+      speakCap = setTimeout(() => { if (current === lastU) { SA.voice.speaking = false; lineDone(); } }, 4000 + clean.length * 150);
       const go = () => { if (current === lastU) us.forEach(u => synth.speak(u)); };
       if (busy) setTimeout(go, 80); else go();
     } catch (e) { lineDone(); /* speech unsupported */ }
@@ -668,7 +670,7 @@
     lineOn = false;
     const next = pending;
     pending = null;
-    if (next && nowMs() - next.at < 12000) setTimeout(() => { if (!lineOn) startLine(next.text); }, 200);
+    if (next && nowMs() - next.at < 20000) setTimeout(() => { if (!lineOn) startLine(next.text); }, 200);
   }
   function startLine(text) {
     if (!SA.state.voice) return;
