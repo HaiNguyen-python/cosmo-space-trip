@@ -252,6 +252,58 @@
     ctx.drawImage(p.lv[i], x, y, w, h);
   }
   ['idle', 'blink', 'talk', 'wave', 'joy', 'wow'].forEach(n => pic('cosmo-' + n));
+
+  // ---------- Painted places and things (art/bg-*, tex-*, pr-*) ----------
+  // Every helper returns true when the picture is there; until then the scenes draw their simple version.
+  const TINTS = {};
+  SA.art = {
+    ok(n) { return pic(n).ok; },
+    size(n) { const p = pic(n); return p.ok ? [p.w, p.h] : null; },
+    // Fills the screen with a picture so that its height fraction `fy` lands on screen row `y`. extra: more width for panning, ox: pan,
+    // open: something else covers the part below y.
+    cover(ctx, n, fy, y, extra, ox, open) {
+      const p = pic(n); if (!p.ok) return false;
+      const W = SA.W, H = SA.H, k = Math.max((W + (extra || 0)) / p.w, y / (fy * p.h), open ? 0 : (H - y) / ((1 - fy) * p.h));
+      ctx.drawImage(p.lv[0], (W - p.w * k) / 2 - (ox || 0), y - fy * p.h * k, p.w * k, p.h * k);
+      return true;
+    },
+    // A strip that repeats sideways without a seam (every second copy is mirrored). off: how far it has scrolled.
+    band(ctx, n, off, y, h, sy0, sy1) {
+      const p = pic(n); if (!p.ok) return false;
+      const a = (sy0 || 0) * p.h, b = (sy1 || 1) * p.h, w = p.w * h / (b - a);
+      for (let i = Math.floor(off / w); i * w - off < SA.W; i++) {
+        const x = i * w - off;
+        if (i & 1) { ctx.save(); ctx.translate(x + w, 0); ctx.scale(-1, 1); ctx.drawImage(p.lv[0], 0, a, p.w, b - a, -0.5, y, w + 1, h); ctx.restore(); }
+        else ctx.drawImage(p.lv[0], 0, a, p.w, b - a, x - 0.5, y, w + 1, h);
+      }
+      return true;
+    },
+    // A thing standing at (x, y): x is its middle, y its lower edge, w its width.
+    prop(ctx, n, x, y, w, h) {
+      const p = pic(n); if (!p.ok) return false;
+      h = h || w * p.h / p.w;
+      put(ctx, p, x - w / 2, y - h, w, h);
+      return true;
+    },
+    // A picture in another colour (keeps its light and shade): paint for the rocket parts.
+    tint(ctx, n, col, mode, x, y, w, h) {
+      const p = pic(n); if (!p.ok) return false;
+      const key = n + col + mode;
+      let c = TINTS[key];
+      if (!c) {
+        c = TINTS[key] = document.createElement('canvas'); c.width = p.w; c.height = p.h;
+        const g = c.getContext('2d');
+        g.drawImage(p.lv[0], 0, 0); g.globalCompositeOperation = mode; g.fillStyle = col; g.fillRect(0, 0, p.w, p.h);
+        g.globalCompositeOperation = 'destination-in'; g.drawImage(p.lv[0], 0, 0);
+      }
+      ctx.drawImage(c, x, y, w, h);
+      return true;
+    },
+  };
+  // Loaded in the background once the title is up, so they are ready before a trip.
+  setTimeout(() => ['bg-mars', 'tex-mars', 'pr-rover', 'bg-camp', 'bg-iss', 'bg-moonlet', 'pr-dome', 'pr-green', 'pr-radio', 'pr-scope'].forEach(pic), 900);
+  setTimeout(() => ['bg-titan', 'tex-titan', 'bg-garden', 'bg-seasons', 'bg-launch', 'bg-ocean', 'bg-europa', 'bg-mercury', 'tex-ice', 'tex-venus', 'pr-sub', 'pr-drone', 'pr-lander', 'pr-pot', 'pr-can',
+    'pr-hab', 'pr-solar', 'pr-drill', 'pr-oxy', 'pr-dish', 'pr-garage', 'pr-shield', 'pr-lab', 'pr-pad', 'pr-mrocket', 'pr-nose0', 'pr-nose1', 'pr-nose2', 'pr-caps', 'pr-tank', 'pr-bell', 'pr-fin', 'pr-tower'].forEach(pic), 2600);
   setTimeout(() => ['dot', 'grandma', 'papa'].map(n => 'cosmo-' + n).concat(['party', 'cap', 'crown', 'wizard', 'trophy', 'beanie', 'grad'].map(n => 'hat-' + n)).forEach(pic), 1500);
 
   // In the pictures (520 x 680): middle of the head, top of the hair, chin, soles, the centre of the

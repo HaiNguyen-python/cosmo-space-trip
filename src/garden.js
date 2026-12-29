@@ -276,6 +276,11 @@
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
       // Night sky outside the glass.
+      const painted = SA.art.cover(ctx, 'bg-garden', 0.9, H * 0.93);
+      if (painted) {
+        SA.drawBody(ctx, 'earth', W * 0.7, H * 0.36, 24, { t, lx: -0.8, ly: -0.3 });
+        if (!this.lamp) { ctx.fillStyle = 'rgba(8,6,34,0.5)'; ctx.fillRect(0, 0, W, H); }
+      } else {
       const sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, '#120d38');
       sky.addColorStop(1, '#3a2266');
@@ -283,15 +288,18 @@
       ctx.fillRect(0, 0, W, H);
       this.stars.draw(ctx, t, 0);
       SA.drawBody(ctx, 'earth', W * 0.84, H * 0.3, 26, { t, lx: -0.8, ly: -0.3 });
+      }
       // Grow lights: a pink-purple glow over everything.
       if (this.lamp) {
         const lg = ctx.createLinearGradient(0, this.lampY, 0, H * 0.85);
-        lg.addColorStop(0, 'rgba(255,90,200,0.32)');
+        if (painted) lg.addColorStop(0, 'rgba(255,90,200,0)');
+        lg.addColorStop(painted ? 0.35 : 0, 'rgba(255,90,200,' + (painted ? 0.2 : 0.32) + ')');
         lg.addColorStop(1, 'rgba(160,80,255,0.05)');
         ctx.fillStyle = lg;
         ctx.fillRect(0, this.lampY, W, H * 0.85 - this.lampY);
       }
       // Glass panes and the frame of the greenhouse.
+      if (painted) { /* glass and lamp are in the picture */ } else {
       ctx.fillStyle = 'rgba(190,230,255,0.07)';
       ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = 'rgba(220,235,255,0.35)';
@@ -313,7 +321,17 @@
         ctx.fillStyle = 'rgba(255,150,230,0.35)';
         for (let i = 0; i < 10; i++) { SA.circle(ctx, W * 0.25 + i * W * 0.055, this.lampY, 12); ctx.fill(); }
       }
+      }
       // The bench.
+      if (painted) {
+        // A white metal bench with a soft edge.
+        const bg = ctx.createLinearGradient(0, this.bench, 0, this.bench + 24);
+        bg.addColorStop(0, '#f4ecff'); bg.addColorStop(0.3, '#c9b6ea'); bg.addColorStop(1, '#7c63a8');
+        ctx.fillStyle = 'rgba(10,4,40,0.35)'; SA.ellipse(ctx, W / 2, H * 0.95, W * 0.36, H * 0.03); ctx.fill();
+        ctx.fillStyle = '#8b74b8';
+        for (const lx of [0.19, 0.79]) { SA.rrect(ctx, W * lx, this.bench + 16, 18, H * 0.95 - this.bench - 16, 6); ctx.fill(); }
+        ctx.fillStyle = bg; SA.rrect(ctx, W * 0.14, this.bench, W * 0.72, 24, 10); ctx.fill();
+      } else {
       ctx.fillStyle = '#7a5a8f';
       SA.rrect(ctx, W * 0.14, this.bench, W * 0.72, 22, 8); ctx.fill();
       ctx.fillStyle = '#5b4370';
@@ -321,6 +339,7 @@
       ctx.fillRect(W * 0.82 - 14, this.bench + 22, 14, H - this.bench);
       ctx.fillStyle = '#2a1d4a';
       ctx.fillRect(0, H * 0.93, W, H * 0.07);
+      }
       // Critter pals watching.
       for (const pal of this.pals) {
         const px = pal.x * W, hop = Math.sin(pal.hop * Math.PI) * 30;
@@ -344,6 +363,7 @@
         ctx.restore();
       }
       // A round pot.
+      if (SA.art.prop(ctx, 'pr-pot', x, y + 4, 92)) { /* painted pot */ } else {
       const g = ctx.createLinearGradient(x - 46, 0, x + 46, 0);
       g.addColorStop(0, '#ff9a6a'); g.addColorStop(0.6, '#e2683d'); g.addColorStop(1, '#a8452a');
       ctx.fillStyle = g;
@@ -353,6 +373,7 @@
       SA.rrect(ctx, x - 48, y - 60, 96, 16, 6); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#4a2f24';
       SA.ellipse(ctx, x, y - 58, 40, 5); ctx.fill();
+      }
       // What it needs.
       let tag = 'Tap to plant', col = '#e8e0ff';
       if (p) {
@@ -480,7 +501,9 @@
       ctx.save();
       ctx.translate(c.x, c.y);
       ctx.rotate(c.tilt);
+      const canPic = SA.art.prop(ctx, 'pr-can', -4, 34, 118);
       // Spout, body, handle.
+      if (canPic) { /* painted can */ } else {
       ctx.strokeStyle = '#2f7fd6'; ctx.lineWidth = 7; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-20, 6); ctx.lineTo(-52, -16); ctx.stroke();
       ctx.fillStyle = '#7fc4ff';
@@ -493,6 +516,7 @@
       SA.rrect(ctx, -26, -24, 56, 48, 12); ctx.fill(); ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,0.5)';
       SA.ellipse(ctx, -12, -10, 5, 10, 0.2); ctx.fill();
+      }
       ctx.restore();
       if (!c.busy && !this.drag && this.choosing < 0 && SA.state.garden.pots.some(p => this.thirsty(p))) {
         ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 4);

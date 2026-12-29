@@ -405,6 +405,13 @@
       // The launch site: hills, grass, trees and the tower.
       const gy = sy(0);
       if (gy < H + 200) {
+        const sz = SA.art.size('bg-launch');
+        if (sz) {
+          const w = Math.max(W * 1.3, H * 0.8 * sz[0] / sz[1]), h = w * sz[1] / sz[0], y0 = gy - h * 0.755;
+          ctx.fillStyle = '#4c8a2c'; ctx.fillRect(-10, y0 + h - 2, W + 20, H + 300);
+          SA.art.prop(ctx, 'bg-launch', this.rocketX - w * 0.23, y0 + h, w);
+          SA.art.prop(ctx, 'pr-tower', this.rocketX - 92 * this.k, gy + 4, 84 * this.k, 334 * this.k);
+        } else {
         ctx.fillStyle = '#7fbf6a';
         ctx.beginPath(); ctx.moveTo(0, gy - 40 * this.k); ctx.quadraticCurveTo(W * 0.25, gy - 120 * this.k, W * 0.5, gy - 50 * this.k);
         ctx.quadraticCurveTo(W * 0.75, gy - 110 * this.k, W, gy - 30 * this.k); ctx.lineTo(W, H + 300); ctx.lineTo(0, H + 300); ctx.fill();
@@ -415,7 +422,8 @@
         // Launch pad.
         ctx.fillStyle = '#8a91a8';
         SA.rrect(ctx, this.rocketX - 80 * this.k, gy - 6, 160 * this.k, 14 * this.k, 4); ctx.fill();
-      }
+        }
+        }
     }
 
     drawTree(ctx, x, gy, s) {
@@ -498,6 +506,7 @@
       ctx.translate(0, -d.nozH / 2); ctx.scale(pop('e'), pop('e')); ctx.translate(0, d.nozH / 2);
       for (let i = 0; i < E; i++) {
         const nx = (i - (E - 1) / 2) * 22 * s;
+        if (SA.art.prop(ctx, 'pr-bell', nx, 0, 24 * s, d.nozH + 8 * s)) continue;
         ctx.fillStyle = '#6b7493'; ctx.strokeStyle = '#3e4862'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(nx - 7 * s, -d.nozH); ctx.lineTo(nx + 7 * s, -d.nozH); ctx.lineTo(nx + 11 * s, 0); ctx.lineTo(nx - 11 * s, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
@@ -510,6 +519,11 @@
         ctx.translate(0, y - fh / 2); ctx.scale(pop('f'), pop('f')); ctx.translate(0, -(y - fh / 2));
         ctx.fillStyle = trim; ctx.strokeStyle = SA.shade(trim, -80); ctx.lineWidth = 2.5;
         for (const side of [-1, 1]) {
+          if (SA.art.ok('pr-fin')) {
+            ctx.save(); ctx.scale(side, 1);
+            SA.art.tint(ctx, 'pr-fin', trim, 'color', w / 2 - 3 * s, y - fh, fw + 6 * s, fh + 8 * s);
+            ctx.restore(); continue;
+          }
           ctx.beginPath();
           ctx.moveTo(side * w / 2, y - fh); ctx.quadraticCurveTo(side * (w / 2 + fw), y - fh * 0.4, side * (w / 2 + fw), y + 6 * s);
           ctx.lineTo(side * w / 2, y); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -517,7 +531,8 @@
         ctx.restore();
       }
       // Fuel tank.
-      const body = (y0, h) => {
+      const body = (y0, h, n) => {
+        if (SA.art.ok('pr-' + n)) { SA.art.tint(ctx, 'pr-' + n, P.body, 'multiply', -w / 2 - 1, y0 - h, w + 2, h); return; }
         const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
         g.addColorStop(0, '#ffffff'); g.addColorStop(0.7, SA.shade(P.body, -14)); g.addColorStop(1, SA.shade(P.body, -62));
         ctx.fillStyle = g; ctx.strokeStyle = '#4b5578'; ctx.lineWidth = 2.5;
@@ -525,14 +540,14 @@
       };
       ctx.save();
       ctx.translate(0, y - d.tankH / 2); ctx.scale(pop('t'), pop('t')); ctx.translate(0, -(y - d.tankH / 2));
-      body(y, d.tankH);
+      body(y, d.tankH, 'tank');
       ctx.fillStyle = band;
       ctx.fillRect(-w / 2 + 1, y - d.tankH * 0.5 - 4 * s, w - 2, 8 * s);
       SA.label(ctx, 'FUEL', 0, y - d.tankH * 0.25, 12 * s, SA.shade(trim, -40), { stroke: false, weight: 900 });
       ctx.restore();
       y -= d.tankH;
       // Capsule with Cosmo at the window.
-      body(y, d.capH);
+      body(y, d.capH, 'caps');
       ctx.fillStyle = '#9fb2d9'; SA.circle(ctx, 0, y - d.capH / 2, 15 * s); ctx.fill();
       ctx.fillStyle = '#16204a'; SA.circle(ctx, 0, y - d.capH / 2, 12 * s); ctx.fill();
       ctx.save();
@@ -543,6 +558,7 @@
       // Nose.
       ctx.save();
       ctx.translate(0, y); ctx.scale(pop('n'), pop('n')); ctx.translate(0, -y);
+      if (SA.art.ok('pr-nose' + b.n)) { SA.art.tint(ctx, 'pr-nose' + b.n, trim, 'color', -w / 2 - 1, y - d.noseH, w + 2, d.noseH + 2); ctx.restore(); return; }
       ctx.fillStyle = trim; ctx.strokeStyle = SA.shade(trim, -80); ctx.lineWidth = 2.5;
       ctx.beginPath();
       if (b.n === 0) { ctx.moveTo(-w / 2, y); ctx.lineTo(-w * 0.42, y - d.noseH); ctx.lineTo(w * 0.42, y - d.noseH); ctx.lineTo(w / 2, y); }
@@ -577,6 +593,18 @@
       ctx.scale(u, u);
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = '#3e4862';
+      if (SA.art.ok('pr-nose2') && SA.art.ok('pr-tank') && SA.art.ok('pr-bell') && SA.art.ok('pr-fin')) {
+        if (key === 'n') SA.art.prop(ctx, 'pr-nose' + i, 0, 16, 46, [20, 28, 42][i]);
+        else if (key === 't') SA.art.prop(ctx, 'pr-tank', 0, 20, 34, [22, 34, 48][i]);
+        else if (key === 'e') for (let j = 0; j <= i; j++) SA.art.prop(ctx, 'pr-bell', (j - i / 2) * 19, 16, 20, 30);
+        else {
+          const fw = i === 2 ? 18 : 11, fh = i === 2 ? 32 : 20;
+          if (i > 0) for (const side of [-1, 1]) { ctx.save(); ctx.scale(side, 1); SA.art.prop(ctx, 'pr-fin', 11 + fw / 2, 24, fw, fh); ctx.restore(); }
+          SA.art.prop(ctx, 'pr-tank', 0, 20, 26, 42);
+        }
+        ctx.restore();
+        return;
+      }
       if (key === 'n') {
         ctx.fillStyle = '#ff5d6c';
         ctx.beginPath();

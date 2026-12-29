@@ -766,6 +766,7 @@
 
     drawGround(ctx) {
       const W = SA.W, H = SA.H, k = this.k;
+      const lit = SA.art.ok('bg-moonlet');
       const top = this.gy - this.gR;
       const g = ctx.createLinearGradient(0, top, 0, H);
       g.addColorStop(0, '#a99ccc');
@@ -774,13 +775,19 @@
       ctx.fillStyle = g;
       SA.circle(ctx, this.gx, this.gy, this.gR);
       ctx.fill();
+      if (lit) {
+        // Painted dust and craters, cut to the round edge of the little moon.
+        ctx.save(); ctx.clip();
+        SA.art.band(ctx, 'bg-moonlet', W * 0.06, top - H * 0.02, Math.max((H - top) * 1.25, W * 0.3), 0.16, 0.95);
+        ctx.restore();
+      }
       // A bright rim where sunlight catches the edge of the little moon.
       ctx.strokeStyle = 'rgba(230,220,255,0.6)';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(this.gx, this.gy, this.gR - 1.5, Math.PI * 1.25, Math.PI * 1.75);
       ctx.stroke();
-      for (const c of this.craters) {
+      for (const c of lit ? [] : this.craters) {
         const x = c.u * W, y = this.groundY(x) + c.d * (H - this.groundY(x));
         const r = c.r * k;
         ctx.fillStyle = 'rgba(40,30,80,0.3)';
@@ -793,6 +800,18 @@
     drawDome(ctx, t) {
       const k = this.k, d = this.dome, x = d.x, y = this.groundY(x) + 6 * k, r = d.r;
       // Base ring.
+      if (SA.art.prop(ctx, 'pr-dome', x, y + 10 * k, r * 2.24)) {
+        if (this.lights) {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          const g = ctx.createRadialGradient(x, y - r * 0.6, 4, x, y - r * 0.6, r);
+          g.addColorStop(0, 'rgba(255,190,90,0.38)'); g.addColorStop(1, 'rgba(255,170,80,0)');
+          ctx.fillStyle = g; SA.circle(ctx, x, y - r * 0.6, r); ctx.fill(); ctx.restore();
+        } else {
+          ctx.fillStyle = 'rgba(14,10,60,0.55)'; ctx.beginPath(); ctx.arc(x, y - r * 0.72, r * 0.94, Math.PI * 0.86, Math.PI * 2.14); ctx.closePath(); ctx.fill();
+        }
+        SA.pill(ctx, '🏠 Cosmo\'s Base', x, y - r * 1.95 - 16 * k, 18 * k, { color: '#4a2d00', edge: '#fff6c8', bgTop: '#ffe680', bg: '#ffc21f', weight: 900 });
+        return;
+      }
       ctx.fillStyle = '#5b5296';
       SA.rrect(ctx, x - r - 10 * k, y - 18 * k, (r + 10 * k) * 2, 26 * k, 10 * k); ctx.fill();
       // Warm room inside the glass.
@@ -839,6 +858,7 @@
     drawDish(ctx, t) {
       const k = this.k, x = this.dish.x, y = this.groundY(x);
       // Tripod legs and a mast.
+      if (SA.art.prop(ctx, 'pr-radio', x, y + 8 * k, 88 * k)) { /* painted dish */ } else {
       ctx.strokeStyle = '#9d95cf';
       ctx.lineWidth = 5 * k;
       ctx.beginPath();
@@ -862,6 +882,7 @@
       ctx.fillStyle = Math.sin(t * 4) > 0 ? '#ff6b8b' : '#7a2440';
       SA.circle(ctx, 0, -32 * k, 5 * k); ctx.fill();
       ctx.restore();
+      }
       for (const p of this.pings) {
         ctx.strokeStyle = 'rgba(127,232,255,' + (1 - p.t / 1.6) + ')';
         ctx.lineWidth = 3;
@@ -920,6 +941,7 @@
     // The greenhouse: a little glass house showing the plants growing in its three pots.
     drawGreenhouse(ctx, t) {
       const k = this.k, g = this.green, x = g.x, y = this.groundY(x) + 4 * k, r = g.r, h = r * 0.75;
+      if (SA.art.prop(ctx, 'pr-green', x, y + 8 * k, r * 2.7)) { /* painted greenhouse */ } else {
       ctx.fillStyle = '#5b5296';
       SA.rrect(ctx, x - r - 6 * k, y - 12 * k, (r + 6 * k) * 2, 18 * k, 7 * k); ctx.fill();
       // Inside: soft pink grow light and the plants.
@@ -964,6 +986,7 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx.lineWidth = 4 * k;
       ctx.beginPath(); ctx.arc(x, y - h, r * 0.82, Math.PI * 1.15, Math.PI * 1.4); ctx.stroke();
+      }
       // A water drop when a plant is thirsty, sparkles when one is in bloom.
       const thirsty = SA.gardenThirsty && SA.gardenThirsty(), bloom = SA.gardenBloom && SA.gardenBloom();
       if (thirsty || bloom) {
@@ -1003,6 +1026,7 @@
     // Cosmo's telescope (tap it for the Night Sky).
     drawScope(ctx, t) {
       const k = this.k, x = this.scope.x, y = this.groundY(x);
+      if (SA.art.prop(ctx, 'pr-scope', x + 4 * k, y + 6 * k, 96 * k)) { /* painted telescope */ } else {
       ctx.strokeStyle = '#9d95cf';
       ctx.lineWidth = 4 * k;
       ctx.lineCap = 'round';
@@ -1025,6 +1049,7 @@
       ctx.fillStyle = '#ffd84d';
       ctx.fillRect(-4 * k, -9 * k, 6 * k, 18 * k);
       ctx.restore();
+      }
       // A soft twinkle above it says "tap me".
       const tw = 0.5 + 0.5 * Math.sin(t * 3);
       ctx.fillStyle = 'rgba(255,240,170,' + (0.4 + 0.5 * tw) + ')';

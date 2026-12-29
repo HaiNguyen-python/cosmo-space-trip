@@ -244,6 +244,8 @@
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t;
       // Dusk sky over a hill, with the first stars coming out.
+      const painted = SA.art.cover(ctx, 'bg-camp', 0.74, this.ground);
+      if (painted) this.stars.draw(ctx, t, 0, this.ground * 0.5); else {
       const sky = ctx.createLinearGradient(0, 0, 0, this.ground);
       sky.addColorStop(0, '#141a4a'); sky.addColorStop(0.7, '#3b3a8c'); sky.addColorStop(1, '#8a6fc4');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, this.ground + 2);
@@ -260,7 +262,8 @@
       ctx.beginPath();
       for (const b of this.grass) { const gx = b.x * W, gy = this.ground + 8 + b.y * (H - this.ground - 12); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.sin(t + b.x * 9) * 2, gy - b.h); }
       ctx.stroke();
-      this.drawCamp(ctx, t);
+      }
+      if (!painted) this.drawCamp(ctx, t);
       this.drawBadges(ctx, t);
       if (this.phase === 'sky' || this.phase === 'skyDone') this.drawSky(ctx, t);
       else this.drawCosmo(ctx, t);

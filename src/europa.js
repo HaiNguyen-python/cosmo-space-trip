@@ -282,8 +282,20 @@
       ig.addColorStop(1, '#24508f');
       ctx.fillStyle = ig;
       ctx.fillRect(0, Math.max(0, top), W, Math.min(H, bottom) - Math.max(0, top));
+      if (SA.art.ok('tex-ice')) {
+        // Real-looking ice, with the same light-to-deep colours laid over it.
+        const sz = SA.art.size('tex-ice'), th = W * sz[1] / sz[0];
+        ctx.save(); ctx.beginPath(); ctx.rect(0, Math.max(0, top), W, Math.max(0, Math.min(H, bottom) - Math.max(0, top))); ctx.clip();
+        for (let i = Math.max(0, Math.floor(-top / th)); top + i * th < H; i++) {
+          ctx.save(); ctx.translate(0, top + i * th + (i & 1 ? th : 0)); if (i & 1) ctx.scale(1, -1);
+          SA.art.prop(ctx, 'tex-ice', W / 2, th, W, th); ctx.restore();
+        }
+        ctx.globalAlpha = 0.58; ctx.fillStyle = ig; ctx.fillRect(0, Math.max(0, top), W, H); ctx.restore();
+      }
+      const plain = SA.art.ok('bg-europa') && top > -120;
+      if (plain) SA.art.band(ctx, 'bg-europa', W * 0.1, top - H * 0.12, H * 0.2, 0, 0.45);
       // The surface: a gently curved edge with reddish cracks across it.
-      if (top > -20) {
+      if (top > -20 && !plain) {
         ctx.fillStyle = '#efe6d6';
         ctx.beginPath();
         ctx.moveTo(0, top + 8);
@@ -387,6 +399,22 @@
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(s * (o.dir || 1), s);
+      if (SA.art.ok('pr-sub')) {
+        const w = 124, h = w * 313 / 358, cx = (0.53 - 0.5) * w, y1 = h * 0.4, cy = y1 - h + 0.625 * h;
+        if (o.nose != null) {
+          ctx.fillStyle = SA.rgba('#ff7a3d', 0.5 + 0.5 * o.nose);
+          ctx.beginPath(); ctx.moveTo(48, -10); ctx.lineTo(76, 4); ctx.lineTo(48, 18); ctx.closePath(); ctx.fill();
+        }
+        SA.art.prop(ctx, 'pr-sub', 0, y1, w);
+        ctx.fillStyle = '#16204a'; SA.circle(ctx, cx, cy, 14); ctx.fill();
+        ctx.save(); SA.circle(ctx, cx, cy, 14); ctx.clip();
+        SA.drawCosmo(ctx, cx, cy + 7, 0.3, { t, noBob: true, hat: 'none', mood: this.phase === 'visit' ? 'joy' : null });
+        ctx.restore();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)'; SA.ellipse(ctx, cx - 5, cy - 8, 5, 2.6, -0.6); ctx.fill();
+        if (o.lamp) { ctx.fillStyle = 'rgba(255,251,224,0.85)'; SA.ellipse(ctx, 58, 4, 4, 9); ctx.fill(); }
+        ctx.restore();
+        return;
+      }
       // Propeller.
       ctx.fillStyle = '#8a93ad';
       const pr = Math.sin(t * 30) * 9;
@@ -434,6 +462,10 @@
 
     drawOcean(ctx) {
       const W = SA.W, H = SA.H, t = this.t, s = this.sub;
+      if (SA.art.ok('bg-ocean')) {
+        const sz = SA.art.size('bg-ocean');
+        SA.art.prop(ctx, 'bg-ocean', W / 2, H, Math.max(W, H * sz[0] / sz[1]), H);
+      } else {
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#16508f');
       g.addColorStop(0.5, '#0c3268');
@@ -468,6 +500,7 @@
       ctx.lineTo(W, H);
       ctx.closePath();
       ctx.fill();
+      }
       // Drifting ice flakes.
       ctx.fillStyle = 'rgba(220,240,255,0.55)';
       for (const f of this.flakes) {

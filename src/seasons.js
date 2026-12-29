@@ -231,13 +231,23 @@
       ctx.clip();
       // Sky: brighter and bluer when the Sun is high.
       const hi = (lean + 1) / 2;
+      const quad = { spring: [0, 0], summer: [1, 0], autumn: [0, 1], winter: [1, 1] }[s], sz = SA.art.size('bg-seasons');
+      if (sz) {
+        const qw = sz[0] / 2, qh = sz[1] / 2, k = Math.max(w.w / qw, w.h / qh);
+        ctx.save();
+        ctx.translate(w.x - qw * k / 2 - quad[0] * qw * k, y0 + w.h - qh * k - quad[1] * qh * k);
+        ctx.beginPath(); ctx.rect(quad[0] * qw * k, quad[1] * qh * k, qw * k, qh * k); ctx.clip();
+        SA.art.prop(ctx, 'bg-seasons', sz[0] * k / 2, sz[1] * k, sz[0] * k);
+        ctx.restore();
+      } else {
       const sky = ctx.createLinearGradient(0, y0, 0, horizon);
       sky.addColorStop(0, s === 'winter' ? '#9fb7d8' : 'rgb(' + Math.round(80 - hi * 30) + ',' + Math.round(150 + hi * 30) + ',' + Math.round(225 + hi * 20) + ')');
       sky.addColorStop(1, s === 'winter' ? '#e4ecf7' : '#d6f0ff');
       ctx.fillStyle = sky;
       ctx.fillRect(x0, y0, w.w, w.h);
+      }
       // The Sun: high in summer, low in winter, with its path over the day as a faint arc.
-      const sunY = horizon - (0.18 + 0.6 * hi) * (horizon - y0), sunX = x0 + w.w * 0.3;
+      const sunY = horizon - (0.18 + 0.6 * hi) * (horizon - y0), sunX = x0 + w.w * (sz ? 0.5 : 0.3);
       ctx.strokeStyle = 'rgba(255,255,255,0.35)';
       ctx.setLineDash([4, 6]);
       ctx.lineWidth = 2;
@@ -248,6 +258,7 @@
       ctx.fillStyle = '#ffd84d';
       SA.circle(ctx, sunX, sunY, w.w * 0.055); ctx.fill();
       // Ground: green grass, or snow in winter.
+      if (sz) { /* house and tree are in the picture */ } else {
       ctx.fillStyle = s === 'winter' ? '#f4f8ff' : s === 'autumn' ? '#8dbb5a' : '#6fcf6a';
       ctx.fillRect(x0, horizon, w.w, w.h);
       // A house.
@@ -276,6 +287,7 @@
           ctx.fillStyle = '#ffb3d1';
           for (let i = 0; i < 9; i++) { SA.circle(ctx, tx + Math.cos(i * 2.4) * th * 0.28, horizon - th * 0.88 + Math.sin(i * 1.7) * th * 0.2, th * 0.045); ctx.fill(); }
         }
+      }
       }
       // Falling leaves or snow.
       for (const l of this.leaves) {

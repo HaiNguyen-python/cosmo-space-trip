@@ -530,3 +530,8 @@ Goal: find anything that works badly, fix it, and make the science better for le
   longer breaths, so children learning English can follow. Song lines still fit their bars.
 - The device voice (used when a sentence has no clip) speaks at about 80% speed with longer pauses between sentences.
 - `voice/config.json` holds the settings for a new recording in Guy's friendly style (docs/VOICE.md).
+
+## Version 2.4.0 (2026-12-30): painted places
+- The simple drawn scenes (camp, Mars, Mars base, Titan, greenhouse, space station, Mercury, seasons, workshop, Europa,
+  Venus clouds, home base) now use painted pictures made in Google Flow: `art/bg-*`, `art/tex-*` and `art/pr-*`.
+- `SA.art` in src/draw.js draws them (cover, band, prop, tint). The drawn versions stay as a fallback until a picture has loaded.

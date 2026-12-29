@@ -195,6 +195,9 @@
       ctx.translate(Math.sin(t * 60) * sh, Math.cos(t * 50) * sh);
 
       // Butterscotch Martian sky.
+      const pan = SA.clamp(camX * 0.035, 0, 260) - 130;
+      const far = SA.art.cover(ctx, 'bg-mars', 0.8, H * 0.75, 260, pan, true);
+      if (far) { /* painted sky, volcano and mesas */ } else {
       const sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, '#d98f62');
       sky.addColorStop(0.6, '#f0c49a');
@@ -207,10 +210,15 @@
       SA.circle(ctx, W * 0.82, H * 0.17, 46); ctx.fill();
       ctx.fillStyle = '#fffaf0';
       SA.circle(ctx, W * 0.82, H * 0.17, 22); ctx.fill();
+      }
       this.drawMoon(ctx, W * 0.2 - camX * 0.01, H * 0.14, 16, 'Phobos');
       this.drawMoon(ctx, W * 0.48 - camX * 0.006, H * 0.09, 9, 'Deimos');
 
       // Olympus Mons far away: a huge, gently sloped shield volcano.
+      if (far) {
+        const s = SA.art.size('bg-mars'), wide = Math.max(W + 260, H * 0.75 / 0.8 / s[1] * s[0]);
+        SA.label(ctx, 'Olympus Mons', W / 2 + wide * 0.185 - pan, Math.max(82, H * 0.75 - wide * s[1] / s[0] * 0.5), 17, '#7a3a24', { stroke: 'rgba(255,235,210,0.8)', strokeW: 4 });
+      } else {
       const ox = W * 0.75 - camX * 0.05;
       ctx.fillStyle = '#d9997a';
       ctx.beginPath();
@@ -233,7 +241,7 @@
       ctx.lineTo(W, H);
       ctx.closePath();
       ctx.fill();
-
+      }
       // Dust devils: little whirlwinds that wander across Mars.
       for (const d of this.devils) {
         const span = W + 600;
@@ -255,13 +263,19 @@
       ctx.lineTo(camX + W + 20, H + 20);
       ctx.closePath();
       ctx.fill();
+      // Painted soil and craters, cut to the shape of the ground.
+      if (SA.art.ok('tex-mars')) {
+        ctx.save(); ctx.clip(); ctx.translate(camX, 0);
+        SA.art.band(ctx, 'tex-mars', camX, H * 0.62, H * 0.62, 0.1, 1);
+        ctx.restore();
+      }
       ctx.strokeStyle = '#e48b62';
       ctx.lineWidth = 4;
       ctx.beginPath();
       for (let x = camX - 20; x <= camX + W + 20; x += 12) ctx.lineTo(x, this.groundY(x));
       ctx.stroke();
 
-      for (const p of this.pebbles) {
+      for (const p of SA.art.ok('tex-mars') ? [] : this.pebbles) {
         if (p.x < camX - 20 || p.x > camX + W + 20) continue;
         ctx.fillStyle = p.c;
         SA.ellipse(ctx, p.x, this.groundY(p.x) + p.d, p.s, p.s * 0.6);
@@ -394,6 +408,22 @@
       ctx.save();
       ctx.translate(r.x, r.y);
       ctx.rotate(r.ang);
+      if (SA.art.ok('pr-rover')) {
+        // The painted rover; its three wheels are cut out again and turned.
+        const w = 132, sz = SA.art.size('pr-rover'), h = w * sz[1] / sz[0], y0 = 3 - h;
+        SA.art.prop(ctx, 'pr-rover', 0, 3, w);
+        for (const [fx, fy, fr] of [[0.135, 0.86, 0.118], [0.47, 0.86, 0.118], [0.782, 0.86, 0.118]]) {
+          const cx = -w / 2 + fx * w, cy = y0 + fy * h;
+          ctx.save();
+          ctx.translate(cx, cy); ctx.rotate(r.wheel);
+          SA.circle(ctx, 0, 0, fr * w); ctx.clip();
+          SA.art.prop(ctx, 'pr-rover', -cx, 3 - cy, w);
+          ctx.restore();
+        }
+        ctx.restore();
+        this.drawRider(ctx, r, t, 78);
+        return;
+      }
       // Wheels and suspension.
       ctx.strokeStyle = '#59607a';
       ctx.lineWidth = 5;
@@ -434,10 +464,14 @@
       ctx.fillStyle = '#16204a';
       SA.circle(ctx, 42, -104, 4.5); ctx.fill();
       ctx.restore();
-      // Cosmo riding along, kept upright.
+      this.drawRider(ctx, r, t, 92);
+    }
+
+    // Cosmo riding along, kept upright.
+    drawRider(ctx, r, t, up) {
       const wow = !r.ground || this.cheerT > 0;
       const hop = this.cheerT > 0 ? Math.abs(Math.sin(this.cheerT * 10)) * 8 : 0;
-      SA.drawCosmo(ctx, r.x - 6, r.y - 92 - hop, 0.5, { t, mood: this.cheerT > 0 ? 'joy' : wow ? 'wow' : 'happy', wave: wow && !(this.cheerT > 0), noBob: true });
+      SA.drawCosmo(ctx, r.x - 6, r.y - up - hop, 0.5, { t, mood: this.cheerT > 0 ? 'joy' : wow ? 'wow' : 'happy', wave: wow && !(this.cheerT > 0), noBob: true });
     }
 
     drawProgress(ctx, r) {

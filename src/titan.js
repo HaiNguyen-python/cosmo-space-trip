@@ -307,6 +307,8 @@
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t, cam = this.cam, k = this.k;
       // An orange sky, darker above and pale near the horizon.
+      const far = SA.art.band(ctx, 'bg-titan', cam * 0.12, -H * 0.12, H * 1.12);
+      if (far) { ctx.fillStyle = 'rgba(255,190,110,0.14)'; ctx.fillRect(0, 0, W, H); } else {
       const sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, '#9a4f1c');
       sky.addColorStop(0.45, '#d98a3e');
@@ -321,6 +323,7 @@
       sg.addColorStop(1, 'rgba(255,220,160,0)');
       ctx.fillStyle = sg;
       SA.circle(ctx, sx, sy, 90 * k); ctx.fill();
+      }
       // Drifting haze bands.
       for (const h of this.haze) {
         const y = h.y * H + Math.sin(t * 0.2 + h.o) * 8;
@@ -331,8 +334,8 @@
         ctx.fillStyle = g;
         ctx.fillRect(0, y - h.h, W, h.h * 2);
       }
-      this.drawHills(ctx, 0.25, H * 0.66, 'rgba(150,80,40,0.45)', 38, 0.0021);
-      this.drawHills(ctx, 0.5, H * 0.72, 'rgba(120,62,30,0.6)', 30, 0.0034);
+      if (!far) this.drawHills(ctx, 0.25, H * 0.66, 'rgba(150,80,40,0.45)', 38, 0.0021);
+      if (!far) this.drawHills(ctx, 0.5, H * 0.72, 'rgba(120,62,30,0.6)', 30, 0.0034);
       this.drawCloud(ctx, t);
       this.drawGround(ctx, t);
       // The raindrops.
@@ -404,6 +407,7 @@
       ctx.lineTo(W, H);
       ctx.closePath();
       ctx.fill();
+      if (SA.art.ok('tex-titan')) { ctx.save(); ctx.clip(); SA.art.band(ctx, 'tex-titan', cam, H * 0.5, H * 0.7, 0.12, 1); ctx.restore(); }
       // Dune ridges: darker streaks along the crests.
       ctx.strokeStyle = 'rgba(60,32,14,0.35)';
       ctx.lineWidth = 3 * k;
@@ -549,6 +553,24 @@
       ctx.rotate(d.tilt);
       ctx.scale(k, k);
       ctx.lineCap = 'round';
+      if (SA.art.ok('pr-drone')) {
+        const w = 138, h = w * 247 / 446;
+        ctx.save(); ctx.translate(0, 0.02 * h);
+        SA.art.prop(ctx, 'pr-drone', 0, h * 0.54, w);
+        const cx = (0.533 - 0.5) * w, cy = (0.54 - 1) * h + 0.545 * h;
+        ctx.fillStyle = '#16204a'; SA.circle(ctx, cx, cy, 11); ctx.fill();
+        ctx.save(); SA.circle(ctx, cx, cy, 11); ctx.clip();
+        SA.drawCosmo(ctx, cx, cy + 6, 0.24, { t, noBob: true, hat: 'none', mood: this.phase === 'visit' ? 'joy' : null });
+        ctx.restore();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)'; SA.ellipse(ctx, cx - 4, cy - 6, 4, 2.2, -0.6); ctx.fill();
+        for (const rx of [0.205, 0.83]) {
+          const x0 = (rx - 0.5) * w, y0 = (0.54 - 1) * h + 0.13 * h;
+          ctx.fillStyle = 'rgba(235,240,255,' + 0.5 * d.spin + ')';
+          SA.ellipse(ctx, x0, y0, 30, 4 + Math.abs(Math.sin(t * 38)) * 2.5 * d.spin); ctx.fill();
+        }
+        ctx.restore(); ctx.restore();
+        return;
+      }
       // Skids and arms.
       ctx.strokeStyle = '#5d6984'; ctx.lineWidth = 4;
       ctx.beginPath();

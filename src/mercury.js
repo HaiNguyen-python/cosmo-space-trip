@@ -153,6 +153,7 @@
       SA.drawBody(ctx, 'sun', sx, sy, sr, { t });
 
       // Ground with scrolling craters.
+      if (SA.art.ok('bg-mercury')) SA.art.band(ctx, 'bg-mercury', this.dist + W, gy - 16, (H - gy) * 1.5 + 40, 0, 0.8); else {
       const g = ctx.createLinearGradient(0, gy, 0, H);
       g.addColorStop(0, '#9a9592');
       g.addColorStop(1, '#5e5a58');
@@ -169,7 +170,7 @@
       }
       ctx.fillStyle = '#b5b0ac';
       ctx.fillRect(0, gy - 3, W, 5);
-
+      }
       // Day, twilight and night lighting.
       const k = v => SA.clamp(v / W, 0, 1);
       const light = ctx.createLinearGradient(0, 0, W, 0);

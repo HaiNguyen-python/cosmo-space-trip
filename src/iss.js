@@ -479,6 +479,15 @@
     drawModule(ctx, room) {
       const W = SA.W, H = SA.H, t = this.t;
       const bx0 = W * 0.31, bx1 = W * 0.69, by0 = H * 0.31, by1 = H * 0.69;
+      const k = this.k, painted = SA.art.ok('bg-iss');
+      if (painted) {
+        // The bedroom is the same kind of module, seen from the other side.
+        ctx.save();
+        if (room === 2) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+        SA.art.cover(ctx, 'bg-iss', 0.5, H * 0.5, W * 0.3);
+        ctx.restore();
+        ctx.fillStyle = room === 2 ? 'rgba(90,100,190,0.22)' : 'rgba(255,255,255,0.1)'; ctx.fillRect(0, 0, W, H);
+      } else {
       const wall = (pts, c0, c1, gx0, gy0, gx1, gy1) => {
         const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
         g.addColorStop(0, c0); g.addColorStop(1, c1);
@@ -550,7 +559,9 @@
       ctx.bezierCurveTo(W * 0.63, H * 0.08 + Math.sin(t * 0.8) * 6, W * 0.68, H * 0.1, W * 0.67, by0 - 6);
       ctx.stroke();
       // The round hatch to the next room, with a peek of the next module's light.
+      }
       const hx = (bx0 + bx1) / 2, hy = (by0 + by1) / 2, hr = (by1 - by0) * 0.34;
+      if (painted) { /* the hatch is in the picture */ } else {
       ctx.fillStyle = '#5d6984';
       SA.circle(ctx, hx, hy, hr + 10 * k); ctx.fill();
       const hg = ctx.createRadialGradient(hx, hy, 2, hx, hy, hr);
@@ -560,6 +571,7 @@
       SA.circle(ctx, hx, hy, hr); ctx.fill();
       ctx.strokeStyle = '#3e4862'; ctx.lineWidth = 4;
       SA.circle(ctx, hx, hy, hr + 10 * k); ctx.stroke();
+      }
       // A little window with Earth sliding past (on the left wall in the bedroom, where the bag hangs right).
       const wx = room === 2 ? W * 0.11 : W * 0.85, wy = room === 2 ? H * 0.47 : H * 0.33, wr = 44 * k;
       ctx.fillStyle = '#5d6984';

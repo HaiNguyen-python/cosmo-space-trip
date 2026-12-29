@@ -526,6 +526,7 @@
         ctx.fillStyle = p;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
       }
+      if (SA.art.ok('tex-venus')) SA.art.cover(ctx, 'tex-venus', 0.5, H * 0.5);
       // Wispy streaks, like Venus's fast-moving upper clouds.
       ctx.strokeStyle = 'rgba(255,245,215,0.25)';
       ctx.lineCap = 'round';

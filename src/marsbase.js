@@ -342,10 +342,18 @@
     draw(ctx) {
       const W = SA.W, H = SA.H, t = this.t, dk = this.dark, st = SA.clamp(this.storm / 2, 0, 1);
       // Butterscotch day sky, deep blue night, brown storm.
+      const painted = SA.art.ok('bg-mars') && SA.art.ok('tex-mars');
+      if (painted) {
+        SA.art.cover(ctx, 'bg-mars', 0.8, this.ground + 14, 0, 0, true);
+        ctx.fillStyle = '#b4532f'; ctx.fillRect(0, this.ground + 12, W, H);
+        SA.art.band(ctx, 'tex-mars', 0, this.ground - 14, H - this.ground + 60, 0, 1);
+        if (dk > 0) { ctx.fillStyle = 'rgba(14,14,52,' + 0.72 * dk + ')'; ctx.fillRect(0, 0, W, H); }
+      } else {
       const sky = ctx.createLinearGradient(0, 0, 0, this.ground);
       sky.addColorStop(0, mix('#d98f62', '#0b1030', dk)); sky.addColorStop(1, mix('#f3cfa8', '#2a2350', dk));
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, this.ground + 2);
-      if (dk > 0.05) { ctx.globalAlpha = dk; this.stars.draw(ctx, t, 0); ctx.globalAlpha = 1; }
+      }
+      if (dk > 0.05) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, this.ground * 0.55); ctx.clip(); ctx.globalAlpha = dk; this.stars.draw(ctx, t, 0); ctx.restore(); }
       // Small, pale Sun by day; little Earth (a bright dot) by night.
       if (dk < 0.95) {
         ctx.globalAlpha = 1 - dk;
@@ -360,6 +368,7 @@
         ctx.globalAlpha = 1;
       }
       // Distant hills and the red ground.
+      if (painted) { /* mesas and soil are in the picture */ } else {
       ctx.fillStyle = mix('#cf7a54', '#3a2340', dk * 0.8);
       ctx.beginPath(); ctx.moveTo(0, this.ground + 4);
       for (let x = 0; x <= W + 20; x += 20) ctx.lineTo(x, this.ground - 20 - Math.sin(x * 0.006 + 1) * 26 - Math.sin(x * 0.017) * 10);
@@ -370,6 +379,7 @@
       for (const r of this.rocks) {
         ctx.fillStyle = r.c; ctx.globalAlpha = 1 - dk * 0.6;
         SA.ellipse(ctx, r.x * this.trayX, this.ground + 10 + r.y * (H - this.ground - 10), r.s, r.s * 0.55); ctx.fill();
+      }
       }
       ctx.globalAlpha = 1;
 
@@ -445,6 +455,32 @@
       ctx.scale(s, s);
       ctx.lineJoin = 'round';
       const ink = (c, w) => { ctx.strokeStyle = c || '#6b7189'; ctx.lineWidth = w || 3; ctx.stroke(); };
+      const PIC = { hab: ['hab', 128], solar: ['solar', 132], green: ['green', 126], drill: ['drill', 116], oxy: ['oxy', 92], dish: ['dish', 86], rover: ['garage', 118], shield: ['shield', 140], lab: ['lab', 104], pad: ['pad', 104] }[id];
+      const away = id === 'pad' && this.hop && this.hop.i === slot && !this.hop.landed;
+      if (PIC && !away && SA.art.prop(ctx, 'pr-' + PIC[0], 0, 6, PIC[1])) {
+        if (night) {
+          // Lamps on: a warm glow in front of the building.
+          ctx.globalCompositeOperation = 'lighter';
+          const lamp = ctx.createRadialGradient(0, -36, 4, 0, -36, 74);
+          lamp.addColorStop(0, id === 'green' ? 'rgba(255,120,220,0.5)' : 'rgba(255,200,110,0.42)'); lamp.addColorStop(1, 'rgba(255,180,90,0)');
+          ctx.fillStyle = lamp; SA.circle(ctx, 0, -36, 74); ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        const d = id === 'solar' ? this.dust[slot] || 0 : 0;
+        if (d > 0) { ctx.globalAlpha = d * 0.75; SA.art.tint(ctx, 'pr-solar', '#a0623c', 'source-atop', -66, 6 - 99.6, 132, 99.6); ctx.globalAlpha = 1; }
+        if (id === 'oxy') for (let i = 0; i < 4; i++) {
+          const k = (t * 0.6 + i / 4) % 1;
+          ctx.strokeStyle = 'rgba(190,240,255,' + (1 - k) + ')'; ctx.lineWidth = 2;
+          SA.circle(ctx, 14 + Math.sin(k * 6 + i) * 8, -96 - k * 46, 4 + k * 5); ctx.stroke();
+        }
+        if (id === 'dish') for (let i = 0; i < 3; i++) {
+          const k = (t * 0.7 + i / 3) % 1;
+          ctx.strokeStyle = 'rgba(255,240,170,' + (1 - k) * 0.8 + ')'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(-30, -112, 8 + k * 34, -Math.PI * 0.95, -Math.PI * 0.45); ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
       if (id === 'hab') {
         // A round white habitat with windows that glow at night.
         ctx.beginPath(); ctx.moveTo(-56, 0); ctx.lineTo(-56, -44); ctx.quadraticCurveTo(-56, -84, 0, -86); ctx.quadraticCurveTo(56, -84, 56, -44); ctx.lineTo(56, 0); ctx.closePath();
@@ -683,12 +719,15 @@
     drawLander(ctx, L, t) {
       ctx.save();
       ctx.translate(L.x, L.y);
+      if (!SA.art.ok('pr-lander')) {
       ctx.strokeStyle = '#6b7189'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(-20, -30); ctx.lineTo(-38, 0); ctx.moveTo(20, -30); ctx.lineTo(38, 0); ctx.stroke();
+      }
       if (!L.down) {
         const f = ctx.createLinearGradient(0, 0, 0, 50); f.addColorStop(0, 'rgba(255,240,170,0.95)'); f.addColorStop(1, 'rgba(255,120,60,0)');
         ctx.fillStyle = f; ctx.beginPath(); ctx.moveTo(-14, -6); ctx.lineTo(0, 46 + Math.sin(t * 40) * 6); ctx.lineTo(14, -6); ctx.closePath(); ctx.fill();
       }
+      if (SA.art.ok('pr-lander')) { SA.art.prop(ctx, 'pr-lander', 0, 4, 96); ctx.restore(); return; }
       ctx.fillStyle = '#eef1f8'; ctx.beginPath(); ctx.moveTo(-28, -8); ctx.lineTo(-22, -70); ctx.quadraticCurveTo(0, -96, 22, -70); ctx.lineTo(28, -8); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#6b7189'; ctx.lineWidth = 3; ctx.stroke();
       ctx.fillStyle = '#7fb8f0'; SA.circle(ctx, 0, -58, 10); ctx.fill(); ctx.stroke();
@@ -728,6 +767,7 @@
       f.addColorStop(0, 'rgba(255,240,170,0.95)'); f.addColorStop(1, 'rgba(255,120,60,0)');
       ctx.fillStyle = f; ctx.beginPath(); ctx.moveTo(-9, -2); ctx.lineTo(0, 44 * flame); ctx.lineTo(9, -2); ctx.closePath(); ctx.fill();
     }
+    if (SA.art.prop(ctx, 'pr-mrocket', 0, 2, 50)) { ctx.restore(); return; }
     ctx.fillStyle = '#ff5d6c';
     ctx.beginPath(); ctx.moveTo(-12, -20); ctx.lineTo(-22, 0); ctx.lineTo(-10, -4); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(12, -20); ctx.lineTo(22, 0); ctx.lineTo(10, -4); ctx.closePath(); ctx.fill();
