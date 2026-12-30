@@ -24,9 +24,9 @@
   // letter: the family's own words (kept for re-reading in the Space Journal).
   const CHAPTERS = [
     { from: ['dot'], when: () => !!SA.state.done.earth,
-      letter: 'Dear Cosmo, did you find a planet with water yet? I drew you a picture of Planet Zoop! Love, Dot. P.S. Wuzzle chewed your slippers again!',
+      letter: 'Dear Cosmo, did you find a planet with water yet? I drew you a picture of Planet Zoop! Love, Dot. P.S., Wuzzle chewed your slippers again!',
       lines: ['A space postcard from my little sister, Dot! 💌 Let me read it to you...',
-        '"Dear Cosmo, did you find a planet with water yet? I drew you a picture of Planet Zoop! Love, Dot. P.S. Wuzzle chewed your slippers again!" 🐾',
+        '"Dear Cosmo, did you find a planet with water yet? I drew you a picture of Planet Zoop! Love, Dot. P.S., Wuzzle chewed your slippers again!" 🐾',
         'Let\'s write back to Dot! Pick a card, and I\'ll tell her about that place. 🎴'],
       reply: (b, f) => 'Dear Dot, my best friend and I explored ' + b + '! ' + f + ' Love, Cosmo. 💚' },
     { from: ['grandma'], when: () => SA.MISSIONS.filter(id => SA.state.done[id]).length >= 3,

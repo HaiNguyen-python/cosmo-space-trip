@@ -535,3 +535,8 @@ Goal: find anything that works badly, fix it, and make the science better for le
 - The simple drawn scenes (camp, Mars, Mars base, Titan, greenhouse, space station, Mercury, seasons, workshop, Europa,
   Venus clouds, home base) now use painted pictures made in Google Flow: `art/bg-*`, `art/tex-*` and `art/pr-*`.
 - `SA.art` in src/draw.js draws them (cover, band, prop, tint). The drawn versions stay as a fallback until a picture has loaded.
+
+## Version 2.5.0 (2026-12-30): a new, natural voice
+- Every sentence was recorded again with a warm young voice that reads slowly by itself (docs/VOICE.md). The stretched clips are gone.
+- About 350 sentences that had no clip (they fell back to the device voice) now have one.
+- "You found 1 discovery", not "1 discoveries".

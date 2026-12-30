@@ -1265,7 +1265,7 @@ You took 2 of 5 photos!
 You took 3 of 5 photos!
 You took 4 of 5 photos!
 You found 0 discoveries and 0 diamonds!
-You found 0 discoveries and 1 diamonds!
+You found 0 discoveries and 1 diamond!
 You found 0 discoveries and 2 diamonds!
 You found 0 discoveries and 3 diamonds!
 You found 0 discoveries and 4 diamonds!
@@ -1305,49 +1305,49 @@ You found 0 discoveries and 37 diamonds!
 You found 0 discoveries and 38 diamonds!
 You found 0 discoveries and 39 diamonds!
 You found 0 discoveries and 40 diamonds!
-You found 1 discoveries and 0 diamonds!
-You found 1 discoveries and 1 diamonds!
-You found 1 discoveries and 2 diamonds!
-You found 1 discoveries and 3 diamonds!
-You found 1 discoveries and 4 diamonds!
-You found 1 discoveries and 5 diamonds!
-You found 1 discoveries and 6 diamonds!
-You found 1 discoveries and 7 diamonds!
-You found 1 discoveries and 8 diamonds!
-You found 1 discoveries and 9 diamonds!
-You found 1 discoveries and 10 diamonds!
-You found 1 discoveries and 11 diamonds!
-You found 1 discoveries and 12 diamonds!
-You found 1 discoveries and 13 diamonds!
-You found 1 discoveries and 14 diamonds!
-You found 1 discoveries and 15 diamonds!
-You found 1 discoveries and 16 diamonds!
-You found 1 discoveries and 17 diamonds!
-You found 1 discoveries and 18 diamonds!
-You found 1 discoveries and 19 diamonds!
-You found 1 discoveries and 20 diamonds!
-You found 1 discoveries and 21 diamonds!
-You found 1 discoveries and 22 diamonds!
-You found 1 discoveries and 23 diamonds!
-You found 1 discoveries and 24 diamonds!
-You found 1 discoveries and 25 diamonds!
-You found 1 discoveries and 26 diamonds!
-You found 1 discoveries and 27 diamonds!
-You found 1 discoveries and 28 diamonds!
-You found 1 discoveries and 29 diamonds!
-You found 1 discoveries and 30 diamonds!
-You found 1 discoveries and 31 diamonds!
-You found 1 discoveries and 32 diamonds!
-You found 1 discoveries and 33 diamonds!
-You found 1 discoveries and 34 diamonds!
-You found 1 discoveries and 35 diamonds!
-You found 1 discoveries and 36 diamonds!
-You found 1 discoveries and 37 diamonds!
-You found 1 discoveries and 38 diamonds!
-You found 1 discoveries and 39 diamonds!
-You found 1 discoveries and 40 diamonds!
+You found 1 discovery and 0 diamonds!
+You found 1 discovery and 1 diamond!
+You found 1 discovery and 2 diamonds!
+You found 1 discovery and 3 diamonds!
+You found 1 discovery and 4 diamonds!
+You found 1 discovery and 5 diamonds!
+You found 1 discovery and 6 diamonds!
+You found 1 discovery and 7 diamonds!
+You found 1 discovery and 8 diamonds!
+You found 1 discovery and 9 diamonds!
+You found 1 discovery and 10 diamonds!
+You found 1 discovery and 11 diamonds!
+You found 1 discovery and 12 diamonds!
+You found 1 discovery and 13 diamonds!
+You found 1 discovery and 14 diamonds!
+You found 1 discovery and 15 diamonds!
+You found 1 discovery and 16 diamonds!
+You found 1 discovery and 17 diamonds!
+You found 1 discovery and 18 diamonds!
+You found 1 discovery and 19 diamonds!
+You found 1 discovery and 20 diamonds!
+You found 1 discovery and 21 diamonds!
+You found 1 discovery and 22 diamonds!
+You found 1 discovery and 23 diamonds!
+You found 1 discovery and 24 diamonds!
+You found 1 discovery and 25 diamonds!
+You found 1 discovery and 26 diamonds!
+You found 1 discovery and 27 diamonds!
+You found 1 discovery and 28 diamonds!
+You found 1 discovery and 29 diamonds!
+You found 1 discovery and 30 diamonds!
+You found 1 discovery and 31 diamonds!
+You found 1 discovery and 32 diamonds!
+You found 1 discovery and 33 diamonds!
+You found 1 discovery and 34 diamonds!
+You found 1 discovery and 35 diamonds!
+You found 1 discovery and 36 diamonds!
+You found 1 discovery and 37 diamonds!
+You found 1 discovery and 38 diamonds!
+You found 1 discovery and 39 diamonds!
+You found 1 discovery and 40 diamonds!
 You found 2 discoveries and 0 diamonds!
-You found 2 discoveries and 1 diamonds!
+You found 2 discoveries and 1 diamond!
 You found 2 discoveries and 2 diamonds!
 You found 2 discoveries and 3 diamonds!
 You found 2 discoveries and 4 diamonds!
@@ -1388,7 +1388,7 @@ You found 2 discoveries and 38 diamonds!
 You found 2 discoveries and 39 diamonds!
 You found 2 discoveries and 40 diamonds!
 You found 3 discoveries and 0 diamonds!
-You found 3 discoveries and 1 diamonds!
+You found 3 discoveries and 1 diamond!
 You found 3 discoveries and 2 diamonds!
 You found 3 discoveries and 3 diamonds!
 You found 3 discoveries and 4 diamonds!
@@ -1429,7 +1429,7 @@ You found 3 discoveries and 38 diamonds!
 You found 3 discoveries and 39 diamonds!
 You found 3 discoveries and 40 diamonds!
 You found 4 discoveries and 0 diamonds!
-You found 4 discoveries and 1 diamonds!
+You found 4 discoveries and 1 diamond!
 You found 4 discoveries and 2 diamonds!
 You found 4 discoveries and 3 diamonds!
 You found 4 discoveries and 4 diamonds!
@@ -1470,7 +1470,7 @@ You found 4 discoveries and 38 diamonds!
 You found 4 discoveries and 39 diamonds!
 You found 4 discoveries and 40 diamonds!
 You found 5 discoveries and 0 diamonds!
-You found 5 discoveries and 1 diamonds!
+You found 5 discoveries and 1 diamond!
 You found 5 discoveries and 2 diamonds!
 You found 5 discoveries and 3 diamonds!
 You found 5 discoveries and 4 diamonds!
@@ -1660,3 +1660,163 @@ THE MAGIC OCTOPUS!
 Your home is on the north half of Earth.
 Your home is on the south half of Earth.
 Plants grow a little more each day you water them (twice as fast for Little Explorers!).
+# Built from the date and from names (sky-today.js, viewer.js), 2027 to 2031
+The Quadrantid meteor shower is at its best in 2 days! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+Tonight the Moon is half a Moon: a Last Quarter!
+The Quadrantid meteor shower is at its best in 1 day! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+Tonight the Moon is a thin smile: a Waning Crescent!
+The Quadrantid meteor shower is at its best tonight! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Quadrantid meteor shower is at its best this week! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+Tonight the Moon is hiding: a New Moon!
+Tonight the Moon is a thin smile: a Waxing Crescent!
+Tonight the Moon is half a Moon: a First Quarter!
+On this day in 2005, the Huygens probe landed on Saturn's moon Titan! That was 22 years ago.
+Tonight the Moon is almost full: a Waxing Gibbous!
+Tonight the Moon is a big round full Moon: a Full Moon!
+Tonight the Moon is a bit less than full: a Waning Gibbous!
+On this day in 1930, Clyde Tombaugh found Pluto! That was 97 years ago.
+On this day in 1781, William Herschel found the planet Uranus! That was 246 years ago.
+Around today, day and night are about the same length all over the world! It's called an equinox.
+On this day in 1961, Yuri Gagarin became the first person to fly in space! That was 66 years ago.
+The Lyrid meteor shower is at its best in 7 days! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best in 6 days! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best in 5 days! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best in 4 days! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best in 3 days! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best in 2 days! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best in 1 day! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best tonight! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Lyrid meteor shower is at its best this week! People have watched this one for more than 2,000 years! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+On this day in 1990, the Hubble Space Telescope was launched! That was 37 years ago.
+The Eta Aquariid meteor shower is at its best in 7 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best in 6 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best in 5 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best in 4 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best in 3 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best in 2 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best in 1 day! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best tonight! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Eta Aquariid meteor shower is at its best this week! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+Around today is the longest day of the year where you live! It's called a solstice. Earth's tilt makes the seasons.
+On this day in 1969, Neil Armstrong and Buzz Aldrin walked on the Moon! That was 58 years ago.
+The Perseid meteor shower is at its best in 7 days! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best in 6 days! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best in 5 days! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best in 4 days! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best in 3 days! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best in 2 days! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best in 1 day! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best tonight! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Perseid meteor shower is at its best this week! One of the best showers of the year, on warm summer nights. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+On this day in 1977, Voyager 2 set off on its trip to the giant planets! That was 50 years ago.
+On this day in 1977, Voyager 1 set off. Today it is the farthest spacecraft from Earth! That was 50 years ago.
+On this day in 1846, astronomers first spotted Neptune, right where maths said it would be! That was 181 years ago.
+On this day in 1957, Sputnik, the very first satellite, was launched! That was 70 years ago.
+The Orionid meteor shower is at its best in 7 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best in 6 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best in 5 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best in 4 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best in 3 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best in 2 days! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best in 1 day! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best tonight! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Orionid meteor shower is at its best this week! Its shooting stars are tiny bits of dust from Halley's Comet! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+On this day in 2000, the first crew moved into the International Space Station! That was 27 years ago.
+The Leonid meteor shower is at its best in 7 days! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best in 6 days! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best in 5 days! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best in 4 days! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best in 3 days! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best in 2 days! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best in 1 day! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best tonight! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Leonid meteor shower is at its best this week! Its shooting stars are some of the fastest of all! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 7 days! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 6 days! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 5 days! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 4 days! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 3 days! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 2 days! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best in 1 day! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best tonight! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Geminid meteor shower is at its best this week! Often the best shower of the whole year! Ask a grown-up to watch for shooting stars with you, somewhere dark.
+Around today is the longest night of the year where you live! It's called a solstice. Earth's tilt makes the seasons.
+On this day in 1968, the Apollo 8 astronauts took the famous "Earthrise" photo! That was 59 years ago.
+The Quadrantid meteor shower is at its best in 7 days! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Quadrantid meteor shower is at its best in 6 days! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Quadrantid meteor shower is at its best in 5 days! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Quadrantid meteor shower is at its best in 4 days! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+The Quadrantid meteor shower is at its best in 3 days! One of the strongest showers, but only for a few hours. Ask a grown-up to watch for shooting stars with you, somewhere dark.
+On this day in 2005, the Huygens probe landed on Saturn's moon Titan! That was 23 years ago.
+On this day in 1930, Clyde Tombaugh found Pluto! That was 98 years ago.
+On this day in 1781, William Herschel found the planet Uranus! That was 247 years ago.
+On this day in 1961, Yuri Gagarin became the first person to fly in space! That was 67 years ago.
+On this day in 1990, the Hubble Space Telescope was launched! That was 38 years ago.
+On this day in 1969, Neil Armstrong and Buzz Aldrin walked on the Moon! That was 59 years ago.
+On this day in 1977, Voyager 2 set off on its trip to the giant planets! That was 51 years ago.
+On this day in 1977, Voyager 1 set off. Today it is the farthest spacecraft from Earth! That was 51 years ago.
+On this day in 1846, astronomers first spotted Neptune, right where maths said it would be! That was 182 years ago.
+On this day in 1957, Sputnik, the very first satellite, was launched! That was 71 years ago.
+On this day in 2000, the first crew moved into the International Space Station! That was 28 years ago.
+On this day in 1968, the Apollo 8 astronauts took the famous "Earthrise" photo! That was 60 years ago.
+On this day in 2005, the Huygens probe landed on Saturn's moon Titan! That was 24 years ago.
+On this day in 1930, Clyde Tombaugh found Pluto! That was 99 years ago.
+On this day in 1781, William Herschel found the planet Uranus! That was 248 years ago.
+On this day in 1961, Yuri Gagarin became the first person to fly in space! That was 68 years ago.
+On this day in 1990, the Hubble Space Telescope was launched! That was 39 years ago.
+On this day in 1969, Neil Armstrong and Buzz Aldrin walked on the Moon! That was 60 years ago.
+On this day in 1977, Voyager 2 set off on its trip to the giant planets! That was 52 years ago.
+On this day in 1977, Voyager 1 set off. Today it is the farthest spacecraft from Earth! That was 52 years ago.
+On this day in 1846, astronomers first spotted Neptune, right where maths said it would be! That was 183 years ago.
+On this day in 1957, Sputnik, the very first satellite, was launched! That was 72 years ago.
+On this day in 2000, the first crew moved into the International Space Station! That was 29 years ago.
+On this day in 1968, the Apollo 8 astronauts took the famous "Earthrise" photo! That was 61 years ago.
+On this day in 2005, the Huygens probe landed on Saturn's moon Titan! That was 25 years ago.
+On this day in 1930, Clyde Tombaugh found Pluto! That was 100 years ago.
+On this day in 1781, William Herschel found the planet Uranus! That was 249 years ago.
+On this day in 1961, Yuri Gagarin became the first person to fly in space! That was 69 years ago.
+On this day in 1990, the Hubble Space Telescope was launched! That was 40 years ago.
+On this day in 1969, Neil Armstrong and Buzz Aldrin walked on the Moon! That was 61 years ago.
+On this day in 1977, Voyager 2 set off on its trip to the giant planets! That was 53 years ago.
+On this day in 1977, Voyager 1 set off. Today it is the farthest spacecraft from Earth! That was 53 years ago.
+On this day in 1846, astronomers first spotted Neptune, right where maths said it would be! That was 184 years ago.
+On this day in 1957, Sputnik, the very first satellite, was launched! That was 73 years ago.
+On this day in 2000, the first crew moved into the International Space Station! That was 30 years ago.
+On this day in 1968, the Apollo 8 astronauts took the famous "Earthrise" photo! That was 62 years ago.
+On this day in 2005, the Huygens probe landed on Saturn's moon Titan! That was 26 years ago.
+On this day in 1930, Clyde Tombaugh found Pluto! That was 101 years ago.
+On this day in 1781, William Herschel found the planet Uranus! That was 250 years ago.
+On this day in 1961, Yuri Gagarin became the first person to fly in space! That was 70 years ago.
+On this day in 1990, the Hubble Space Telescope was launched! That was 41 years ago.
+On this day in 1969, Neil Armstrong and Buzz Aldrin walked on the Moon! That was 62 years ago.
+On this day in 1977, Voyager 2 set off on its trip to the giant planets! That was 54 years ago.
+On this day in 1977, Voyager 1 set off. Today it is the farthest spacecraft from Earth! That was 54 years ago.
+On this day in 1846, astronomers first spotted Neptune, right where maths said it would be! That was 185 years ago.
+On this day in 1957, Sputnik, the very first satellite, was launched! That was 74 years ago.
+On this day in 2000, the first crew moved into the International Space Station! That was 31 years ago.
+On this day in 1968, the Apollo 8 astronauts took the famous "Earthrise" photo! That was 63 years ago.
+You have seen 1 of the 8 Moon shapes.
+You have seen 2 of the 8 Moon shapes.
+You have seen 3 of the 8 Moon shapes.
+You have seen 4 of the 8 Moon shapes.
+You have seen 5 of the 8 Moon shapes.
+You have seen 6 of the 8 Moon shapes.
+You have seen 7 of the 8 Moon shapes.
+Drag to turn the Sun, and tap the glowing pins!
+Drag to turn Mercury, and tap the glowing pins!
+Drag to turn Venus, and tap the glowing pins!
+Drag to turn Earth, and tap the glowing pins!
+Drag to turn Mars, and tap the glowing pins!
+Drag to turn the Asteroid Belt, and tap the glowing pins!
+Drag to turn Jupiter, and tap the glowing pins!
+Drag to turn Europa, and tap the glowing pins!
+Drag to turn Saturn, and tap the glowing pins!
+Drag to turn Titan, and tap the glowing pins!
+Drag to turn Uranus, and tap the glowing pins!
+Drag to turn Neptune, and tap the glowing pins!
+Drag to turn the Moon, and tap the glowing pins!
+Drag to turn Earth's Seasons, and tap the glowing pins!
+Drag to turn the Comet, and tap the glowing pins!
+Drag to turn the Space Station, and tap the glowing pins!
+Drag to turn Pluto, and tap the glowing pins!
+Drag to turn the Milky Way, and tap the glowing pins!

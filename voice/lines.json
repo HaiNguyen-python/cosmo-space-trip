@@ -1,5 +1,10 @@
 [
  {
+  "key": "d9df3b58r",
+  "text": ", and tap the glowing pins!",
+  "from": "code"
+ },
+ {
   "key": "c457f928v",
   "text": ", it's time for the PRIZE DOOR!",
   "from": "code"
@@ -1530,6 +1535,11 @@
   "from": "code"
  },
  {
+  "key": "a015f9c61f",
+  "text": "A comet is a ball of ice and dust with a long tail.",
+  "from": "code"
+ },
+ {
   "key": "9d25d0492g",
   "text": "A comet is a dirty snowball, as big as a mountain or a city, made of ice, rock and dust.",
   "from": "code"
@@ -1557,6 +1567,11 @@
  {
   "key": "3c9f419f1e",
   "text": "A comet's tail can be millions of kilometres long!",
+  "from": "code"
+ },
+ {
+  "key": "0bd3956e14",
+  "text": "A crater is a hole made by a space rock.",
   "from": "code"
  },
  {
@@ -1630,6 +1645,16 @@
   "from": "code"
  },
  {
+  "key": "44d7156c10",
+  "text": "A galaxy is a giant family of stars.",
+  "from": "code"
+ },
+ {
+  "key": "5a829ea61k",
+  "text": "A gas called methane gives Uranus its blue-green colour.",
+  "from": "code"
+ },
+ {
   "key": "a39a0afd1a",
   "text": "A gas called methane makes it look blue-green.",
   "from": "code"
@@ -1690,6 +1715,11 @@
   "from": "code"
  },
  {
+  "key": "4fdd434015",
+  "text": "A huge space rock made it long, long ago!",
+  "from": "code"
+ },
+ {
   "key": "184966bfe",
   "text": "a knitted hat!",
   "from": "code"
@@ -1745,6 +1775,11 @@
   "from": "code"
  },
  {
+  "key": "8ff2745313",
+  "text": "A mountain hides under the clouds here.",
+  "from": "code"
+ },
+ {
   "key": "d425e33a19",
   "text": "A new rocket landed with supplies from Earth!",
   "from": "code"
@@ -1765,6 +1800,11 @@
   "from": "code"
  },
  {
+  "key": "bfd430f0s",
+  "text": "A planet goes around a star.",
+  "from": "code"
+ },
+ {
   "key": "672b9fdb9",
   "text": "A planet?",
   "from": "extra"
@@ -1777,6 +1817,11 @@
  {
   "key": "be4d4d8ew",
   "text": "A postcard from my whole family!",
+  "from": "code"
+ },
+ {
+  "key": "29949dc11x",
+  "text": "A probe called Huygens floated down to Titan with parachutes in 2005!",
   "from": "code"
  },
  {
@@ -1832,6 +1877,16 @@
  {
   "key": "62603d91j",
   "text": "A rock from Phobos!",
+  "from": "code"
+ },
+ {
+  "key": "9941c200z",
+  "text": "A rocket carries people into space.",
+  "from": "code"
+ },
+ {
+  "key": "9266c60d15",
+  "text": "A rocket needs about 3 days to fly there!",
   "from": "code"
  },
  {
@@ -1925,6 +1980,11 @@
   "from": "code"
  },
  {
+  "key": "ffd23fa01l",
+  "text": "A space rock crashed here and splashed dust far and wide!",
+  "from": "code"
+ },
+ {
   "key": "6368c48ag",
   "text": "a space trumpet!",
   "from": "code"
@@ -1947,6 +2007,11 @@
  {
   "key": "bb9d58989",
   "text": "A sprout!",
+  "from": "code"
+ },
+ {
+  "key": "02f396dcy",
+  "text": "A star is a giant ball of hot gas.",
   "from": "code"
  },
  {
@@ -2025,6 +2090,11 @@
   "from": "extra"
  },
  {
+  "key": "d22e2d4b10",
+  "text": "About 100,000 galaxies belong to it!",
+  "from": "code"
+ },
+ {
   "key": "d0559eee9",
   "text": "About 16?",
   "from": "extra"
@@ -2047,6 +2117,11 @@
  {
   "key": "924d2c0f1v",
   "text": "About 7 out of every 10 parts of Earth are ocean, lakes and rivers.",
+  "from": "code"
+ },
+ {
+  "key": "c5cfdf5111",
+  "text": "About 8 billion people live on Earth.",
   "from": "code"
  },
  {
@@ -2300,9 +2375,29 @@
   "from": "code"
  },
  {
+  "key": "7a58725d14",
+  "text": "All the galaxies, all the stars, and us.",
+  "from": "code"
+ },
+ {
   "key": "487fd5b1j",
   "text": "All the same speed?",
   "from": "extra"
+ },
+ {
+  "key": "0dffa96512",
+  "text": "All the stars slowly travel around it!",
+  "from": "code"
+ },
+ {
+  "key": "b54189e31r",
+  "text": "All these stars are suns too, and they are very, very far away.",
+  "from": "code"
+ },
+ {
+  "key": "fb7945b816",
+  "text": "All those stars belong to one giant swirl.",
+  "from": "code"
  },
  {
   "key": "6e14a47cd",
@@ -2320,9 +2415,24 @@
   "from": "code"
  },
  {
+  "key": "408123921a",
+  "text": "An alien is a living thing from another world.",
+  "from": "code"
+ },
+ {
+  "key": "dea4f2e9u",
+  "text": "An astronaut travels in space.",
+  "from": "code"
+ },
+ {
   "key": "b6a511cbn",
   "text": "An ocean under the ice?",
   "from": "extra"
+ },
+ {
+  "key": "fc8b6d9c19",
+  "text": "An orbit is a path around something in space.",
+  "from": "code"
  },
  {
   "key": "d2b6eb119",
@@ -2332,6 +2442,11 @@
  {
   "key": "67f795c4y",
   "text": "And all around it are other stars.",
+  "from": "code"
+ },
+ {
+  "key": "6fefe91dx",
+  "text": "And all of it is in the Universe!",
   "from": "code"
  },
  {
@@ -2470,6 +2585,11 @@
   "from": "code"
  },
  {
+  "key": "b3280cc910",
+  "text": "Andromeda is the nearest big galaxy.",
+  "from": "code"
+ },
+ {
   "key": "3857d5acm",
   "text": "Another buzzer, quick!",
   "from": "code"
@@ -2482,6 +2602,11 @@
  {
   "key": "e2a712c2o",
   "text": "Another sunrise already!",
+  "from": "code"
+ },
+ {
+  "key": "128af53815",
+  "text": "Antarctica is the coldest place on Earth.",
   "from": "code"
  },
  {
@@ -2507,6 +2632,16 @@
  {
   "key": "d8b71bddg",
   "text": "Around the Moon?",
+  "from": "extra"
+ },
+ {
+  "key": "5d0ecc9e1n",
+  "text": "Around today is the longest day of the year where you live!",
+  "from": "extra"
+ },
+ {
+  "key": "86e1d12a1p",
+  "text": "Around today is the longest night of the year where you live!",
   "from": "extra"
  },
  {
@@ -2562,6 +2697,11 @@
  {
   "key": "1730c7bc1d",
   "text": "Astronauts live and work there, high above Earth.",
+  "from": "code"
+ },
+ {
+  "key": "05ad8c0by",
+  "text": "Astronauts live and work up there!",
   "from": "code"
  },
  {
@@ -2640,6 +2780,11 @@
   "from": "extra"
  },
  {
+  "key": "a9eea525g",
+  "text": "Aww, tiny Pluto!",
+  "from": "code"
+ },
+ {
   "key": "aed34409n",
   "text": "Back for more training?",
   "from": "code"
@@ -2705,6 +2850,11 @@
   "from": "extra"
  },
  {
+  "key": "9e15d33516",
+  "text": "Between the threads are huge empty spaces!",
+  "from": "code"
+ },
+ {
   "key": "5758115812",
   "text": "big explorers can try Expert missions!",
   "from": "code"
@@ -2750,6 +2900,11 @@
   "from": "code"
  },
  {
+  "key": "a71f95c96",
+  "text": "Boing!",
+  "from": "code"
+ },
+ {
   "key": "372223605",
   "text": "Bonk!",
   "from": "code"
@@ -2787,6 +2942,11 @@
  {
   "key": "d4114a5c5",
   "text": "Brrr!",
+  "from": "code"
+ },
+ {
+  "key": "40196fdbe",
+  "text": "Bubble shield!",
   "from": "code"
  },
  {
@@ -3560,6 +3720,11 @@
   "from": "code"
  },
  {
+  "key": "de9900ed15",
+  "text": "Catch the golden letters to spell a word.",
+  "from": "code"
+ },
+ {
   "key": "1a28c0a01j",
   "text": "Ceres, the biggest rock in the belt, is a dwarf planet.",
   "from": "code"
@@ -4080,6 +4245,11 @@
   "from": "code"
  },
  {
+  "key": "d7d702f28",
+  "text": "diamond!",
+  "from": "code"
+ },
+ {
   "key": "2f3abe279",
   "text": "diamonds!",
   "from": "code"
@@ -4157,6 +4327,11 @@
  {
   "key": "1c5deff01n",
   "text": "Don't forget the International Space Station next to Earth!",
+  "from": "code"
+ },
+ {
+  "key": "d13540c8q",
+  "text": "Don't go out in that rain!",
   "from": "code"
  },
  {
@@ -4335,6 +4510,96 @@
   "from": "code"
  },
  {
+  "key": "34e4230619",
+  "text": "Drag to turn Earth, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "544c15961j",
+  "text": "Drag to turn Earth's Seasons, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "cb69010a1a",
+  "text": "Drag to turn Europa, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "c7c0bed91b",
+  "text": "Drag to turn Jupiter, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "b074ee7f18",
+  "text": "Drag to turn Mars, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "60760b411b",
+  "text": "Drag to turn Mercury, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "2a7785151b",
+  "text": "Drag to turn Neptune, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "1b7b051019",
+  "text": "Drag to turn Pluto, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "e791cc091a",
+  "text": "Drag to turn Saturn, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "f28ac1811l",
+  "text": "Drag to turn the Asteroid Belt, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "9a474db71d",
+  "text": "Drag to turn the Comet, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "41437ca01h",
+  "text": "Drag to turn the Milky Way, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "8d6b79881c",
+  "text": "Drag to turn the Moon, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "9443ab651l",
+  "text": "Drag to turn the Space Station, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "54e52bbd1b",
+  "text": "Drag to turn the Sun, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "f34380bc19",
+  "text": "Drag to turn Titan, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "f4c188501a",
+  "text": "Drag to turn Uranus, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
+  "key": "ffbe495919",
+  "text": "Drag to turn Venus, and tap the glowing pins!",
+  "from": "extra"
+ },
+ {
   "key": "abac75b0q",
   "text": "Drag up and down to steer!",
   "from": "code"
@@ -4430,6 +4695,11 @@
   "from": "code"
  },
  {
+  "key": "a7c9b77d13",
+  "text": "Each side is longer than Earth is wide!",
+  "from": "code"
+ },
+ {
   "key": "8aaeea691r",
   "text": "Early birds: look east before sunrise for a thin crescent Moon.",
   "from": "code"
@@ -4462,6 +4732,21 @@
  {
   "key": "6d0c221213",
   "text": "Earth is closest to the Sun in January!",
+  "from": "code"
+ },
+ {
+  "key": "a30f2147t",
+  "text": "Earth is in the Solar System.",
+  "from": "code"
+ },
+ {
+  "key": "c0faf73a1f",
+  "text": "Earth is one of eight planets going around the Sun.",
+  "from": "code"
+ },
+ {
+  "key": "b9811890i",
+  "text": "Earth is our home.",
   "from": "code"
  },
  {
@@ -4557,6 +4842,11 @@
  {
   "key": "3c33d94b1h",
   "text": "Earth takes one whole year to go once around the Sun.",
+  "from": "code"
+ },
+ {
+  "key": "9b895bb7n",
+  "text": "Earth, our home planet!",
   "from": "code"
  },
  {
@@ -4660,6 +4950,16 @@
   "from": "code"
  },
  {
+  "key": "fd030d641m",
+  "text": "Europa is one of the smoothest worlds in the Solar System.",
+  "from": "code"
+ },
+ {
+  "key": "e338ac02p",
+  "text": "Europa is wrapped in ice.",
+  "from": "code"
+ },
+ {
   "key": "302b55ae7",
   "text": "Europa!",
   "from": "built"
@@ -4702,6 +5002,11 @@
  {
   "key": "250a38761c",
   "text": "Every day you come to camp, you earn a camp day.",
+  "from": "code"
+ },
+ {
+  "key": "c652630f14",
+  "text": "Every little dot here is a whole galaxy.",
   "from": "code"
  },
  {
@@ -4752,6 +5057,11 @@
  {
   "key": "95d7da8bh",
   "text": "Everybody's here!",
+  "from": "code"
+ },
+ {
+  "key": "b2303199t",
+  "text": "Everyone you know lives here.",
   "from": "code"
  },
  {
@@ -5025,6 +5335,11 @@
   "from": "code"
  },
  {
+  "key": "b2764f7f10",
+  "text": "Finland has more than 180,000 lakes!",
+  "from": "code"
+ },
+ {
   "key": "7d550c125",
   "text": "Fire?",
   "from": "extra"
@@ -5195,6 +5510,11 @@
   "from": "code"
  },
  {
+  "key": "dcd9671d11",
+  "text": "From here it is only a tiny blue dot!",
+  "from": "code"
+ },
+ {
   "key": "45a8e46d1t",
   "text": "From Mercury, it looks about 2 to 3 times bigger than from Earth.",
   "from": "code"
@@ -5232,6 +5552,16 @@
  {
   "key": "0a963e09f",
   "text": "Full screen (F)",
+  "from": "code"
+ },
+ {
+  "key": "28d6c59a1m",
+  "text": "Galaxies line up in long threads, like a giant spider web.",
+  "from": "code"
+ },
+ {
+  "key": "6d2ad2821a",
+  "text": "Galaxies, stars and planets are all inside it.",
   "from": "code"
  },
  {
@@ -5445,6 +5775,11 @@
   "from": "code"
  },
  {
+  "key": "89aa86fau",
+  "text": "Gravity pulls things together.",
+  "from": "code"
+ },
+ {
   "key": "2b08e6e8e",
   "text": "Great driving!",
   "from": "code"
@@ -5622,6 +5957,11 @@
  {
   "key": "275e72f5g",
   "text": "Hello from Mars!",
+  "from": "code"
+ },
+ {
+  "key": "6b9c650fe",
+  "text": "Hello, camels!",
   "from": "code"
  },
  {
@@ -6205,8 +6545,8 @@
   "from": "code"
  },
  {
-  "key": "79bed5a812",
-  "text": "I'm a little alien from far, far away.",
+  "key": "9f5f3c041i",
+  "text": "I'm a young astronaut from Planet Zoop, far, far away.",
   "from": "code"
  },
  {
@@ -6227,11 +6567,6 @@
  {
   "key": "16dad634b",
   "text": "I'm hungry!",
-  "from": "code"
- },
- {
-  "key": "719919cce",
-  "text": "I'm one, so...",
   "from": "code"
  },
  {
@@ -6258,6 +6593,11 @@
   "key": "60d3b4f3a",
   "text": "Ice cream?",
   "from": "extra"
+ },
+ {
+  "key": "4170bc5am",
+  "text": "Ice hides inside them!",
+  "from": "code"
  },
  {
   "key": "25df0a0da",
@@ -6295,6 +6635,11 @@
   "from": "code"
  },
  {
+  "key": "8eba7f92y",
+  "text": "Imagine waiting for your birthday!",
+  "from": "code"
+ },
+ {
   "key": "e43a53aaf",
   "text": "Impact craters!",
   "from": "code"
@@ -6322,6 +6667,11 @@
  {
   "key": "b00cb9ec2e",
   "text": "In 1982, Venera 13 landed on Venus and sent back the first color photos of its ground.",
+  "from": "code"
+ },
+ {
+  "key": "936d7da416",
+  "text": "In 1989, Voyager 2 saw a giant storm here.",
   "from": "code"
  },
  {
@@ -6420,6 +6770,11 @@
   "from": "code"
  },
  {
+  "key": "47c3c2101e",
+  "text": "In the far north, the summer Sun shines all night.",
+  "from": "code"
+ },
+ {
   "key": "b5f9ded5y",
   "text": "In the middle: A giant black hole.",
   "from": "extra"
@@ -6437,6 +6792,11 @@
  {
   "key": "bdca7b641x",
   "text": "In the science lab, astronauts look at Mars rocks under a microscope.",
+  "from": "code"
+ },
+ {
+  "key": "4add20dc18",
+  "text": "In the very middle hides a giant black hole.",
   "from": "code"
  },
  {
@@ -6477,6 +6837,11 @@
  {
   "key": "2fa61ee32f",
   "text": "Io's volcanoes shoot giant plumes of gas and dust hundreds of kilometres up into space!",
+  "from": "code"
+ },
+ {
+  "key": "00eecd9ba",
+  "text": "is bigger.",
   "from": "code"
  },
  {
@@ -7380,6 +7745,16 @@
   "from": "code"
  },
  {
+  "key": "a21b7ce2s",
+  "text": "It has very few big craters.",
+  "from": "code"
+ },
+ {
+  "key": "049513341g",
+  "text": "It is 11 kilometres high, taller than Mount Everest!",
+  "from": "code"
+ },
+ {
   "key": "724df0d41d",
   "text": "It is about 4 million times heavier than our Sun.",
   "from": "code"
@@ -7387,6 +7762,11 @@
  {
   "key": "b40ec9a9j",
   "text": "It is an ice giant.",
+  "from": "code"
+ },
+ {
+  "key": "04616ee711",
+  "text": "It is bigger and hotter than our Sun!",
   "from": "code"
  },
  {
@@ -7420,14 +7800,29 @@
   "from": "extra"
  },
  {
+  "key": "9430600c1b",
+  "text": "It is more than twice as high as Mount Everest!",
+  "from": "code"
+ },
+ {
   "key": "11ccc050e",
   "text": "It is on fire?",
   "from": "extra"
  },
  {
+  "key": "dc9fe867w",
+  "text": "It is our galaxy, the Milky Way!",
+  "from": "code"
+ },
+ {
   "key": "f6f0ffe6n",
   "text": "It is slowly shrinking?",
   "from": "extra"
+ },
+ {
+  "key": "ba9e5b951o",
+  "text": "It is so big that about one million Earths could fit inside.",
+  "from": "code"
  },
  {
   "key": "9d46747e1x",
@@ -7442,6 +7837,16 @@
  {
   "key": "d6ee98de1k",
   "text": "It is the farthest landing any spacecraft has ever made.",
+  "from": "code"
+ },
+ {
+  "key": "d9dcaebe1d",
+  "text": "It is the only moon with thick air like a planet!",
+  "from": "code"
+ },
+ {
+  "key": "18766c6417",
+  "text": "It is the only place we know that has life.",
   "from": "code"
  },
  {
@@ -7472,6 +7877,11 @@
  {
   "key": "493a7f101g",
   "text": "It looks blue-green because of a gas called methane.",
+  "from": "code"
+ },
+ {
+  "key": "441df8b01a",
+  "text": "It looks for signs of tiny life from long ago!",
   "from": "code"
  },
  {
@@ -7527,6 +7937,16 @@
  {
   "key": "824877121h",
   "text": "It makes something amazing: sunsets on Mars are BLUE!",
+  "from": "code"
+ },
+ {
+  "key": "8459fd051j",
+  "text": "It may hold twice as much water as all of Earth's seas!",
+  "from": "code"
+ },
+ {
+  "key": "a7ccf91312",
+  "text": "It means something like \"huge heaven\".",
   "from": "code"
  },
  {
@@ -7687,6 +8107,11 @@
  {
   "key": "506cbf61i",
   "text": "It will try again.",
+  "from": "code"
+ },
+ {
+  "key": "039901da1c",
+  "text": "It would stretch right across the United States!",
   "from": "code"
  },
  {
@@ -8100,6 +8525,11 @@
   "from": "code"
  },
  {
+  "key": "9094e3e32g",
+  "text": "Jupiter has glowing lights at its poles, like Earth's northern lights but much stronger!",
+  "from": "code"
+ },
+ {
   "key": "d0acee6417",
   "text": "Jupiter has more than 100 moons altogether.",
   "from": "code"
@@ -8177,6 +8607,16 @@
  {
   "key": "9432b6423k",
   "text": "Jupiter's moon Europa has an ice shell, and scientists think a salty ocean lies underneath, kept liquid by Jupiter squeezing it.",
+  "from": "code"
+ },
+ {
+  "key": "41da505c1j",
+  "text": "Jupiter's pull squeezes it and makes these long cracks!",
+  "from": "code"
+ },
+ {
+  "key": "dbf2b404t",
+  "text": "Jupiter's stripes are clouds.",
   "from": "code"
  },
  {
@@ -8275,6 +8715,11 @@
   "from": "code"
  },
  {
+  "key": "968ee4edv",
+  "text": "Laniakea is a word from Hawaii.",
+  "from": "code"
+ },
+ {
   "key": "d3984d20d",
   "text": "Last Quarter!",
   "from": "extra"
@@ -8282,6 +8727,11 @@
  {
   "key": "10352a2015",
   "text": "Last round, and it's worth DOUBLE points!",
+  "from": "code"
+ },
+ {
+  "key": "14243ab3l",
+  "text": "Later, it faded away!",
   "from": "code"
  },
  {
@@ -8297,6 +8747,11 @@
  {
   "key": "e919e2572x",
   "text": "Layers like these formed at the bottom of an old lake in Gale Crater, where the Curiosity rover explores.",
+  "from": "code"
+ },
+ {
+  "key": "8b8f09ecj",
+  "text": "learning right now!",
   "from": "code"
  },
  {
@@ -8495,6 +8950,11 @@
   "from": "code"
  },
  {
+  "key": "a1d044ee12",
+  "text": "Let's zoom out and see where it lives.",
+  "from": "code"
+ },
+ {
   "key": "0d7378edp",
   "text": "Let's zoom out even more!",
   "from": "code"
@@ -8510,6 +8970,21 @@
   "from": "code"
  },
  {
+  "key": "460486651l",
+  "text": "Light flies from Earth to the Moon in just over 1 second.",
+  "from": "code"
+ },
+ {
+  "key": "bf36a47e1l",
+  "text": "Light from Andromeda travels for about 2.5 million years.",
+  "from": "code"
+ },
+ {
+  "key": "5e513e751n",
+  "text": "Light from the nearest stars travels for more than 4 years.",
+  "from": "code"
+ },
+ {
   "key": "db6381201k",
   "text": "Light from the Sun takes about 8 minutes to reach Earth.",
   "from": "code"
@@ -8517,6 +8992,16 @@
  {
   "key": "b7527dfa2o",
   "text": "Light is the fastest thing there is, and it still takes about 100,000 years to cross our galaxy!",
+  "from": "code"
+ },
+ {
+  "key": "4a8d549b1g",
+  "text": "Light needs about 100,000 years to cross our galaxy.",
+  "from": "code"
+ },
+ {
+  "key": "c9dfd1391i",
+  "text": "Light needs about 500 million years to cross Laniakea.",
   "from": "code"
  },
  {
@@ -8667,6 +9152,11 @@
  {
   "key": "f0d6f9852l",
   "text": "Look for Mars in the night sky: it looks like a small orange-red \"star\" that hardly twinkles.",
+  "from": "code"
+ },
+ {
+  "key": "2b3f553dr",
+  "text": "Look for something smaller.",
   "from": "code"
  },
  {
@@ -8980,6 +9470,11 @@
   "from": "code"
  },
  {
+  "key": "c60811f4n",
+  "text": "Mars is the red planet.",
+  "from": "code"
+ },
+ {
   "key": "c79d4abe1i",
   "text": "Mars looks red because its dust is full of rusty iron.",
   "from": "code"
@@ -9037,6 +9532,11 @@
  {
   "key": "edaa4421t",
   "text": "Mercury has a huge iron core.",
+  "from": "code"
+ },
+ {
+  "key": "660d9b4a28",
+  "text": "Mercury has almost no air to burn up falling rocks, so it is covered in craters!",
   "from": "code"
  },
  {
@@ -9220,6 +9720,11 @@
   "from": "code"
  },
  {
+  "key": "2bbb85f313",
+  "text": "Monkeys, jaguars and parrots live here!",
+  "from": "code"
+ },
+ {
   "key": "f184ae404",
   "text": "Moon",
   "from": "code"
@@ -9290,6 +9795,11 @@
   "from": "code"
  },
  {
+  "key": "268ce3a11e",
+  "text": "More than 1,000 galaxies live close together here!",
+  "from": "code"
+ },
+ {
   "key": "2238605017",
   "text": "More than 1,300 Earths could fit inside it!",
   "from": "code"
@@ -9347,6 +9857,11 @@
  {
   "key": "5884ed511z",
   "text": "Move your arms super slowly, like you're floating on the space station.",
+  "from": "code"
+ },
+ {
+  "key": "442b0117o",
+  "text": "Move your finger to fly!",
   "from": "code"
  },
  {
@@ -9470,6 +9985,11 @@
   "from": "built"
  },
  {
+  "key": "9ec5d6401f",
+  "text": "Neil Armstrong and Buzz Aldrin landed here in 1969.",
+  "from": "code"
+ },
+ {
   "key": "5c6de9cf17",
   "text": "Neither half of Earth leans toward the Sun.",
   "from": "code"
@@ -9497,6 +10017,11 @@
  {
   "key": "e508fbe11e",
   "text": "Neptune has the fastest winds in the Solar System!",
+  "from": "code"
+ },
+ {
+  "key": "d335fbbf21",
+  "text": "Neptune has the fastest winds of all: more than 2,000 kilometres an hour!",
   "from": "code"
  },
  {
@@ -9630,6 +10155,11 @@
   "from": "code"
  },
  {
+  "key": "f4c7bd69b",
+  "text": "New record!",
+  "from": "code"
+ },
+ {
   "key": "19c76d904",
   "text": "New!",
   "from": "code"
@@ -9685,6 +10215,11 @@
   "from": "code"
  },
  {
+  "key": "f69fa81016",
+  "text": "No other explorers are learning right now.",
+  "from": "code"
+ },
+ {
   "key": "24d0cbd0h",
   "text": "No season at all?",
   "from": "extra"
@@ -9698,6 +10233,16 @@
   "key": "57d72d0as",
   "text": "No, they are very far apart?",
   "from": "extra"
+ },
+ {
+  "key": "b4ad2dcf1i",
+  "text": "Nobody has found any yet, but scientists keep looking!",
+  "from": "code"
+ },
+ {
+  "key": "bca4e423p",
+  "text": "Nobody has found one yet!",
+  "from": "code"
  },
  {
   "key": "ae6301451o",
@@ -9765,6 +10310,11 @@
   "from": "code"
  },
  {
+  "key": "8b78d7478",
+  "text": "Not yet!",
+  "from": "code"
+ },
+ {
   "key": "620fac5d2g",
   "text": "Nothing is sent anywhere unless a grown-up signs in to a HaiEduTech account in Settings.",
   "from": "code"
@@ -9825,13 +10375,28 @@
   "from": "code"
  },
  {
+  "key": "effeb2dc10",
+  "text": "Now our Sun is just one little star!",
+  "from": "code"
+ },
+ {
   "key": "8df1350at",
   "text": "Now tap the page to stamp it!",
   "from": "code"
  },
  {
+  "key": "572160abo",
+  "text": "Now the next bigger one.",
+  "from": "code"
+ },
+ {
   "key": "611a584f12",
   "text": "Now the tail is in FRONT of the comet!",
+  "from": "code"
+ },
+ {
+  "key": "57c0691em",
+  "text": "Now try the size game.",
   "from": "code"
  },
  {
@@ -9935,6 +10500,11 @@
   "from": "code"
  },
  {
+  "key": "7ff5a70c18",
+  "text": "Olympus Mons is the tallest volcano we know.",
+  "from": "code"
+ },
+ {
   "key": "9ee5ebf51s",
   "text": "Olympus Mons on Mars is the biggest volcano in the Solar System.",
   "from": "code"
@@ -9942,6 +10512,11 @@
  {
   "key": "f325b3ff2x",
   "text": "On a very dark night away from town lights, look for the Milky Way as a faint, milky band across the sky.",
+  "from": "code"
+ },
+ {
+  "key": "ae85ba321j",
+  "text": "On a very dark night you can see it with your own eyes!",
   "from": "code"
  },
  {
@@ -10003,6 +10578,66 @@
   "key": "2cd898bc1r",
   "text": "On the space station, plants grow under pink and purple lights.",
   "from": "code"
+ },
+ {
+  "key": "64e2480b1q",
+  "text": "On this day in 1781, William Herschel found the planet Uranus!",
+  "from": "extra"
+ },
+ {
+  "key": "23c7528c2j",
+  "text": "On this day in 1846, astronomers first spotted Neptune, right where maths said it would be!",
+  "from": "extra"
+ },
+ {
+  "key": "9110f09f1c",
+  "text": "On this day in 1930, Clyde Tombaugh found Pluto!",
+  "from": "extra"
+ },
+ {
+  "key": "ce730a731x",
+  "text": "On this day in 1957, Sputnik, the very first satellite, was launched!",
+  "from": "extra"
+ },
+ {
+  "key": "4c0fa7fb22",
+  "text": "On this day in 1961, Yuri Gagarin became the first person to fly in space!",
+  "from": "extra"
+ },
+ {
+  "key": "93c1491c27",
+  "text": "On this day in 1968, the Apollo 8 astronauts took the famous \"Earthrise\" photo!",
+  "from": "extra"
+ },
+ {
+  "key": "611d6c5d1z",
+  "text": "On this day in 1969, Neil Armstrong and Buzz Aldrin walked on the Moon!",
+  "from": "extra"
+ },
+ {
+  "key": "d06bd59413",
+  "text": "On this day in 1977, Voyager 1 set off.",
+  "from": "extra"
+ },
+ {
+  "key": "72e62e6620",
+  "text": "On this day in 1977, Voyager 2 set off on its trip to the giant planets!",
+  "from": "extra"
+ },
+ {
+  "key": "d28f2f3b1p",
+  "text": "On this day in 1990, the Hubble Space Telescope was launched!",
+  "from": "extra"
+ },
+ {
+  "key": "b4ee3f8a27",
+  "text": "On this day in 2000, the first crew moved into the International Space Station!",
+  "from": "extra"
+ },
+ {
+  "key": "2b9b87ee1x",
+  "text": "On this day in 2005, the Huygens probe landed on Saturn's moon Titan!",
+  "from": "extra"
  },
  {
   "key": "acce12f82j",
@@ -10082,6 +10717,11 @@
  {
   "key": "f6f4bc0b1y",
   "text": "One on Venus is even longer than the Nile, the longest river on Earth!",
+  "from": "code"
+ },
+ {
+  "key": "5a47f7371h",
+  "text": "One year on Neptune is as long as 165 years on Earth.",
   "from": "code"
  },
  {
@@ -10167,6 +10807,11 @@
  {
   "key": "dc92278er",
   "text": "Oops, we missed that photo.",
+  "from": "code"
+ },
+ {
+  "key": "1ae8b25d5",
+  "text": "Oops!",
   "from": "code"
  },
  {
@@ -10955,6 +11600,16 @@
   "from": "code"
  },
  {
+  "key": "6cd841cf1i",
+  "text": "Our family of galaxies is only one tiny clump in here!",
+  "from": "code"
+ },
+ {
+  "key": "66238460q",
+  "text": "Our galaxy has neighbours!",
+  "from": "code"
+ },
+ {
   "key": "37cc9f9c25",
   "text": "Our galaxy is called the Milky Way, and it has hundreds of billions of stars.",
   "from": "code"
@@ -11075,8 +11730,18 @@
   "from": "code"
  },
  {
+  "key": "248b773en",
+  "text": "Our Sun is one of them.",
+  "from": "code"
+ },
+ {
   "key": "a636e28e2k",
   "text": "Our Sun is one star in the Milky Way, a spiral galaxy with a giant black hole in the middle.",
+  "from": "code"
+ },
+ {
+  "key": "9ddab2d321",
+  "text": "Our Sun lives in one of the galaxy's arms, about halfway from the middle.",
   "from": "code"
  },
  {
@@ -11095,6 +11760,11 @@
   "from": "code"
  },
  {
+  "key": "a128694d1b",
+  "text": "Out here the Sun looks like a very bright star!",
+  "from": "code"
+ },
+ {
   "key": "24a23e1720",
   "text": "Out here, far from the Sun, it's freezing, so our comet has no tail yet.",
   "from": "code"
@@ -11108,6 +11778,16 @@
   "key": "09671f41d",
   "text": "Outside: Ice.",
   "from": "extra"
+ },
+ {
+  "key": "4dfbcbfd14",
+  "text": "P.S., Wuzzle chewed your slippers again!",
+  "from": "code"
+ },
+ {
+  "key": "a261f00d15",
+  "text": "P.S., Wuzzle chewed your slippers again!\"",
+  "from": "code"
  },
  {
   "key": "815dfa764",
@@ -11170,6 +11850,11 @@
   "from": "extra"
  },
  {
+  "key": "5a43f93bv",
+  "text": "Penguins live along its coasts!",
+  "from": "code"
+ },
+ {
   "key": "925b137bw",
   "text": "People call it the Evening Star!",
   "from": "code"
@@ -11182,6 +11867,11 @@
  {
   "key": "b0639cb41j",
   "text": "People have watched this one for more than 2,000 years!",
+  "from": "code"
+ },
+ {
+  "key": "2df9154a11",
+  "text": "People here say \"Xin chào\" for hello!",
   "from": "code"
  },
  {
@@ -11385,6 +12075,11 @@
   "from": "built"
  },
  {
+  "key": "abe9ade910",
+  "text": "Pluto has a giant heart made of ice!",
+  "from": "code"
+ },
+ {
   "key": "7e79db631d",
   "text": "Pluto has a giant heart-shaped plain made of ice!",
   "from": "code"
@@ -11427,6 +12122,11 @@
  {
   "key": "0be55f201d",
   "text": "Postcards from my family arrive at my radar dish.",
+  "from": "code"
+ },
+ {
+  "key": "ccf15e1c4",
+  "text": "Pow!",
   "from": "code"
  },
  {
@@ -11543,6 +12243,11 @@
   "key": "d69da741l",
   "text": "Rain: Liquid methane.",
   "from": "extra"
+ },
+ {
+  "key": "5dd57fade",
+  "text": "Rainbow boost!",
+  "from": "code"
  },
  {
   "key": "e4689c188",
@@ -11785,6 +12490,11 @@
   "from": "built"
  },
  {
+  "key": "2cf35f67t",
+  "text": "Saturn has big, bright rings.",
+  "from": "code"
+ },
+ {
   "key": "1ea1310418",
   "text": "Saturn has more moons than any other planet.",
   "from": "code"
@@ -11812,6 +12522,11 @@
  {
   "key": "2425a8f921",
   "text": "Saturn is so far away that sunlight takes more than an hour to get there!",
+  "from": "code"
+ },
+ {
+  "key": "10d917c31z",
+  "text": "Saturn is so light for its size that it could float in a giant bathtub!",
   "from": "code"
  },
  {
@@ -11940,6 +12655,11 @@
   "from": "code"
  },
  {
+  "key": "6090392b1q",
+  "text": "Scientists have found thousands of planets around other stars.",
+  "from": "code"
+ },
+ {
   "key": "77104c1c1e",
   "text": "Scientists nicknamed it the \"fluorescent Cheerio\"!",
   "from": "code"
@@ -12037,6 +12757,11 @@
  {
   "key": "9d7cc913l",
   "text": "See the bright lines?",
+  "from": "code"
+ },
+ {
+  "key": "d182377fn",
+  "text": "See the bright streaks?",
   "from": "code"
  },
  {
@@ -12160,6 +12885,11 @@
   "from": "code"
  },
  {
+  "key": "ad2880dd1a",
+  "text": "Sirius is the brightest star in our night sky.",
+  "from": "code"
+ },
+ {
   "key": "6a968e7ey",
   "text": "Size: A bit smaller than our Moon.",
   "from": "extra"
@@ -12197,6 +12927,11 @@
  {
   "key": "d8c7d6fdr",
   "text": "Small fins: a bit steadier.",
+  "from": "code"
+ },
+ {
+  "key": "9dbe1e3014",
+  "text": "Small galaxies travel with the big ones.",
   "from": "code"
  },
  {
@@ -12270,6 +13005,11 @@
   "from": "code"
  },
  {
+  "key": "ba13a7811c",
+  "text": "Some deep craters at the pole never see the Sun.",
+  "from": "code"
+ },
+ {
   "key": "f15b1dd225",
   "text": "Some deep craters on Mercury never get sunlight, so ice can hide inside them.",
   "from": "code"
@@ -12297,6 +13037,11 @@
  {
   "key": "45a4337e13",
   "text": "Some people call it the Northern Cross.",
+  "from": "code"
+ },
+ {
+  "key": "aac1c21e1r",
+  "text": "Some pieces are tiny like sand, and some are as big as a house!",
   "from": "code"
  },
  {
@@ -12380,6 +13125,11 @@
   "from": "code"
  },
  {
+  "key": "ad2c43ac1r",
+  "text": "Space goes on beyond it, but that light has not reached us yet!",
+  "from": "code"
+ },
+ {
   "key": "8e1b1631d",
   "text": "Space helmet!",
   "from": "built"
@@ -12397,6 +13147,11 @@
  {
   "key": "dd6ccd99g",
   "text": "Space is SO big.",
+  "from": "code"
+ },
+ {
+  "key": "ca99d8e71b",
+  "text": "Space is the big, dark place between the stars.",
   "from": "code"
  },
  {
@@ -12528,6 +13283,11 @@
   "key": "3c09eeb0b",
   "text": "Star crown.",
   "from": "built"
+ },
+ {
+  "key": "293fea2cc",
+  "text": "Star magnet!",
+  "from": "code"
  },
  {
   "key": "ea75c63f2s",
@@ -12680,6 +13440,11 @@
   "from": "extra"
  },
  {
+  "key": "bdfd91ca15",
+  "text": "Strong winds blow them around the planet!",
+  "from": "code"
+ },
+ {
   "key": "068203ce6",
   "text": "Sugar?",
   "from": "extra"
@@ -12712,6 +13477,16 @@
  {
   "key": "6f470ee21r",
   "text": "Sunlight and the Sun's wind push the comet's gas and dust away.",
+  "from": "code"
+ },
+ {
+  "key": "3d7a3b231a",
+  "text": "Sunlight needs about 4 hours to reach Neptune.",
+  "from": "code"
+ },
+ {
+  "key": "1fbe13b410",
+  "text": "Sunlight slowly made it that colour.",
   "from": "code"
  },
  {
@@ -13215,6 +13990,11 @@
   "from": "code"
  },
  {
+  "key": "6825e5e6w",
+  "text": "Tap the glowing pins to explore.",
+  "from": "code"
+ },
+ {
   "key": "cbc5f7bb1r",
   "text": "Tap the glowing places in the galaxy to find out what they are!",
   "from": "code"
@@ -13237,6 +14017,11 @@
  {
   "key": "10c4a4701c",
   "text": "Tap the parts on the left to change your rocket.",
+  "from": "code"
+ },
+ {
+  "key": "a799393a1e",
+  "text": "Tap the pictures from the smallest to the biggest!",
   "from": "code"
  },
  {
@@ -13277,6 +14062,11 @@
  {
   "key": "eda4cda31l",
   "text": "Tap the twinkly star with the number 1, then 2, then 3...",
+  "from": "code"
+ },
+ {
+  "key": "10c5255739",
+  "text": "Tap the Universe button and zoom out from Earth, past the stars and the Milky Way, all the way to the whole Universe!",
   "from": "code"
  },
  {
@@ -13425,6 +14215,11 @@
   "from": "code"
  },
  {
+  "key": "759af22ax",
+  "text": "That far is called 4 light-years!",
+  "from": "code"
+ },
+ {
   "key": "a4c73135s",
   "text": "That file could not be read.",
   "from": "code"
@@ -13437,6 +14232,21 @@
  {
   "key": "145ff8dc1u",
   "text": "That fuzzy swirl is a galaxy: a giant family of billions of stars!",
+  "from": "code"
+ },
+ {
+  "key": "6a0a02ad16",
+  "text": "That is more than anyone could ever count!",
+  "from": "code"
+ },
+ {
+  "key": "aa19326d1q",
+  "text": "That little star is our Sun, with all eight planets around it.",
+  "from": "code"
+ },
+ {
+  "key": "a05f503e25",
+  "text": "That little swirl is our whole galaxy, with our Sun and all its stars inside!",
   "from": "code"
  },
  {
@@ -13510,6 +14320,11 @@
   "from": "code"
  },
  {
+  "key": "78b79a40y",
+  "text": "That start is called the Big Bang.",
+  "from": "code"
+ },
+ {
   "key": "f66a2c131n",
   "text": "That takes a giant rocket, just like the real Moon rockets!",
   "from": "code"
@@ -13523,6 +14338,256 @@
   "key": "5245c559v",
   "text": "That trip takes one whole year.",
   "from": "code"
+ },
+ {
+  "key": "12699789n",
+  "text": "That was 100 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "abdff85cn",
+  "text": "That was 101 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "00bdcae4n",
+  "text": "That was 181 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "c6ae1f23n",
+  "text": "That was 182 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "8787dfe6n",
+  "text": "That was 183 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "517a9ad5n",
+  "text": "That was 184 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "f3fc7ed8n",
+  "text": "That was 185 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "980b366em",
+  "text": "That was 22 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "3fb7c94bm",
+  "text": "That was 23 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "a76657c0m",
+  "text": "That was 24 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "7ba0d29cn",
+  "text": "That was 246 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "dc7adbc9n",
+  "text": "That was 247 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "11386adan",
+  "text": "That was 248 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "08e559e7n",
+  "text": "That was 249 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "f90a571dm",
+  "text": "That was 25 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "605e0b79n",
+  "text": "That was 250 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "dd824832m",
+  "text": "That was 26 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "93bc159fm",
+  "text": "That was 27 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "6d9c6284m",
+  "text": "That was 28 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "f788a6d1m",
+  "text": "That was 29 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "209e76bbm",
+  "text": "That was 30 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "3a16eadem",
+  "text": "That was 31 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "64519cb0m",
+  "text": "That was 37 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "b1d671f3m",
+  "text": "That was 38 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "46614876m",
+  "text": "That was 39 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "3a0df2a2m",
+  "text": "That was 40 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "3714a0cfm",
+  "text": "That was 41 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "56d1ec59m",
+  "text": "That was 50 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "56876fecm",
+  "text": "That was 51 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "11f08eabm",
+  "text": "That was 52 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "30dd7f4em",
+  "text": "That was 53 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "c8f952fdm",
+  "text": "That was 54 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "3e30c031m",
+  "text": "That was 58 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "2f6ebe64m",
+  "text": "That was 59 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "d450f938m",
+  "text": "That was 60 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "ad3f32b5m",
+  "text": "That was 61 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "2ebd3d4am",
+  "text": "That was 62 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "885aca17m",
+  "text": "That was 63 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "26645b46m",
+  "text": "That was 66 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "2b760383m",
+  "text": "That was 67 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "4e09e800m",
+  "text": "That was 68 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "ae22a25dm",
+  "text": "That was 69 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "d4468687m",
+  "text": "That was 70 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "4d5534fam",
+  "text": "That was 71 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "ff8f6fa5m",
+  "text": "That was 72 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "6e72a9e8m",
+  "text": "That was 73 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "587a0233m",
+  "text": "That was 74 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "41b043a6m",
+  "text": "That was 97 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "f4f10d3dm",
+  "text": "That was 98 years ago.",
+  "from": "extra"
+ },
+ {
+  "key": "f90e7c60m",
+  "text": "That was 99 years ago.",
+  "from": "extra"
  },
  {
   "key": "ae55e3866",
@@ -14315,6 +15380,11 @@
   "from": "code"
  },
  {
+  "key": "1c491dc01a",
+  "text": "The Amazon is the biggest rainforest on Earth.",
+  "from": "code"
+ },
+ {
   "key": "2781c1a52l",
   "text": "The Andromeda Galaxy is so far away that its light takes about 2.5 million years to reach us.",
   "from": "code"
@@ -14495,6 +15565,16 @@
   "from": "code"
  },
  {
+  "key": "dc10e7bb1l",
+  "text": "The clouds at the north pole make a shape with six sides.",
+  "from": "code"
+ },
+ {
+  "key": "1e75f8281o",
+  "text": "The clouds race all the way around Venus in about four days!",
+  "from": "code"
+ },
+ {
   "key": "f401d46fb",
   "text": "The clouds?",
   "from": "extra"
@@ -14655,6 +15735,11 @@
   "from": "extra"
  },
  {
+  "key": "7c62e3321l",
+  "text": "The dark patches are called seas, but they are not water.",
+  "from": "code"
+ },
+ {
   "key": "445b385ai",
   "text": "The Dirty Snowball",
   "from": "extra"
@@ -14683,6 +15768,51 @@
   "key": "0e339e2018",
   "text": "The edge turning INTO the light has SUNRISE.",
   "from": "code"
+ },
+ {
+  "key": "ec76735c1j",
+  "text": "The Eta Aquariid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "dd157b6c1k",
+  "text": "The Eta Aquariid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "df31b2cb1k",
+  "text": "The Eta Aquariid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "e95e4d7e1k",
+  "text": "The Eta Aquariid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "0edc37051k",
+  "text": "The Eta Aquariid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "d68fd7681k",
+  "text": "The Eta Aquariid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "a7bdded71k",
+  "text": "The Eta Aquariid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "b88d4d141k",
+  "text": "The Eta Aquariid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "5c4207bf1i",
+  "text": "The Eta Aquariid meteor shower is at its best tonight!",
+  "from": "extra"
  },
  {
   "key": "d707d3b123",
@@ -14768,6 +15898,51 @@
   "key": "02a4d3a01q",
   "text": "The gas from old stars can make new stars and planets one day.",
   "from": "code"
+ },
+ {
+  "key": "91aefe7f1e",
+  "text": "The Geminid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "c2e47df91f",
+  "text": "The Geminid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "ba58bf221f",
+  "text": "The Geminid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "27f93c071f",
+  "text": "The Geminid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "dd2cac981f",
+  "text": "The Geminid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "af39e2b51f",
+  "text": "The Geminid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "fded9d2e1f",
+  "text": "The Geminid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "d3f4cbf11f",
+  "text": "The Geminid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "ecfb98fa1d",
+  "text": "The Geminid meteor shower is at its best tonight!",
+  "from": "extra"
  },
  {
   "key": "26b21a59h",
@@ -15005,6 +16180,101 @@
   "from": "code"
  },
  {
+  "key": "50947c191d",
+  "text": "The Leonid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "a2b4841f1e",
+  "text": "The Leonid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "d1867cb01e",
+  "text": "The Leonid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "1d1b82511e",
+  "text": "The Leonid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "62ebfa1a1e",
+  "text": "The Leonid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "b50c15b31e",
+  "text": "The Leonid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "1462a3f41e",
+  "text": "The Leonid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "3fd7767f1e",
+  "text": "The Leonid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "872160501c",
+  "text": "The Leonid meteor shower is at its best tonight!",
+  "from": "extra"
+ },
+ {
+  "key": "a77d5e101d",
+  "text": "The Local Group has more than 50 galaxies in all!",
+  "from": "code"
+ },
+ {
+  "key": "948f11661c",
+  "text": "The Lyrid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "df3ab6aa1d",
+  "text": "The Lyrid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "286f24611d",
+  "text": "The Lyrid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "35cd0d401d",
+  "text": "The Lyrid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "7bfa3bef1d",
+  "text": "The Lyrid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "698ad3361d",
+  "text": "The Lyrid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "7c0be75d1d",
+  "text": "The Lyrid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "1f9e806a1d",
+  "text": "The Lyrid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "40634dad1b",
+  "text": "The Lyrid meteor shower is at its best tonight!",
+  "from": "extra"
+ },
+ {
   "key": "9a5f92a919",
   "text": "The Magellan spacecraft used it to map Venus.",
   "from": "code"
@@ -15080,8 +16350,23 @@
   "from": "built"
  },
  {
+  "key": "e23bc1dc1a",
+  "text": "The Milky Way has more than 100 billion stars.",
+  "from": "code"
+ },
+ {
+  "key": "712e3f8110",
+  "text": "The Milky Way is in the Local Group.",
+  "from": "code"
+ },
+ {
   "key": "4af479bb25",
   "text": "The Milky Way is our galaxy: a giant spiral of hundreds of billions of stars.",
+  "from": "code"
+ },
+ {
+  "key": "7268bb781g",
+  "text": "The Milky Way is our galaxy: a giant swirl of stars.",
   "from": "code"
  },
  {
@@ -15115,6 +16400,11 @@
   "from": "code"
  },
  {
+  "key": "050f8508r",
+  "text": "The Moon goes around Earth.",
+  "from": "code"
+ },
+ {
   "key": "920dba401e",
   "text": "The Moon has no air, so space rocks don't burn up.",
   "from": "code"
@@ -15132,6 +16422,11 @@
  {
   "key": "534d4e0124",
   "text": "The Moon is between Earth and the Sun, so its sunny side faces away from us.",
+  "from": "code"
+ },
+ {
+  "key": "97fc66c512",
+  "text": "The Moon is Earth's closest neighbour.",
   "from": "code"
  },
  {
@@ -15205,6 +16500,11 @@
   "from": "code"
  },
  {
+  "key": "37dd58661u",
+  "text": "The oldest light we see has travelled for almost 14 billion years.",
+  "from": "code"
+ },
+ {
   "key": "b16cc276s",
   "text": "The online copy was deleted.",
   "from": "code"
@@ -15230,6 +16530,51 @@
   "from": "built"
  },
  {
+  "key": "ded906741e",
+  "text": "The Orionid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "886801f41f",
+  "text": "The Orionid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "291173b31f",
+  "text": "The Orionid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "da85d1661f",
+  "text": "The Orionid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "bee0d3cd1f",
+  "text": "The Orionid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "458bdab01f",
+  "text": "The Orionid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "16b9e21f1f",
+  "text": "The Orionid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "3ea7ad3c1f",
+  "text": "The Orionid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "bade5d771d",
+  "text": "The Orionid meteor shower is at its best tonight!",
+  "from": "extra"
+ },
+ {
   "key": "3ee2c4c3u",
   "text": "The other half is lit by then!",
   "from": "code"
@@ -15245,8 +16590,58 @@
   "from": "code"
  },
  {
+  "key": "8c26d99a1e",
+  "text": "The Perseid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "f1ec46861f",
+  "text": "The Perseid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "0500c2ed1f",
+  "text": "The Perseid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "ddff65141f",
+  "text": "The Perseid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "93fdf3531f",
+  "text": "The Perseid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "6e5703ba1f",
+  "text": "The Perseid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "0b8666f11f",
+  "text": "The Perseid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "d53f45061f",
+  "text": "The Perseid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "a7361d011d",
+  "text": "The Perseid meteor shower is at its best tonight!",
+  "from": "extra"
+ },
+ {
   "key": "ecbff57434",
   "text": "The Perseverance rover keeps Mars rocks in little tubes, so scientists may one day bring them to Earth to study!",
+  "from": "code"
+ },
+ {
+  "key": "ed1b920b17",
+  "text": "The Perseverance rover landed here in 2021.",
   "from": "code"
  },
  {
@@ -15263,6 +16658,51 @@
   "key": "7de411e925",
   "text": "The puffed-out gas makes a beautiful glowing cloud called a planetary nebula!",
   "from": "code"
+ },
+ {
+  "key": "b4a4f0631h",
+  "text": "The Quadrantid meteor shower is at its best in 1 day!",
+  "from": "extra"
+ },
+ {
+  "key": "74b9bd451i",
+  "text": "The Quadrantid meteor shower is at its best in 2 days!",
+  "from": "extra"
+ },
+ {
+  "key": "8c2cf2be1i",
+  "text": "The Quadrantid meteor shower is at its best in 3 days!",
+  "from": "extra"
+ },
+ {
+  "key": "ca06870b1i",
+  "text": "The Quadrantid meteor shower is at its best in 4 days!",
+  "from": "extra"
+ },
+ {
+  "key": "c56fe6ac1i",
+  "text": "The Quadrantid meteor shower is at its best in 5 days!",
+  "from": "extra"
+ },
+ {
+  "key": "9e492f891i",
+  "text": "The Quadrantid meteor shower is at its best in 6 days!",
+  "from": "extra"
+ },
+ {
+  "key": "f25a40b21i",
+  "text": "The Quadrantid meteor shower is at its best in 7 days!",
+  "from": "extra"
+ },
+ {
+  "key": "880d6fad1i",
+  "text": "The Quadrantid meteor shower is at its best this week!",
+  "from": "extra"
+ },
+ {
+  "key": "b870fcce1g",
+  "text": "The Quadrantid meteor shower is at its best tonight!",
+  "from": "extra"
  },
  {
   "key": "06a7d0b716",
@@ -15293,6 +16733,11 @@
   "key": "e590d8ffi",
   "text": "The Ringed Planet.",
   "from": "built"
+ },
+ {
+  "key": "ffe0f2fcz",
+  "text": "The rings are made of ice and rock.",
+  "from": "code"
  },
  {
   "key": "68220eb321",
@@ -15332,6 +16777,11 @@
  {
   "key": "57d4a46d1a",
   "text": "The rooster's side of Earth now faces the Sun.",
+  "from": "code"
+ },
+ {
+  "key": "136cff8a1e",
+  "text": "The Sahara is the biggest hot desert in the world.",
   "from": "code"
  },
  {
@@ -15425,6 +16875,11 @@
   "from": "code"
  },
  {
+  "key": "d354226711",
+  "text": "The Solar System is in the Milky Way.",
+  "from": "code"
+ },
+ {
   "key": "34778df2e",
   "text": "The space bar!",
   "from": "code"
@@ -15458,6 +16913,11 @@
   "key": "ef68e309p",
   "text": "The Space Station Expert!",
   "from": "built"
+ },
+ {
+  "key": "8a91631c1n",
+  "text": "The Space Station flies around Earth once every 90 minutes.",
+  "from": "code"
  },
  {
   "key": "f919034821",
@@ -15585,6 +17045,16 @@
   "from": "built"
  },
  {
+  "key": "bdf470e41z",
+  "text": "The Sun is a star, one of more than 100 billion stars in the Milky Way.",
+  "from": "code"
+ },
+ {
+  "key": "4f521f66i",
+  "text": "The Sun is a star!",
+  "from": "code"
+ },
+ {
   "key": "5a5230b7i",
   "text": "The Sun is a star.",
   "from": "code"
@@ -15592,6 +17062,11 @@
  {
   "key": "4b3726241p",
   "text": "The Sun is in the middle, and eight planets travel around it.",
+  "from": "code"
+ },
+ {
+  "key": "b52e5b72k",
+  "text": "The Sun is our star.",
   "from": "code"
  },
  {
@@ -15800,6 +17275,21 @@
   "from": "extra"
  },
  {
+  "key": "83d2d7b320",
+  "text": "The Universe began about 13.8 billion years ago, very tiny and very hot.",
+  "from": "code"
+ },
+ {
+  "key": "4708898cr",
+  "text": "The Universe is everything.",
+  "from": "code"
+ },
+ {
+  "key": "ccc2de6a10",
+  "text": "The Universe is still growing today!",
+  "from": "code"
+ },
+ {
   "key": "d8af8dcb1t",
   "text": "The V shape is the bull's face, and the long lines are its horns.",
   "from": "code"
@@ -15900,6 +17390,11 @@
   "from": "code"
  },
  {
+  "key": "0d10983b1c",
+  "text": "Their light takes more than 4 years to reach us.",
+  "from": "code"
+ },
+ {
   "key": "5dbb5df728",
   "text": "Their tails always point away from the Sun, and their dust makes meteor showers.",
   "from": "code"
@@ -15960,6 +17455,11 @@
   "from": "code"
  },
  {
+  "key": "422dd3311d",
+  "text": "There are lakes near this pole, but not of water.",
+  "from": "code"
+ },
+ {
   "key": "fe95b42fx",
   "text": "There are more discoveries ahead.",
   "from": "code"
@@ -15967,6 +17467,11 @@
  {
   "key": "d6e395a11w",
   "text": "There are three stations: a workout , brain training and sky watch .",
+  "from": "code"
+ },
+ {
+  "key": "a4579dfe1a",
+  "text": "There is Earth, the third planet from the Sun.",
   "from": "code"
  },
  {
@@ -15990,6 +17495,11 @@
   "from": "code"
  },
  {
+  "key": "fe4d55e313",
+  "text": "These are the nearest stars to our Sun.",
+  "from": "code"
+ },
+ {
   "key": "053d372f1d",
   "text": "These rocky chimneys puff out warm, cloudy water.",
   "from": "code"
@@ -16002,6 +17512,16 @@
  {
   "key": "24fdabc31f",
   "text": "These samples are new, with brand-new Mars secrets.",
+  "from": "code"
+ },
+ {
+  "key": "63e105c81d",
+  "text": "These thick yellow clouds are full of acid drops.",
+  "from": "code"
+ },
+ {
+  "key": "250d0a70w",
+  "text": "They are full of liquid methane!",
   "from": "code"
  },
  {
@@ -16018,6 +17538,21 @@
   "key": "5e6b076eo",
   "text": "They are stuck together?",
   "from": "extra"
+ },
+ {
+  "key": "9a8ac3eb10",
+  "text": "They are too small to see from here!",
+  "from": "code"
+ },
+ {
+  "key": "ae59164dq",
+  "text": "They are very hard to see!",
+  "from": "code"
+ },
+ {
+  "key": "d38e55ebn",
+  "text": "They are very old lava!",
+  "from": "code"
  },
  {
   "key": "a06acfbck",
@@ -16085,6 +17620,11 @@
   "from": "code"
  },
  {
+  "key": "a75007b213",
+  "text": "They were the first people on the Moon!",
+  "from": "code"
+ },
+ {
   "key": "76685ac417",
   "text": "They're extra tricky, with brand-new facts.",
   "from": "code"
@@ -16145,8 +17685,33 @@
   "from": "code"
  },
  {
+  "key": "b93d53f117",
+  "text": "This canyon is about 4,000 kilometres long.",
+  "from": "code"
+ },
+ {
+  "key": "675e6d5cw",
+  "text": "This crowd is the Virgo Cluster.",
+  "from": "code"
+ },
+ {
+  "key": "3b8ef3241e",
+  "text": "This family of galaxies is called the Local Group.",
+  "from": "code"
+ },
+ {
   "key": "986b4b5ew",
   "text": "This file is not a Cosmo backup.",
+  "from": "code"
+ },
+ {
+  "key": "357de1461d",
+  "text": "This giant crater is about 1,500 kilometres wide.",
+  "from": "code"
+ },
+ {
+  "key": "0d37d3c51c",
+  "text": "This giant flock of galaxies is called Laniakea.",
   "from": "code"
  },
  {
@@ -16172,6 +17737,11 @@
  {
   "key": "14f613341i",
   "text": "This is Ceres, the biggest thing in the asteroid belt!",
+  "from": "code"
+ },
+ {
+  "key": "b4bf4021o",
+  "text": "This is Earth, our home!",
   "from": "code"
  },
  {
@@ -16220,6 +17790,11 @@
   "from": "code"
  },
  {
+  "key": "18df4b0c18",
+  "text": "This is the biggest coral reef in the world.",
+  "from": "code"
+ },
+ {
   "key": "519e04cc11",
   "text": "This is the biggest mystery of all...",
   "from": "code"
@@ -16237,6 +17812,16 @@
  {
   "key": "5be0e6c2m",
   "text": "This is the last page!",
+  "from": "code"
+ },
+ {
+  "key": "57558a30h",
+  "text": "This is the pole.",
+  "from": "code"
+ },
+ {
+  "key": "805fdec116",
+  "text": "This is the Universe: everything there is!",
   "from": "code"
  },
  {
@@ -16282,6 +17867,11 @@
  {
   "key": "c5e6b3d01e",
   "text": "This little moon is slowly getting closer to Mars.",
+  "from": "code"
+ },
+ {
+  "key": "0b991c41y",
+  "text": "This long dark patch is red-brown.",
   "from": "code"
  },
  {
@@ -16405,13 +17995,28 @@
   "from": "extra"
  },
  {
+  "key": "c89563f71d",
+  "text": "This small red star has seven planets of its own!",
+  "from": "code"
+ },
+ {
   "key": "d1c3e73c24",
   "text": "This spacecraft went around Mercury for 4 years and mapped the whole planet.",
   "from": "code"
  },
  {
+  "key": "cfb621bf2l",
+  "text": "This storm is wider than the whole Earth, and people have watched it for more than 150 years!",
+  "from": "code"
+ },
+ {
   "key": "1ea89b4b1a",
   "text": "This time, friends want a special time of day.",
+  "from": "code"
+ },
+ {
+  "key": "6e0127d7m",
+  "text": "This white cap is ice.",
   "from": "code"
  },
  {
@@ -16480,6 +18085,11 @@
   "from": "code"
  },
  {
+  "key": "f6d3c965q",
+  "text": "Tiny sea animals built it!",
+  "from": "code"
+ },
+ {
   "key": "175fa98a1h",
   "text": "Tip: a pointy nose slips through the air more easily.",
   "from": "code"
@@ -16517,6 +18127,11 @@
  {
   "key": "0c3532fb19",
   "text": "Titan has clouds and rain, just like Earth...",
+  "from": "code"
+ },
+ {
+  "key": "3121e77cr",
+  "text": "Titan has thick orange air.",
   "from": "code"
  },
  {
@@ -16635,6 +18250,11 @@
   "from": "extra"
  },
  {
+  "key": "041e8fdc1b",
+  "text": "Today it is the farthest spacecraft from Earth!",
+  "from": "extra"
+ },
+ {
   "key": "c24837d31a",
   "text": "Today the circle won't turn green to help you.",
   "from": "code"
@@ -16695,6 +18315,11 @@
   "from": "code"
  },
  {
+  "key": "76c60e97z",
+  "text": "Together they are the Solar System!",
+  "from": "code"
+ },
+ {
   "key": "6ace9fcc19",
   "text": "Tomorrow night the Moon may show a new shape.",
   "from": "code"
@@ -16703,6 +18328,46 @@
   "key": "396efb6a7",
   "text": "Tonight",
   "from": "code"
+ },
+ {
+  "key": "f1b2701b1j",
+  "text": "Tonight the Moon is a big round full Moon: a Full Moon!",
+  "from": "extra"
+ },
+ {
+  "key": "c4d5c3fa1n",
+  "text": "Tonight the Moon is a bit less than full: a Waning Gibbous!",
+  "from": "extra"
+ },
+ {
+  "key": "31db6a6b1g",
+  "text": "Tonight the Moon is a thin smile: a Waning Crescent!",
+  "from": "extra"
+ },
+ {
+  "key": "32e3e85d1g",
+  "text": "Tonight the Moon is a thin smile: a Waxing Crescent!",
+  "from": "extra"
+ },
+ {
+  "key": "83c86e521e",
+  "text": "Tonight the Moon is almost full: a Waxing Gibbous!",
+  "from": "extra"
+ },
+ {
+  "key": "465cdbab1d",
+  "text": "Tonight the Moon is half a Moon: a First Quarter!",
+  "from": "extra"
+ },
+ {
+  "key": "14e051751c",
+  "text": "Tonight the Moon is half a Moon: a Last Quarter!",
+  "from": "extra"
+ },
+ {
+  "key": "674b160013",
+  "text": "Tonight the Moon is hiding: a New Moon!",
+  "from": "extra"
  },
  {
   "key": "6ca20e581n",
@@ -16985,6 +18650,11 @@
   "from": "code"
  },
  {
+  "key": "2e3dbe41t",
+  "text": "Under the ice hides an ocean.",
+  "from": "code"
+ },
+ {
   "key": "187b257b1j",
   "text": "Under the microscope: tiny round \"blueberries\" of rock!",
   "from": "code"
@@ -17003,6 +18673,11 @@
   "key": "17581c62e",
   "text": "Uranus Expert!",
   "from": "built"
+ },
+ {
+  "key": "fb2e7b65v",
+  "text": "Uranus has 13 thin, dark rings.",
+  "from": "code"
  },
  {
   "key": "a36cff5en",
@@ -17027,6 +18702,11 @@
  {
   "key": "21b723641w",
   "text": "Uranus is tipped right over, so it rolls around the Sun on its side.",
+  "from": "code"
+ },
+ {
+  "key": "581f34bb1p",
+  "text": "Uranus lies on its side and rolls around the Sun like a ball!",
   "from": "code"
  },
  {
@@ -17182,6 +18862,11 @@
  {
   "key": "9c3f4a171u",
   "text": "Venus's super thick air traps the Sun's heat like a heavy blanket.",
+  "from": "code"
+ },
+ {
+  "key": "5f6fdb9713",
+  "text": "Vietnam is shaped like a long letter S.",
   "from": "code"
  },
  {
@@ -17383,6 +19068,11 @@
   "key": "6dc838aff",
   "text": "Waxing Gibbous!",
   "from": "extra"
+ },
+ {
+  "key": "9254d59018",
+  "text": "We are in the middle of the part we can see.",
+  "from": "code"
  },
  {
   "key": "3a7d0b651g",
@@ -17740,6 +19430,11 @@
   "from": "code"
  },
  {
+  "key": "b3ed2b22g",
+  "text": "What is our Sun?",
+  "from": "code"
+ },
+ {
   "key": "42ee6a29r",
   "text": "What is the Great Red Spot?",
   "from": "code"
@@ -17747,6 +19442,11 @@
  {
   "key": "d0ee09dcm",
   "text": "What is the Milky Way?",
+  "from": "code"
+ },
+ {
+  "key": "3eb3208as",
+  "text": "What is the next bigger one?",
   "from": "code"
  },
  {
@@ -17807,6 +19507,11 @@
  {
   "key": "68c7c31f2a",
   "text": "When a star like our Sun gets old, it puffs out a glowing cloud of gas into space.",
+  "from": "code"
+ },
+ {
+  "key": "ef05895d1c",
+  "text": "When friends join, their names will pop up here!",
   "from": "code"
  },
  {
@@ -17907,6 +19612,21 @@
  {
   "key": "081b421e1s",
   "text": "Which of Jupiter's moons has its own magnetic field, like Earth?",
+  "from": "code"
+ },
+ {
+  "key": "3618cfc1l",
+  "text": "Which one comes next?",
+  "from": "code"
+ },
+ {
+  "key": "920c9911p",
+  "text": "Which one is the biggest?",
+  "from": "code"
+ },
+ {
+  "key": "dfdc4c6fq",
+  "text": "Which one is the smallest?",
   "from": "code"
  },
  {
@@ -18180,16 +19900,6 @@
   "from": "code"
  },
  {
-  "key": "80ff1e5ay",
-  "text": "Wuzzle chewed your slippers again!",
-  "from": "code"
- },
- {
-  "key": "899cf6e8z",
-  "text": "Wuzzle chewed your slippers again!\"",
-  "from": "code"
- },
- {
   "key": "86f3e92a9",
   "text": "Yaaawn...",
   "from": "code"
@@ -18250,6 +19960,11 @@
   "from": "code"
  },
  {
+  "key": "40d0fad9r",
+  "text": "Yes, Mars has frozen water!",
+  "from": "code"
+ },
+ {
   "key": "c5a74c99i",
   "text": "Yes, on the grass?",
   "from": "extra"
@@ -18267,6 +19982,11 @@
  {
   "key": "75a185a34",
   "text": "Yes!",
+  "from": "code"
+ },
+ {
+  "key": "8f6f6784x",
+  "text": "You are a real Universe explorer!",
   "from": "code"
  },
  {
@@ -18302,6 +20022,11 @@
  {
   "key": "43afc1251g",
   "text": "You can predict gravity like a real space navigator!",
+  "from": "code"
+ },
+ {
+  "key": "fc9eff6bx",
+  "text": "You can take a Universe Trip now!",
   "from": "code"
  },
  {
@@ -18430,8 +20155,8 @@
   "from": "extra"
  },
  {
-  "key": "3ac3a4f813",
-  "text": "You found 0 discoveries and 1 diamonds!",
+  "key": "196640f312",
+  "text": "You found 0 discoveries and 1 diamond!",
   "from": "extra"
  },
  {
@@ -18640,208 +20365,208 @@
   "from": "extra"
  },
  {
-  "key": "0208207c13",
-  "text": "You found 1 discoveries and 0 diamonds!",
+  "key": "7b6bb2c811",
+  "text": "You found 1 discovery and 0 diamonds!",
   "from": "extra"
  },
  {
-  "key": "82e196a313",
-  "text": "You found 1 discoveries and 1 diamonds!",
+  "key": "7708ed5a10",
+  "text": "You found 1 discovery and 1 diamond!",
   "from": "extra"
  },
  {
-  "key": "6377827514",
-  "text": "You found 1 discoveries and 10 diamonds!",
+  "key": "1d6887b912",
+  "text": "You found 1 discovery and 10 diamonds!",
   "from": "extra"
  },
  {
-  "key": "8ded481e14",
-  "text": "You found 1 discoveries and 11 diamonds!",
+  "key": "f369990212",
+  "text": "You found 1 discovery and 11 diamonds!",
   "from": "extra"
  },
  {
-  "key": "f03cbaf314",
-  "text": "You found 1 discoveries and 12 diamonds!",
+  "key": "e40053d712",
+  "text": "You found 1 discovery and 12 diamonds!",
   "from": "extra"
  },
  {
-  "key": "1d5bc24c14",
-  "text": "You found 1 discoveries and 13 diamonds!",
+  "key": "06643dc012",
+  "text": "You found 1 discovery and 13 diamonds!",
   "from": "extra"
  },
  {
-  "key": "345142e914",
-  "text": "You found 1 discoveries and 14 diamonds!",
+  "key": "37e0804512",
+  "text": "You found 1 discovery and 14 diamonds!",
   "from": "extra"
  },
  {
-  "key": "279b29b214",
-  "text": "You found 1 discoveries and 15 diamonds!",
+  "key": "3d50d2ae12",
+  "text": "You found 1 discovery and 15 diamonds!",
   "from": "extra"
  },
  {
-  "key": "dd01418714",
-  "text": "You found 1 discoveries and 16 diamonds!",
+  "key": "827ab70312",
+  "text": "You found 1 discovery and 16 diamonds!",
   "from": "extra"
  },
  {
-  "key": "facfbcf014",
-  "text": "You found 1 discoveries and 17 diamonds!",
+  "key": "4ffe59dc12",
+  "text": "You found 1 discovery and 17 diamonds!",
   "from": "extra"
  },
  {
-  "key": "30ddb27d14",
-  "text": "You found 1 discoveries and 18 diamonds!",
+  "key": "1139586112",
+  "text": "You found 1 discovery and 18 diamonds!",
   "from": "extra"
  },
  {
-  "key": "47dfba2614",
-  "text": "You found 1 discoveries and 19 diamonds!",
+  "key": "17b7576a12",
+  "text": "You found 1 discovery and 19 diamonds!",
   "from": "extra"
  },
  {
-  "key": "ce73044e13",
-  "text": "You found 1 discoveries and 2 diamonds!",
+  "key": "702fd14a11",
+  "text": "You found 1 discovery and 2 diamonds!",
   "from": "extra"
  },
  {
-  "key": "8b2afb2214",
-  "text": "You found 1 discoveries and 20 diamonds!",
+  "key": "6517b7d612",
+  "text": "You found 1 discovery and 20 diamonds!",
   "from": "extra"
  },
  {
-  "key": "b9dc265914",
-  "text": "You found 1 discoveries and 21 diamonds!",
+  "key": "f729dfad12",
+  "text": "You found 1 discovery and 21 diamonds!",
   "from": "extra"
  },
  {
-  "key": "74f809e014",
-  "text": "You found 1 discoveries and 22 diamonds!",
+  "key": "85e977e412",
+  "text": "You found 1 discovery and 22 diamonds!",
   "from": "extra"
  },
  {
-  "key": "5e59e67714",
-  "text": "You found 1 discoveries and 23 diamonds!",
+  "key": "620daf2b12",
+  "text": "You found 1 discovery and 23 diamonds!",
   "from": "extra"
  },
  {
-  "key": "3661a9ce14",
-  "text": "You found 1 discoveries and 24 diamonds!",
+  "key": "fbf9ec8a12",
+  "text": "You found 1 discovery and 24 diamonds!",
   "from": "extra"
  },
  {
-  "key": "ee5b97e514",
-  "text": "You found 1 discoveries and 25 diamonds!",
+  "key": "5d94540112",
+  "text": "You found 1 discovery and 25 diamonds!",
   "from": "extra"
  },
  {
-  "key": "69f6c5fc14",
-  "text": "You found 1 discoveries and 26 diamonds!",
+  "key": "27acd40812",
+  "text": "You found 1 discovery and 26 diamonds!",
   "from": "extra"
  },
  {
-  "key": "ead03c2314",
-  "text": "You found 1 discoveries and 27 diamonds!",
+  "key": "c66e193f12",
+  "text": "You found 1 discovery and 27 diamonds!",
   "from": "extra"
  },
  {
-  "key": "8370990a14",
-  "text": "You found 1 discoveries and 28 diamonds!",
+  "key": "aeeafd4e12",
+  "text": "You found 1 discovery and 28 diamonds!",
   "from": "extra"
  },
  {
-  "key": "e50b008114",
-  "text": "You found 1 discoveries and 29 diamonds!",
+  "key": "66e4eb6512",
+  "text": "You found 1 discovery and 29 diamonds!",
   "from": "extra"
  },
  {
-  "key": "866cf26513",
-  "text": "You found 1 discoveries and 3 diamonds!",
+  "key": "42546fc111",
+  "text": "You found 1 discovery and 3 diamonds!",
   "from": "extra"
  },
  {
-  "key": "0f565dcb14",
-  "text": "You found 1 discoveries and 30 diamonds!",
+  "key": "92245baf12",
+  "text": "You found 1 discovery and 30 diamonds!",
   "from": "extra"
  },
  {
-  "key": "d1247e8414",
-  "text": "You found 1 discoveries and 31 diamonds!",
+  "key": "17a7c6b812",
+  "text": "You found 1 discovery and 31 diamonds!",
   "from": "extra"
  },
  {
-  "key": "7f335f4d14",
-  "text": "You found 1 discoveries and 32 diamonds!",
+  "key": "dab28e3112",
+  "text": "You found 1 discovery and 32 diamonds!",
   "from": "extra"
  },
  {
-  "key": "7a5906f614",
-  "text": "You found 1 discoveries and 33 diamonds!",
+  "key": "7570b97a12",
+  "text": "You found 1 discovery and 33 diamonds!",
   "from": "extra"
  },
  {
-  "key": "4995ea5f14",
-  "text": "You found 1 discoveries and 34 diamonds!",
+  "key": "da11a05b12",
+  "text": "You found 1 discovery and 34 diamonds!",
   "from": "extra"
  },
  {
-  "key": "1188b9a814",
-  "text": "You found 1 discoveries and 35 diamonds!",
+  "key": "fd61b4d412",
+  "text": "You found 1 discovery and 35 diamonds!",
   "from": "extra"
  },
  {
-  "key": "1a8e71a114",
-  "text": "You found 1 discoveries and 36 diamonds!",
+  "key": "6b9b5f9d12",
+  "text": "You found 1 discovery and 36 diamonds!",
   "from": "extra"
  },
  {
-  "key": "669836aa14",
-  "text": "You found 1 discoveries and 37 diamonds!",
+  "key": "9aa5904612",
+  "text": "You found 1 discovery and 37 diamonds!",
   "from": "extra"
  },
  {
-  "key": "795e1d4314",
-  "text": "You found 1 discoveries and 38 diamonds!",
+  "key": "17beeea712",
+  "text": "You found 1 discovery and 38 diamonds!",
   "from": "extra"
  },
  {
-  "key": "ced6681c14",
-  "text": "You found 1 discoveries and 39 diamonds!",
+  "key": "cf8e7b1012",
+  "text": "You found 1 discovery and 39 diamonds!",
   "from": "extra"
  },
  {
-  "key": "0d09646013",
-  "text": "You found 1 discoveries and 4 diamonds!",
+  "key": "db87c1a411",
+  "text": "You found 1 discovery and 4 diamonds!",
   "from": "extra"
  },
  {
-  "key": "9a90305814",
-  "text": "You found 1 discoveries and 40 diamonds!",
+  "key": "b5ff5bd412",
+  "text": "You found 1 discovery and 40 diamonds!",
   "from": "extra"
  },
  {
-  "key": "f66b40f713",
-  "text": "You found 1 discoveries and 5 diamonds!",
+  "key": "ee158deb11",
+  "text": "You found 1 discovery and 5 diamonds!",
   "from": "extra"
  },
  {
-  "key": "233c55a213",
-  "text": "You found 1 discoveries and 6 diamonds!",
+  "key": "2adb889611",
+  "text": "You found 1 discovery and 6 diamonds!",
   "from": "extra"
  },
  {
-  "key": "51ed80d913",
-  "text": "You found 1 discoveries and 7 diamonds!",
+  "key": "b231136d11",
+  "text": "You found 1 discovery and 7 diamonds!",
   "from": "extra"
  },
  {
-  "key": "a5717ee413",
-  "text": "You found 1 discoveries and 8 diamonds!",
+  "key": "30c8492011",
+  "text": "You found 1 discovery and 8 diamonds!",
   "from": "extra"
  },
  {
-  "key": "8195b62b13",
-  "text": "You found 1 discoveries and 9 diamonds!",
+  "key": "2fdcc5b711",
+  "text": "You found 1 discovery and 9 diamonds!",
   "from": "extra"
  },
  {
@@ -18860,8 +20585,8 @@
   "from": "extra"
  },
  {
-  "key": "3099df3613",
-  "text": "You found 2 discoveries and 1 diamonds!",
+  "key": "d15cfea912",
+  "text": "You found 2 discoveries and 1 diamond!",
   "from": "extra"
  },
  {
@@ -19075,8 +20800,8 @@
   "from": "extra"
  },
  {
-  "key": "7148547913",
-  "text": "You found 3 discoveries and 1 diamonds!",
+  "key": "01f6c84c12",
+  "text": "You found 3 discoveries and 1 diamond!",
   "from": "extra"
  },
  {
@@ -19290,8 +21015,8 @@
   "from": "extra"
  },
  {
-  "key": "b12c88f413",
-  "text": "You found 4 discoveries and 1 diamonds!",
+  "key": "6108366712",
+  "text": "You found 4 discoveries and 1 diamond!",
   "from": "extra"
  },
  {
@@ -19505,8 +21230,8 @@
   "from": "extra"
  },
  {
-  "key": "d7e5125f13",
-  "text": "You found 5 discoveries and 1 diamonds!",
+  "key": "3f77133a12",
+  "text": "You found 5 discoveries and 1 diamond!",
   "from": "extra"
  },
  {
@@ -19730,6 +21455,11 @@
   "from": "code"
  },
  {
+  "key": "cc81d96dp",
+  "text": "You found every pin here!",
+  "from": "code"
+ },
+ {
   "key": "d86a9731v",
   "text": "You found every single critter!",
   "from": "code"
@@ -19815,6 +21545,41 @@
   "from": "extra"
  },
  {
+  "key": "1137576d11",
+  "text": "You have seen 1 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
+  "key": "ddf90c1811",
+  "text": "You have seen 2 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
+  "key": "f46ee6c711",
+  "text": "You have seen 3 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
+  "key": "1e18017211",
+  "text": "You have seen 4 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
+  "key": "2bf6409111",
+  "text": "You have seen 5 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
+  "key": "a816cbac11",
+  "text": "You have seen 6 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
+  "key": "716558db11",
+  "text": "You have seen 7 of the 8 Moon shapes.",
+  "from": "extra"
+ },
+ {
   "key": "3509eb1611",
   "text": "You have seen 8 of the 8 Moon shapes.",
   "from": "extra"
@@ -19822,6 +21587,11 @@
  {
   "key": "8ce63042o",
   "text": "You helped every friend!",
+  "from": "code"
+ },
+ {
+  "key": "f38f27df1d",
+  "text": "You know where we live in the whole Universe now!",
   "from": "code"
  },
  {
@@ -19937,6 +21707,11 @@
  {
   "key": "eb461cefi",
   "text": "You reached SPACE!",
+  "from": "code"
+ },
+ {
+  "key": "352ca1cfp",
+  "text": "You reached the very top!",
   "from": "code"
  },
  {
@@ -20135,6 +21910,11 @@
   "from": "code"
  },
  {
+  "key": "1ab244dcr",
+  "text": "You zoomed all the way out!",
+  "from": "code"
+ },
+ {
   "key": "c81d8a65y",
   "text": "You'll imagine the curve yourself!",
   "from": "code"
@@ -20308,6 +22088,11 @@
   "key": "935bf38f4",
   "text": "Zip!",
   "from": "extra"
+ },
+ {
+  "key": "ee573bfe10",
+  "text": "Zoom in and out as much as you like!",
+  "from": "code"
  },
  {
   "key": "c4cb4c7ca",

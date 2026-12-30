@@ -1,45 +1,21 @@
-# Cosmo's recorded voice (Microsoft Azure Speech; ElevenLabs also supported)
+# Cosmo's recorded voice
 
-The game can play recorded, human-sounding clips for everything Cosmo says. Lines without a recording
-are still read by the device voice, so the game works at every step of the way, and a single line
-never mixes the two voices.
+Everything Cosmo says is a recorded MP3 inside the game (`voice/clips/`), one per sentence. The game never contacts a speech
+service, so it works offline and suits a children's app. A line without a clip is read by the device voice instead.
 
-The clips are ordinary MP3 files inside the game (`voice/clips/`). The game never contacts a speech
-service, so the iOS app stays fine for the Kids Category and the website keeps working offline.
+## The voice in use: Kokoro "Puck" (since version 2.5, December 2026)
+- **Why:** Hai chose it by ear from five samples: a cheerful young man, warm and unhurried. The speaker itself reads slowly
+  (speed 0.78). Clips are never stretched, slowed or pitch-shifted afterwards: version 2.3 did that and sounded like a robot.
+- **Model:** Kokoro 82M (Apache 2.0, free, also for commercial use), run on a computer with `scripts/make-voice-kokoro.py`.
+- **How:**
+  1. `node scripts/voice-dates.mjs` (sentences built from the date and names, once every few years) and
+     `node scripts/voice-lines.mjs` (collects every sentence into `voice/lines.json`).
+  2. Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx releases on GitHub.
+  3. `python scripts/make-voice-kokoro.py` records what is missing and rewrites `voice/index.json`.
 
-## How it works
-- `scripts/voice-lines.mjs` reads every text string in `src/` and splits it into sentences, using the
-  same code the game uses. It writes `voice/lines.json`: about 2,460 sentences and 94,000 characters.
-- `scripts/make-voice.mjs` sends the sentences that have no clip yet to the speech service chosen by
-  `"provider"` in `voice/config.json` (`"azure"` or `"elevenlabs"`) and saves the MP3s.
-  It keeps `voice/index.json` (sentence → file) up to date.
-- In the game (`src/audio.js`), each spoken line is split into sentences. If every sentence has a clip,
-  the clips play back to back, with music lowered as before. Otherwise the device voice reads the line.
-
-## The voice in use: Azure (free tier)
-Cosmo is recorded with **Microsoft Azure Speech**, chosen by ear from five samples in December 2026:
-- **Voice:** `en-US-GuyNeural`. The first recording (`cheerful`, pitch `+25%`, speed `+6%`) measured about 225 words a
-  minute, too fast for children who are learning English. In version 2.3 every clip was slowed down to about 140 words
-  a minute with longer breaths and a slightly lower pitch.
-- **Next recording (optional):** `voice/config.json` now asks for the `friendly` style, pitch `+14%`, speed `-26%` and a
-  200 ms breath at every comma. Run `record-cosmo-voice.bat` one folder up to record it. It takes some hours on the free
-  tier, can be stopped and started again, and the slowed clips stay in use until each line has been recorded again.
-- **Sound file:** `audio-24khz-48kbitrate-mono-mp3`.
-- **Cost:** none. The Azure resource `cosmo-voice` (resource group `haiedutech`, region France Central) is on
-  the **Free (F0)** tier: about 500,000 neural-voice characters a month, and the whole game is about 94,000.
-- **Key:** stored only as Windows user settings, never in this folder:
-  ```powershell
-  setx AZURE_SPEECH_KEY "KEY 1 from the Azure portal: cosmo-voice > Keys and Endpoint"
-  setx AZURE_SPEECH_REGION "francecentral"
-  ```
-  (Open a new PowerShell window afterwards.) Or with the Azure CLI after `az login`:
-  `az cognitiveservices account keys list --name cosmo-voice --resource-group haiedutech`.
-- **Record:** `node scripts/voice-lines.mjs`, then `node scripts/make-voice.mjs --dry` (count only), then
-  `node scripts/make-voice.mjs`. The free tier allows only a few requests a minute; the script waits and
-  retries by itself, and can be stopped and run again at any time.
-
-Changing the provider, voice, style, pitch, speed or sound format makes every line count as missing again,
-so the game never ends up with two voices.
+## Earlier: Azure (`scripts/make-voice.mjs`)
+Versions 1.9 to 2.2 used Azure `en-US-GuyNeural`, cheerful, about 225 words a minute: too fast for children learning English.
+Do not mix the two: every clip must come from the same voice.
 
 ## Alternative: ElevenLabs (paid)
 The top-level settings in `voice/config.json` are for ElevenLabs. To use them, set `"provider": "elevenlabs"`.

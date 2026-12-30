@@ -157,12 +157,12 @@
       if (SA.scene !== this) return;
       if (this.expert) {
         const O = SA.EXPERT.neptune.outro;
-        await SA.ui.say([O[0], 'You found ' + this.got + ' discoveries and ' + this.gems + ' diamonds! 💎'].concat(O.slice(1)));
+        await SA.ui.say([O[0], 'You found ' + this.got + (this.got === 1 ? ' discovery and ' : ' discoveries and ') + this.gems + (this.gems === 1 ? ' diamond!' : ' diamonds!') + ' 💎'].concat(O.slice(1)));
         SA.finishExpert('neptune', stars);
         return;
       }
       await SA.ui.say([
-        'What a wild ride! 🎉 You found ' + this.got + ' discoveries and ' + this.gems + ' diamonds!',
+        'What a wild ride! 🎉 You found ' + this.got + (this.got === 1 ? ' discovery and ' : ' discoveries and ') + this.gems + (this.gems === 1 ? ' diamond!' : ' diamonds!') ,
         'Neptune is so far away that one trip around the Sun takes 165 Earth years!',
       ]);
       SA.finishPlanet('neptune', stars);
