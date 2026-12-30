@@ -24,7 +24,7 @@ for j,l in enumerate(L):
     p=f"voice/clips/{l['key']}.mp3"
     if os.path.exists(p): continue
     t=say(l['text']) or 'Hmm.'
-    try: a,sr=k.create(t,voice='am_puck',speed=.78 if len(t)>14 else .84,lang='en-us')
+    try: a,sr=k.create(t,voice='am_puck',speed=.81 if len(t)>14 else .86,lang='en-us')
     except Exception as e: print('ERR',l['key'],t,e,flush=True); continue
     a=np.asarray(a,'float32'); e=np.abs(a); on=np.where(e>.012)[0]
     if len(on): a=a[max(0,on[0]-900):on[-1]+2600]
@@ -35,5 +35,5 @@ for j,l in enumerate(L):
     if j%50==0: print(j,len(L),t[:50],flush=True)
 print('DONE',flush=True)
 if n==1:
-    json.dump({'voice_id':'kokoro:am_puck:0.78','model_id':'kokoro-82m-v1.0','clips':{l['key']:f"clips/{l['key']}.mp3" for l in ALL if os.path.exists(f"voice/clips/{l['key']}.mp3")}},open('voice/index.json','w'),separators=(',',':'))
+    json.dump({'voice_id':'kokoro:am_puck:0.81','model_id':'kokoro-82m-v1.0','clips':{l['key']:f"clips/{l['key']}.mp3" for l in ALL if os.path.exists(f"voice/clips/{l['key']}.mp3")}},open('voice/index.json','w'),separators=(',',':'))
     os.path.exists('cosmo-0.tmp.wav') and os.remove('cosmo-0.tmp.wav')

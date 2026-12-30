@@ -5,7 +5,7 @@ service, so it works offline and suits a children's app. A line without a clip i
 
 ## The voice in use: Kokoro "Puck" (since version 2.5, December 2026)
 - **Why:** Hai chose it by ear from five samples: a cheerful young man, warm and unhurried. The speaker itself reads slowly
-  (speed 0.78). Clips are never stretched, slowed or pitch-shifted afterwards: version 2.3 did that and sounded like a robot.
+  (speed 0.81). Clips are never stretched, slowed or pitch-shifted afterwards: version 2.3 did that and sounded like a robot.
 - **Model:** Kokoro 82M (Apache 2.0, free, also for commercial use), run on a computer with `scripts/make-voice-kokoro.py`.
 - **How:**
   1. `node scripts/voice-dates.mjs` (sentences built from the date and names, once every few years) and
