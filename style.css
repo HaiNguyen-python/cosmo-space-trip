@@ -516,6 +516,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   width: 64px; height: 64px; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
+.privacy-link { display: none; }
+.web .privacy-link {
+  display: block; position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left));
+  padding: 10px 12px; color: #dfe3ff; font-size: 14px; font-weight: 700; text-decoration: underline;
+}
 .web-msg { color: var(--violet); }
 .toggle small { display: block; font-size: 14px; font-weight: 700; color: #8a90ad; text-align: left; }
 .toggle { text-align: left; gap: 12px; }

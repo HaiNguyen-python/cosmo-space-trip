@@ -38,8 +38,11 @@ if (!SITE) {
     if (next === noScript) throw new Error(`index.html: could not remove src/${f}.js from the app build`);
     noScript = next;
   }
-  const appHtml = noScript.replace(/^\s*<img class="hai-badge"[^>]*>\r?\n/m, '');
-  if (appHtml === noScript) throw new Error('index.html: could not remove the HaiEduTech badge from the app build');
+  const noBadge = noScript.replace(/^\s*<img class="hai-badge"[^>]*>\r?\n/m, '');
+  if (noBadge === noScript) throw new Error('index.html: could not remove the HaiEduTech badge from the app build');
+  // The privacy link opens a web page, so it is website only too (the App Store page has its own link).
+  const appHtml = noBadge.replace(/^\s*<a class="privacy-link"[^>]*>.*<\/a>\r?\n/m, '');
+  if (appHtml === noBadge) throw new Error('index.html: could not remove the privacy link from the app build');
   writeFileSync(join(OUT, 'index.html'), appHtml);
   console.log(`Copied ${GAME.join(', ')} into ${OUT}/ (website-only account, learning-now and badge left out)`);
   process.exit(0);
